@@ -1,0 +1,81 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "batchFiles": [
+    {
+      "path": "data-agent-py/app/a2a/executor.py",
+      "language": "python",
+      "sizeLines": 214,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/builder.py",
+      "language": "python",
+      "sizeLines": 148,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/edges.py",
+      "language": "python",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/node_names.py",
+      "language": "python",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/human_feedback.py",
+      "language": "python",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/state.py",
+      "language": "python",
+      "sizeLines": 126,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/scripts/dev.py",
+      "language": "python",
+      "sizeLines": 377,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "data-agent-py/app/a2a/executor.py": [
+      "data-agent-py/app/graph/builder.py",
+      "data-agent-py/app/graph/node_names.py",
+      "data-agent-py/app/graph/state.py"
+    ],
+    "data-agent-py/app/graph/__init__.py": [],
+    "data-agent-py/app/graph/builder.py": [
+      "data-agent-py/app/graph/edges.py",
+      "data-agent-py/app/graph/node_names.py",
+      "data-agent-py/app/graph/nodes/__init__.py",
+      "data-agent-py/app/graph/state.py"
+    ],
+    "data-agent-py/app/graph/edges.py": [
+      "data-agent-py/app/graph/node_names.py",
+      "data-agent-py/app/graph/state.py"
+    ],
+    "data-agent-py/app/graph/node_names.py": [],
+    "data-agent-py/app/graph/nodes/human_feedback.py": [
+      "data-agent-py/app/graph/node_names.py",
+      "data-agent-py/app/graph/state.py"
+    ],
+    "data-agent-py/app/graph/state.py": [],
+    "data-agent-py/scripts/dev.py": [
+      "data-agent-py/app/graph/__init__.py",
+      "data-agent-py/app/graph/state.py"
+    ]
+  }
+}

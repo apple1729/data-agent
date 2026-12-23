@@ -1,0 +1,75 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "data-agent-py/data/bird/dev.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 12274,
+      "nonEmptyLines": 12274,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_gold_dump.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 1534,
+      "nonEmptyLines": 1534,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_tables.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 8120,
+      "nonEmptyLines": 8120,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_tied_append.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 338,
+      "nonEmptyLines": 338,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    }
+  ]
+}

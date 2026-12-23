@@ -1,0 +1,4428 @@
+{
+  "fileNodes": [
+    {
+      "id": "file:data-agent-py/app/domain/schema.py",
+      "type": "file",
+      "name": "schema.py",
+      "filePath": "data-agent-py/app/domain/schema.py",
+      "summary": "Defines the Pydantic schema snapshot shared by graph nodes and renders table, column, and foreign-key metadata into prompt text.",
+      "tags": [
+        "data-model",
+        "schema",
+        "prompt-formatting",
+        "validation"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/graph/nodes/__init__.py",
+      "summary": "Package barrel that exposes all thirteen LangGraph node functions from one import surface.",
+      "tags": [
+        "barrel",
+        "entry-point",
+        "langgraph",
+        "graph-nodes"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "type": "file",
+      "name": "evidence_recall.py",
+      "filePath": "data-agent-py/app/graph/nodes/evidence_recall.py",
+      "summary": "Rewrites the latest user question, retrieves glossary and historical-question evidence from pgvector, and builds the evidence context for later planning.",
+      "tags": [
+        "langgraph-node",
+        "retrieval",
+        "vector-search",
+        "query-rewrite"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "type": "file",
+      "name": "feasibility.py",
+      "filePath": "data-agent-py/app/graph/nodes/feasibility.py",
+      "summary": "Uses the rewritten question, recalled schema, and evidence to decide whether a request is a feasible data-analysis task.",
+      "tags": [
+        "langgraph-node",
+        "feasibility",
+        "routing",
+        "llm"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/planner.py",
+      "type": "file",
+      "name": "planner.py",
+      "filePath": "data-agent-py/app/graph/nodes/planner.py",
+      "summary": "Produces a structured draft execution plan that is presented for human review before the Supervisor dynamically dispatches work.",
+      "tags": [
+        "langgraph-node",
+        "planning",
+        "human-in-the-loop",
+        "llm"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "type": "file",
+      "name": "python_analyze.py",
+      "filePath": "data-agent-py/app/graph/nodes/python_analyze.py",
+      "summary": "Turns successful Python execution output into a natural-language analysis and records the result for the final report.",
+      "tags": [
+        "langgraph-node",
+        "python-analysis",
+        "reflection",
+        "llm"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "type": "file",
+      "name": "python_generator.py",
+      "filePath": "data-agent-py/app/graph/nodes/python_generator.py",
+      "summary": "Generates sandboxed Python analysis code from the current plan step, SQL result sample, schema, and sandbox limits.",
+      "tags": [
+        "langgraph-node",
+        "code-generation",
+        "python",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "type": "file",
+      "name": "report_generator.py",
+      "filePath": "data-agent-py/app/graph/nodes/report_generator.py",
+      "summary": "Aggregates plan and execution data into the final Markdown report while filtering internal error and analysis keys.",
+      "tags": [
+        "langgraph-node",
+        "reporting",
+        "markdown",
+        "aggregation"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "type": "file",
+      "name": "sql_generator.py",
+      "filePath": "data-agent-py/app/graph/nodes/sql_generator.py",
+      "summary": "Generates SQL for the current Supervisor step from natural-language instructions, schema context, and retrieved evidence.",
+      "tags": [
+        "langgraph-node",
+        "sql-generation",
+        "code-extraction",
+        "llm"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "type": "file",
+      "name": "supervisor.py",
+      "filePath": "data-agent-py/app/graph/nodes/supervisor.py",
+      "summary": "Central dynamic dispatcher that reads execution history, chooses the next SQL, Python, report, or end node, and enforces a twelve-iteration circuit breaker.",
+      "tags": [
+        "langgraph-node",
+        "supervisor",
+        "orchestration",
+        "routing",
+        "circuit-breaker"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "type": "file",
+      "name": "table_relation.py",
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "summary": "Performs schema linking through adaptive score thresholds, foreign-key expansion, candidate rendering, and LLM-assisted final table selection.",
+      "tags": [
+        "langgraph-node",
+        "schema-linking",
+        "foreign-key",
+        "ranking"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/llm/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/llm/__init__.py",
+      "summary": "Minimal package marker for the LLM integration layer.",
+      "tags": [
+        "barrel",
+        "package",
+        "llm"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/llm/client.py",
+      "type": "file",
+      "name": "client.py",
+      "filePath": "data-agent-py/app/llm/client.py",
+      "summary": "Configures and calls the DashScope OpenAI-compatible chat model, supporting user, system, and combined messages with thinking disabled.",
+      "tags": [
+        "llm",
+        "api-client",
+        "singleton",
+        "dashscope"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/llm/dto.py",
+      "type": "file",
+      "name": "dto.py",
+      "filePath": "data-agent-py/app/llm/dto.py",
+      "summary": "Defines Pydantic contracts for rewritten queries, tool parameters, execution plans, and Supervisor dispatch decisions.",
+      "tags": [
+        "type-definition",
+        "pydantic",
+        "structured-output",
+        "planning"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/llm/markdown.py",
+      "type": "file",
+      "name": "markdown.py",
+      "filePath": "data-agent-py/app/llm/markdown.py",
+      "summary": "Extracts fenced code content from model responses so generated SQL and Python can be executed without Markdown delimiters.",
+      "tags": [
+        "utility",
+        "markdown",
+        "code-extraction",
+        "parsing"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/llm/prompts.py",
+      "type": "file",
+      "name": "prompts.py",
+      "filePath": "data-agent-py/app/llm/prompts.py",
+      "summary": "Loads cached `.st` prompt templates and renders escaped braces and placeholders for LLM calls.",
+      "tags": [
+        "prompt-management",
+        "template",
+        "caching",
+        "utility"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/llm/structured.py",
+      "type": "file",
+      "name": "structured.py",
+      "filePath": "data-agent-py/app/llm/structured.py",
+      "summary": "Generates JSON-schema hints for prompts and robustly parses structured model output into Pydantic models.",
+      "tags": [
+        "structured-output",
+        "validation",
+        "parsing",
+        "pydantic"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/__init__.py",
+      "summary": "Marks the Python application as an importable package.",
+      "tags": [
+        "python",
+        "package",
+        "entry-point"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/a2a/agent_card.py",
+      "type": "file",
+      "name": "agent_card.py",
+      "filePath": "data-agent-py/app/a2a/agent_card.py",
+      "summary": "Builds the A2A agent card that advertises the service name, JSON-RPC interface, streaming capability, and SQL skill to clients.",
+      "tags": [
+        "a2a",
+        "discovery",
+        "agent-card",
+        "api"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/db/business_db.py",
+      "type": "file",
+      "name": "business_db.py",
+      "filePath": "data-agent-py/app/db/business_db.py",
+      "summary": "Resolves and opens BIRD SQLite business databases, separating queryable source data from PostgreSQL metadata.",
+      "tags": [
+        "database",
+        "sqlite",
+        "bird",
+        "data-access"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/db/knowledge_repo.py",
+      "type": "file",
+      "name": "knowledge_repo.py",
+      "filePath": "data-agent-py/app/db/knowledge_repo.py",
+      "summary": "Retrieves complete historical question-answer records by vector metadata identifiers.",
+      "tags": [
+        "repository",
+        "knowledge",
+        "question-answer",
+        "database"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/db/models.py",
+      "type": "file",
+      "name": "models.py",
+      "filePath": "data-agent-py/app/db/models.py",
+      "summary": "Defines the SQLAlchemy models for tables, columns, foreign keys, glossaries, and historical questions used by the retrieval system.",
+      "tags": [
+        "data-model",
+        "sqlalchemy",
+        "schema",
+        "database"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/db/schema_repo.py",
+      "type": "file",
+      "name": "schema_repo.py",
+      "filePath": "data-agent-py/app/db/schema_repo.py",
+      "summary": "Queries database schemas with eager-loaded columns and foreign-key endpoints for table-relation reasoning and prompt construction.",
+      "tags": [
+        "repository",
+        "schema",
+        "foreign-key",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/db/session.py",
+      "type": "file",
+      "name": "session.py",
+      "filePath": "data-agent-py/app/db/session.py",
+      "summary": "Creates the PostgreSQL engine, connection health settings, and shared SQLAlchemy session factory for metadata storage.",
+      "tags": [
+        "database",
+        "session",
+        "postgresql",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "type": "file",
+      "name": "scheme_recall.py",
+      "filePath": "data-agent-py/app/graph/nodes/scheme_recall.py",
+      "summary": "Provides the asynchronous schema-recall graph node that searches table and column knowledge by the rewritten query.",
+      "tags": [
+        "langgraph",
+        "retrieval",
+        "schema",
+        "graph-node"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "data-agent-py/app/main.py",
+      "summary": "Assembles the FastAPI application from the A2A agent card, graph executor, task store, and SDK-provided streaming routes.",
+      "tags": [
+        "entry-point",
+        "fastapi",
+        "a2a",
+        "application-bootstrap"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/retrieval/__init__.py",
+      "summary": "Marks the retrieval subsystem as an importable package.",
+      "tags": [
+        "python",
+        "package",
+        "retrieval"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "file",
+      "name": "document_mapper.py",
+      "filePath": "data-agent-py/app/retrieval/document_mapper.py",
+      "summary": "Converts tables, columns, glossaries, and historical questions into vector documents with database and type metadata.",
+      "tags": [
+        "retrieval",
+        "document-mapping",
+        "vector-search",
+        "serialization"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/embeddings.py",
+      "type": "file",
+      "name": "embeddings.py",
+      "filePath": "data-agent-py/app/retrieval/embeddings.py",
+      "summary": "Wraps DashScope's OpenAI-compatible embedding API, lazily creates the client, and preserves embedding response order.",
+      "tags": [
+        "embeddings",
+        "dashscope",
+        "openai-compatible",
+        "retrieval"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "file",
+      "name": "vector_store.py",
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "summary": "Creates and queries the PostgreSQL pgvector store, writing document embeddings and filtering similarity searches by database and vector type.",
+      "tags": [
+        "pgvector",
+        "vector-store",
+        "postgresql",
+        "retrieval"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/settings.py",
+      "type": "file",
+      "name": "settings.py",
+      "filePath": "data-agent-py/app/settings.py",
+      "summary": "Loads environment-driven application, PostgreSQL, model, sandbox, and BIRD dataset settings with runtime defaults.",
+      "tags": [
+        "configuration",
+        "environment",
+        "settings",
+        "runtime"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/scripts/ingest_bird.py",
+      "type": "file",
+      "name": "ingest_bird.py",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "summary": "Idempotently imports BIRD schemas and historical knowledge into PostgreSQL, then batches and stores their embeddings in pgvector.",
+      "tags": [
+        "data-pipeline",
+        "ingestion",
+        "bird",
+        "embeddings"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/scripts/search_demo.py",
+      "type": "file",
+      "name": "search_demo.py",
+      "filePath": "data-agent-py/scripts/search_demo.py",
+      "summary": "Provides a command-line demonstration that searches tables, columns, glossaries, and historical questions for a natural-language query.",
+      "tags": [
+        "cli",
+        "retrieval",
+        "diagnostics",
+        "demonstration"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/a2a/executor.py",
+      "type": "file",
+      "name": "executor.py",
+      "filePath": "data-agent-py/app/a2a/executor.py",
+      "summary": "Connects A2A request messages to the compiled LangGraph workflow, streams node results as artifacts, and resumes interrupted runs after human approval.",
+      "tags": [
+        "a2a",
+        "execution",
+        "streaming",
+        "human-in-the-loop",
+        "entry-point"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/graph/__init__.py",
+      "summary": "Marks the graph package as an importable Python module.",
+      "tags": [
+        "package",
+        "barrel",
+        "python"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/builder.py",
+      "type": "file",
+      "name": "builder.py",
+      "filePath": "data-agent-py/app/graph/builder.py",
+      "summary": "Assembles the 13-node LangGraph workflow, including recall, planning, human review, and supervisor-driven execution loops.",
+      "tags": [
+        "langgraph",
+        "orchestration",
+        "workflow",
+        "state-machine",
+        "entry-point"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/edges.py",
+      "type": "file",
+      "name": "edges.py",
+      "filePath": "data-agent-py/app/graph/edges.py",
+      "summary": "Implements the three conditional routing functions that direct feasibility, human review, and supervisor decisions.",
+      "tags": [
+        "routing",
+        "workflow",
+        "state"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/node_names.py",
+      "type": "file",
+      "name": "node_names.py",
+      "filePath": "data-agent-py/app/graph/node_names.py",
+      "summary": "Defines the shared graph-node identifiers used by the backend and frontend component mapping.",
+      "tags": [
+        "constants",
+        "workflow",
+        "frontend-contract"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "type": "file",
+      "name": "human_feedback.py",
+      "filePath": "data-agent-py/app/graph/nodes/human_feedback.py",
+      "summary": "Handles the workflow's human-review checkpoint by approving plans, sending rejected plans back for revision, or stopping after repeated rejection.",
+      "tags": [
+        "human-in-the-loop",
+        "approval",
+        "circuit-breaker",
+        "workflow"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/state.py",
+      "type": "file",
+      "name": "state.py",
+      "filePath": "data-agent-py/app/graph/state.py",
+      "summary": "Defines the shared typed state used by all workflow nodes and the reducer that accumulates execution outputs across supervisor iterations.",
+      "tags": [
+        "state",
+        "type-definition",
+        "workflow",
+        "reducer"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/scripts/dev.py",
+      "type": "file",
+      "name": "dev.py",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "summary": "Provides command-line diagnostics for testing models, prompts, database connectivity, retrieval, individual graph nodes, node chains, and complete graph runs.",
+      "tags": [
+        "cli",
+        "developer-tools",
+        "diagnostics",
+        "entry-point"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/domain/python_result.py",
+      "type": "file",
+      "name": "python_result.py",
+      "filePath": "data-agent-py/app/domain/python_result.py",
+      "summary": "Defines the Pydantic result contract returned by the Python sandbox executor, carrying success state, standard output, and failure details.",
+      "tags": [
+        "data-model",
+        "pydantic",
+        "execution-result",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "type": "file",
+      "name": "python_execute.py",
+      "filePath": "data-agent-py/app/graph/nodes/python_execute.py",
+      "summary": "Implements the graph node that passes generated Python and prior SQL rows to the sandbox, then records success or a structured execution error in agent state.",
+      "tags": [
+        "langgraph",
+        "graph-node",
+        "python-execution",
+        "state-management"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/sandbox/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/sandbox/__init__.py",
+      "summary": "Marks the sandbox package that isolates execution of model-generated Python code.",
+      "tags": [
+        "package-barrel",
+        "sandbox",
+        "python"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "file",
+      "name": "python_executor.py",
+      "filePath": "data-agent-py/app/sandbox/python_executor.py",
+      "summary": "Runs generated Python in a restricted Docker container with network, CPU, memory, process, privilege, and filesystem limits, returning structured output without raising execution errors.",
+      "tags": [
+        "sandbox",
+        "docker",
+        "security",
+        "python-execution"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/App.vue",
+      "type": "file",
+      "name": "App.vue",
+      "filePath": "data-agent-frontend/src/App.vue",
+      "summary": "Defines the frontend application shell and global visual system, rendering routed pages through a transition while applying the Material-derived theme for workflow cards and controls.",
+      "tags": [
+        "frontend-shell",
+        "routing",
+        "global-styles",
+        "theme",
+        "vue"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/main.ts",
+      "type": "file",
+      "name": "main.ts",
+      "filePath": "data-agent-frontend/src/main.ts",
+      "summary": "Bootstraps the Vue application, installs Element Plus, Pinia, and the router, and registers the complete Element Plus icon set before mounting the root component.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "pinia",
+        "element-plus",
+        "vue"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/router/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "data-agent-frontend/src/router/index.ts",
+      "summary": "Configures browser-history routing between the landing page and the interactive workspace where agent workflow traces are displayed.",
+      "tags": [
+        "routing",
+        "navigation",
+        "vue-router",
+        "frontend"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/db/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/db/__init__.py",
+      "summary": "Marks the database package boundary for connection helpers and table models used by the backend.",
+      "tags": [
+        "entry-point",
+        "package-barrel",
+        "database"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/domain/result_set.py",
+      "type": "file",
+      "name": "result_set.py",
+      "filePath": "data-agent-py/app/domain/result_set.py",
+      "summary": "Defines SQL execution result models and helpers that normalize cursor rows into frontend-ready tables and display specifications.",
+      "tags": [
+        "data-model",
+        "result-set",
+        "serialization",
+        "display-config"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "type": "file",
+      "name": "sql_execute.py",
+      "filePath": "data-agent-py/app/graph/nodes/sql_execute.py",
+      "summary": "Implements the LangGraph SQL execution node that runs generated queries against BIRD SQLite databases and records results in the shared agent state.",
+      "tags": [
+        "graph-node",
+        "sql-execution",
+        "sqlite",
+        "read-only-query",
+        "async"
+      ]
+    },
+    {
+      "id": "service:data-agent-py/docker/python-sandbox/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "data-agent-py/docker/python-sandbox/Dockerfile",
+      "summary": "Builds the network-isolated Python analysis sandbox image with a slim Python 3.12 runtime and preinstalled pandas 2.x, NumPy, and SciPy.",
+      "tags": [
+        "containerization",
+        "infrastructure",
+        "python-sandbox",
+        "analysis"
+      ]
+    },
+    {
+      "id": "document:DATA.md",
+      "type": "document",
+      "name": "DATA.md",
+      "filePath": "DATA.md",
+      "summary": "Explains the BIRD-SQL source data, relational knowledge tables, pgvector storage, ingestion path, and metadata conventions used for retrieval.",
+      "tags": [
+        "documentation",
+        "database",
+        "data-pipeline",
+        "vector-search"
+      ]
+    },
+    {
+      "id": "document:DOCKER.md",
+      "type": "document",
+      "name": "DOCKER.md",
+      "filePath": "DOCKER.md",
+      "summary": "Documents local PostgreSQL and pgvector startup, initialization, verification, connection details, and container troubleshooting.",
+      "tags": [
+        "documentation",
+        "docker",
+        "database",
+        "operations"
+      ]
+    },
+    {
+      "id": "document:INTERVIEW.md",
+      "type": "document",
+      "name": "INTERVIEW.md",
+      "filePath": "INTERVIEW.md",
+      "summary": "Presents an architectural walkthrough of the project's orchestration, state management, fault handling, structured output, and sandbox execution decisions, together with a source-file index.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "interview-guide",
+        "design-rationale"
+      ]
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Introduces the multi-agent analytics platform, its LangGraph and A2A architecture, technology stack, setup workflow, runtime experience, and repository layout.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "setup"
+      ]
+    },
+    {
+      "id": "service:docker-compose.yml",
+      "type": "service",
+      "name": "docker-compose.yml",
+      "filePath": "docker-compose.yml",
+      "summary": "Defines the local PostgreSQL container with pgvector, persistent storage, health checks, and first-start SQL initialization mounts.",
+      "tags": [
+        "containerization",
+        "orchestration",
+        "database",
+        "infrastructure"
+      ]
+    },
+    {
+      "id": "service:docker-compose.yml:postgres",
+      "type": "service",
+      "name": "postgres",
+      "filePath": "docker-compose.yml",
+      "summary": "Runs the pgvector-enabled PostgreSQL 16 database on port 5432 and loads the vector and application schemas when its data volume is first initialized.",
+      "tags": [
+        "database",
+        "pgvector",
+        "containerization",
+        "health-check"
+      ]
+    },
+    {
+      "id": "config:test.json",
+      "type": "config",
+      "name": "test.json",
+      "filePath": "test.json",
+      "summary": "Captures an example A2A JSON-RPC event stream, including task creation, graph-node artifacts, and an input-required status update.",
+      "tags": [
+        "a2a",
+        "streaming",
+        "test-fixture",
+        "json-rpc"
+      ]
+    },
+    {
+      "id": "config:data-agent-frontend/.oxlintrc.json",
+      "type": "config",
+      "name": ".oxlintrc.json",
+      "filePath": "data-agent-frontend/.oxlintrc.json",
+      "summary": "Configures Oxlint rules for Vue and TypeScript source files, including frontend-specific lint corrections.",
+      "tags": [
+        "configuration",
+        "linting",
+        "frontend",
+        "typescript"
+      ]
+    },
+    {
+      "id": "config:data-agent-frontend/.prettierrc.json",
+      "type": "config",
+      "name": ".prettierrc.json",
+      "filePath": "data-agent-frontend/.prettierrc.json",
+      "summary": "Defines Prettier formatting conventions for the Vue frontend and its TypeScript sources.",
+      "tags": [
+        "configuration",
+        "formatting",
+        "frontend",
+        "code-style"
+      ]
+    },
+    {
+      "id": "document:data-agent-frontend/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "data-agent-frontend/README.md",
+      "summary": "Documents the Vue/Vite setup, IDE support, development commands, type checking, linting, and production build workflow.",
+      "tags": [
+        "documentation",
+        "frontend",
+        "vite",
+        "development"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "data-agent-frontend/index.html",
+      "summary": "Provides the Vite HTML shell that loads the Vue application entry module.",
+      "tags": [
+        "entry-point",
+        "markup",
+        "vite",
+        "frontend"
+      ]
+    },
+    {
+      "id": "config:data-agent-frontend/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "data-agent-frontend/package.json",
+      "summary": "Defines frontend dependencies, Vite and type-check scripts, and the Node runtime range for the Vue analytics console.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "frontend",
+        "dependencies"
+      ]
+    },
+    {
+      "id": "config:data-agent-frontend/tsconfig.app.json",
+      "type": "config",
+      "name": "tsconfig.app.json",
+      "filePath": "data-agent-frontend/tsconfig.app.json",
+      "summary": "Configures TypeScript compilation for browser-facing Vue application sources.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "frontend",
+        "build-system"
+      ]
+    },
+    {
+      "id": "config:data-agent-frontend/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "data-agent-frontend/tsconfig.json",
+      "summary": "Coordinates the frontend application and Node-side TypeScript project references.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "project-references",
+        "frontend"
+      ]
+    },
+    {
+      "id": "config:data-agent-frontend/tsconfig.node.json",
+      "type": "config",
+      "name": "tsconfig.node.json",
+      "filePath": "data-agent-frontend/tsconfig.node.json",
+      "summary": "Configures TypeScript for Vite and other Node-side frontend tooling.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "vite",
+        "build-system"
+      ]
+    },
+    {
+      "id": "config:data-agent-py/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "data-agent-py/.env.example",
+      "summary": "Documents the backend environment contract for the A2A service, PostgreSQL, DashScope models, embeddings, and the Dockerized Python execution sandbox.",
+      "tags": [
+        "configuration",
+        "environment",
+        "backend",
+        "python-sandbox"
+      ]
+    },
+    {
+      "id": "document:data-agent-py/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "data-agent-py/README.md",
+      "summary": "Explains how to install, run, and validate the Python A2A skeleton, including agent-card discovery, JSON-RPC streaming, and the transition toward the full LangGraph implementation.",
+      "tags": [
+        "documentation",
+        "a2a",
+        "getting-started",
+        "python-backend"
+      ]
+    },
+    {
+      "id": "config:data-agent-py/pyproject.toml",
+      "type": "config",
+      "name": "pyproject.toml",
+      "filePath": "data-agent-py/pyproject.toml",
+      "summary": "Defines the Python package metadata and runtime dependencies for the FastAPI, A2A, SQLAlchemy, PostgreSQL, DashScope, and LangGraph backend.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "python",
+        "dependencies"
+      ]
+    },
+    {
+      "id": "config:data-agent-py/data/bird/dev.json",
+      "type": "config",
+      "name": "dev.json",
+      "filePath": "data-agent-py/data/bird/dev.json",
+      "summary": "BIRD-SQL development benchmark containing 1,534 natural-language questions, evidence hints, gold SQL, database identifiers, and simple, moderate, or challenging difficulty labels across 11 databases.",
+      "tags": [
+        "benchmark-data",
+        "bird-sql",
+        "questions",
+        "gold-sql",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "table:data-agent-py/data/bird/dev_gold_dump.sql:bird_dev_gold_queries",
+      "type": "table",
+      "name": "BIRD dev gold queries",
+      "filePath": "data-agent-py/data/bird/dev_gold_dump.sql",
+      "summary": "Tab-separated gold SQL dump with 1,534 non-empty query records distributed across the 11 BIRD development databases, used as the reference SQL corpus for benchmark ingestion.",
+      "tags": [
+        "benchmark-data",
+        "gold-sql",
+        "sql-corpus",
+        "evaluation",
+        "bird-sql"
+      ]
+    },
+    {
+      "id": "config:data-agent-py/data/bird/dev_tables.json",
+      "type": "config",
+      "name": "dev_tables.json",
+      "filePath": "data-agent-py/data/bird/dev_tables.json",
+      "summary": "Schema inventory for the 11 BIRD development databases, including original and human-readable table and column names, data types, primary keys, and foreign-key relationships.",
+      "tags": [
+        "schema-metadata",
+        "bird-sql",
+        "database-schema",
+        "foreign-keys",
+        "benchmark-data"
+      ]
+    },
+    {
+      "id": "config:data-agent-py/data/bird/dev_tied_append.json",
+      "type": "config",
+      "name": "dev_tied_append.json",
+      "filePath": "data-agent-py/data/bird/dev_tied_append.json",
+      "summary": "Supplemental BIRD development questions selected to disambiguate tied benchmark cases across all 11 databases.",
+      "tags": [
+        "benchmark-data",
+        "bird-sql",
+        "tie-breaking",
+        "questions",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "file:A2A整体调用链.drawio",
+      "type": "file",
+      "name": "A2A整体调用链.drawio",
+      "filePath": "A2A整体调用链.drawio",
+      "summary": "Architecture diagram that traces an A2A request from the frontend client through the Graph Agent executor and state graph to streamed responses.",
+      "tags": [
+        "architecture-diagram",
+        "a2a",
+        "request-flow",
+        "documentation"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/.gitattributes",
+      "type": "file",
+      "name": ".gitattributes",
+      "filePath": "data-agent-frontend/.gitattributes",
+      "summary": "Repository attribute override that enables automatic text normalization and LF line endings for the frontend subtree.",
+      "tags": [
+        "repository-config",
+        "line-endings",
+        "version-control"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/env.d.ts",
+      "type": "file",
+      "name": "env.d.ts",
+      "filePath": "data-agent-frontend/env.d.ts",
+      "summary": "TypeScript declaration shim that exposes Vite client environment types to the frontend compiler.",
+      "tags": [
+        "type-definition",
+        "vite",
+        "frontend"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/eslint.config.ts",
+      "type": "file",
+      "name": "eslint.config.ts",
+      "filePath": "data-agent-frontend/eslint.config.ts",
+      "summary": "Frontend lint configuration combining Vue TypeScript rules, Oxlint integration, and Prettier compatibility while ignoring generated build directories.",
+      "tags": [
+        "configuration",
+        "linting",
+        "typescript",
+        "vue"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/scripts/generate-api.js",
+      "type": "file",
+      "name": "generate-api.js",
+      "filePath": "data-agent-frontend/scripts/generate-api.js",
+      "summary": "Build helper that downloads generated TypeScript API sources, extracts the archive, and rewrites readonly wrappers for frontend consumption.",
+      "tags": [
+        "build-script",
+        "api-client",
+        "code-generation",
+        "utility"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "type": "file",
+      "name": "evidence-recall-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "summary": "Workflow card that presents rewritten queries, retrieved evidence, and run status for the evidence recall node.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "evidence-retrieval",
+        "ui"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "type": "file",
+      "name": "feasibility-assessment-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "summary": "Workflow card that renders the feasibility assessment result and completion state from shared graph data.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "feasibility",
+        "ui"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "type": "file",
+      "name": "human-feedback-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "summary": "Workflow card that displays human approval, reviewer feedback, and the selected next graph node.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "human-in-the-loop",
+        "ui"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/markdown-message.vue",
+      "type": "file",
+      "name": "markdown-message.vue",
+      "filePath": "data-agent-frontend/src/components/markdown-message.vue",
+      "summary": "Reusable Markdown renderer for streamed assistant messages and generated analytical reports.",
+      "tags": [
+        "vue-component",
+        "markdown",
+        "rendering",
+        "ui"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "type": "file",
+      "name": "planner-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/planner-node-card.vue",
+      "summary": "Workflow card that parses and presents the planner's reasoning and ordered execution plan.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "planning",
+        "ui"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "type": "file",
+      "name": "python-analysis-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "summary": "Workflow card that extracts and renders Python analysis outputs from the execution payload.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "python",
+        "ui"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/python-execution-node-card.vue",
+      "type": "file",
+      "name": "python-execution-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/python-execution-node-card.vue",
+      "summary": "Workflow card that displays Python sandbox execution results and completion status.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "python",
+        "execution"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/python-generation-node-card.vue",
+      "type": "file",
+      "name": "python-generation-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/python-generation-node-card.vue",
+      "summary": "Workflow card that renders generated Python code from the graph execution state.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "python",
+        "code-generation"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "type": "file",
+      "name": "report-generation-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/report-generation-node-card.vue",
+      "summary": "Workflow card that renders the final Markdown report and offers it as a downloadable file.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "reporting",
+        "markdown"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "type": "file",
+      "name": "scheme-recall-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "summary": "Workflow card that summarizes retrieved table and column schema documents with relevance scores.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "schema-retrieval",
+        "ui"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "type": "file",
+      "name": "sql-execution-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "summary": "Workflow card that parses SQL execution responses and renders result columns, rows, and errors.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "sql",
+        "result-set"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "type": "file",
+      "name": "sql-generation-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "summary": "Workflow card that presents SQL generated by the SQL sub-agent from current execution state.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "sql",
+        "code-generation"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "type": "file",
+      "name": "supervisor-trace-card.vue",
+      "filePath": "data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "summary": "Detailed workflow card that visualizes supervisor routing rounds, sub-agent dispatches, and execution trace state.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "supervisor",
+        "trace"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/table-relation-node-card.vue",
+      "type": "file",
+      "name": "table-relation-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/table-relation-node-card.vue",
+      "summary": "Workflow card that renders inferred database tables and foreign-key relationships returned by schema retrieval.",
+      "tags": [
+        "vue-component",
+        "workflow-card",
+        "schema",
+        "relationships"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "file",
+      "name": "data-agent-graph-spec.ts",
+      "filePath": "data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "summary": "Shared frontend contract defining graph node names, display order, stream events, metadata keys, and state output fields.",
+      "tags": [
+        "constants",
+        "graph-contract",
+        "a2a",
+        "state-management"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/stores/counter.ts",
+      "type": "file",
+      "name": "counter.ts",
+      "filePath": "data-agent-frontend/src/stores/counter.ts",
+      "summary": "Minimal Pinia example store that demonstrates state, computed derived values, and an action.",
+      "tags": [
+        "state-management",
+        "pinia",
+        "example"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/utils/api-instance.ts",
+      "type": "file",
+      "name": "api-instance.ts",
+      "filePath": "data-agent-frontend/src/utils/api-instance.ts",
+      "summary": "Small API utility that retrieves the backend's A2A agent card through the shared request client.",
+      "tags": [
+        "api-client",
+        "a2a",
+        "utility"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/utils/request.ts",
+      "type": "file",
+      "name": "request.ts",
+      "filePath": "data-agent-frontend/src/utils/request.ts",
+      "summary": "Axios instance with request and response interceptors configured for frontend API calls.",
+      "tags": [
+        "api-client",
+        "interceptor",
+        "utility"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/views/HomePage.vue",
+      "type": "file",
+      "name": "HomePage.vue",
+      "filePath": "data-agent-frontend/src/views/HomePage.vue",
+      "summary": "Landing page that explains the four agent workflow stages and animates the system DAG before users enter the workspace.",
+      "tags": [
+        "vue-view",
+        "landing-page",
+        "workflow-animation",
+        "ui"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "type": "file",
+      "name": "WorkspacePage.vue",
+      "filePath": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "summary": "Primary analysis workspace that streams A2A events, deduplicates graph steps, renders node-specific cards, and manages multi-turn human feedback.",
+      "tags": [
+        "vue-view",
+        "a2a-client",
+        "streaming",
+        "workspace",
+        "state-management"
+      ]
+    },
+    {
+      "id": "file:data-agent-frontend/vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "data-agent-frontend/vite.config.ts",
+      "summary": "Configures the Vue application build, local development server, source alias, and API proxy to the Python backend on port 9933.",
+      "tags": [
+        "build-system",
+        "vite",
+        "api-proxy",
+        "frontend"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/a2a/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/a2a/__init__.py",
+      "summary": "Marks the A2A package boundary for the agent card and protocol executor modules.",
+      "tags": [
+        "package",
+        "a2a",
+        "entry-point"
+      ]
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:schema",
+      "type": "table",
+      "name": "database.sql",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Defines the PostgreSQL schema and pgvector extension used for database metadata, glossary terms, historical questions, columns, and foreign-key relationships.",
+      "tags": [
+        "database",
+        "schema-definition",
+        "pgvector",
+        "migration"
+      ]
+    },
+    {
+      "id": "table:data-agent-py/app/db/init-pgvector.sql:vector-extension",
+      "type": "table",
+      "name": "init-pgvector.sql",
+      "filePath": "data-agent-py/app/db/init-pgvector.sql",
+      "summary": "Enables the PostgreSQL vector extension required by the project's embedding and semantic-retrieval storage.",
+      "tags": [
+        "database",
+        "pgvector",
+        "extension",
+        "bootstrap"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/domain/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/domain/__init__.py",
+      "summary": "Documents the domain-model package and distinguishes business concepts from persistence models and LLM DTOs.",
+      "tags": [
+        "package",
+        "domain-model",
+        "documentation"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/agent-knowledge.st",
+      "type": "file",
+      "name": "agent-knowledge.st",
+      "filePath": "data-agent-py/app/prompts/agent-knowledge.st",
+      "summary": "Prompt fragment that supplies retrieved domain facts and business rules as grounding evidence for agent decisions.",
+      "tags": [
+        "prompt-template",
+        "retrieval-context",
+        "grounding"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/business-knowledge.st",
+      "type": "file",
+      "name": "business-knowledge.st",
+      "filePath": "data-agent-py/app/prompts/business-knowledge.st",
+      "summary": "Prompt fragment that supplies glossary definitions for mapping user language to standardized business terms.",
+      "tags": [
+        "prompt-template",
+        "business-glossary",
+        "semantic-mapping"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/data-view-analyze.st",
+      "type": "file",
+      "name": "data-view-analyze.st",
+      "filePath": "data-agent-py/app/prompts/data-view-analyze.st",
+      "summary": "Prompt instructions for selecting an appropriate visualization type and producing a structured chart specification from sample data.",
+      "tags": [
+        "prompt-template",
+        "visualization",
+        "chart-selection"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "type": "file",
+      "name": "evidence-query-rewrite.st",
+      "filePath": "data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "summary": "Prompt for resolving conversational references and rewriting a user question into a self-contained semantic-search query.",
+      "tags": [
+        "prompt-template",
+        "query-rewrite",
+        "coreference-resolution"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/feasibility-assessment.st",
+      "type": "file",
+      "name": "feasibility-assessment.st",
+      "filePath": "data-agent-py/app/prompts/feasibility-assessment.st",
+      "summary": "Prompt for deciding whether a normalized question can be answered with recalled schema and evidence or requires clarification.",
+      "tags": [
+        "prompt-template",
+        "feasibility",
+        "clarification",
+        "planning"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/intent-recognition.st",
+      "type": "file",
+      "name": "intent-recognition.st",
+      "filePath": "data-agent-py/app/prompts/intent-recognition.st",
+      "summary": "Prompt for conservatively classifying input as small talk or a potentially valid data-analysis request.",
+      "tags": [
+        "prompt-template",
+        "intent-classification",
+        "input-validation"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/mix-selector.st",
+      "type": "file",
+      "name": "mix-selector.st",
+      "filePath": "data-agent-py/app/prompts/mix-selector.st",
+      "summary": "Prompt for identifying database tables that are relevant to a user question while excluding unrelated tables.",
+      "tags": [
+        "prompt-template",
+        "schema-recall",
+        "table-selection"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/new-sql-generate.st",
+      "type": "file",
+      "name": "new-sql-generate.st",
+      "filePath": "data-agent-py/app/prompts/new-sql-generate.st",
+      "summary": "Prompt for generating one SQL statement for the current plan step from the authoritative schema, evidence, and original question.",
+      "tags": [
+        "prompt-template",
+        "sql-generation",
+        "schema-grounded"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/planner.st",
+      "type": "file",
+      "name": "planner.st",
+      "filePath": "data-agent-py/app/prompts/planner.st",
+      "summary": "Prompt for producing a strict JSON execution plan, honoring user feedback and selecting SQL or Python tools for each step.",
+      "tags": [
+        "prompt-template",
+        "planning",
+        "human-feedback",
+        "tool-selection"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/python-analyze.st",
+      "type": "file",
+      "name": "python-analyze.st",
+      "filePath": "data-agent-py/app/prompts/python-analyze.st",
+      "summary": "Prompt for converting a Python execution result into a concise, evidence-based narrative analysis for the original question.",
+      "tags": [
+        "prompt-template",
+        "result-analysis",
+        "reporting"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/python-generator.st",
+      "type": "file",
+      "name": "python-generator.st",
+      "filePath": "data-agent-py/app/prompts/python-generator.st",
+      "summary": "Prompt for generating a runnable stateless Python analysis script that reads JSON from stdin and emits JSON to stdout.",
+      "tags": [
+        "prompt-template",
+        "code-generation",
+        "python",
+        "structured-output"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/query-enhancement.st",
+      "type": "file",
+      "name": "query-enhancement.st",
+      "filePath": "data-agent-py/app/prompts/query-enhancement.st",
+      "summary": "Prompt for clarifying, normalizing, and expanding a user query with resolved time references and business terminology.",
+      "tags": [
+        "prompt-template",
+        "query-normalization",
+        "semantic-enrichment"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/report-generator-plain.st",
+      "type": "file",
+      "name": "report-generator-plain.st",
+      "filePath": "data-agent-py/app/prompts/report-generator-plain.st",
+      "summary": "Prompt for producing a structured Markdown report, including embedded ECharts JSON blocks for visualizations.",
+      "tags": [
+        "prompt-template",
+        "report-generation",
+        "markdown",
+        "echarts"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/semantic-consistency.st",
+      "type": "file",
+      "name": "semantic-consistency.st",
+      "filePath": "data-agent-py/app/prompts/semantic-consistency.st",
+      "summary": "Prompt for auditing generated SQL against the current execution instruction and database schema.",
+      "tags": [
+        "prompt-template",
+        "sql-validation",
+        "schema-audit"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/semantic-model.st",
+      "type": "file",
+      "name": "semantic-model.st",
+      "filePath": "data-agent-py/app/prompts/semantic-model.st",
+      "summary": "Prompt fragment that defines how business fields, synonyms, descriptions, and physical database columns are mapped.",
+      "tags": [
+        "prompt-template",
+        "semantic-model",
+        "field-mapping"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/sql-error-fixer.st",
+      "type": "file",
+      "name": "sql-error-fixer.st",
+      "filePath": "data-agent-py/app/prompts/sql-error-fixer.st",
+      "summary": "Prompt for diagnosing a failed SQL query and repairing syntax, identifiers, or dialect usage without changing the task.",
+      "tags": [
+        "prompt-template",
+        "sql-repair",
+        "error-handling"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/scripts/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/scripts/__init__.py",
+      "summary": "Marks the one-off database, data-ingestion, and protocol testing scripts as a Python package.",
+      "tags": [
+        "package",
+        "scripts",
+        "tooling"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "type": "file",
+      "name": "a2a_hitl_test.py",
+      "filePath": "data-agent-py/scripts/a2a_hitl_test.py",
+      "summary": "End-to-end A2A test that verifies human-in-the-loop interruption, task resumption, rejection feedback, and final completion.",
+      "tags": [
+        "test",
+        "a2a",
+        "human-in-the-loop",
+        "streaming"
+      ]
+    },
+    {
+      "id": "file:data-agent-py/scripts/a2a_test.py",
+      "type": "file",
+      "name": "a2a_test.py",
+      "filePath": "data-agent-py/scripts/a2a_test.py",
+      "summary": "Command-line end-to-end test that sends a natural-language request through the JSON-RPC and server-sent-events A2A transport.",
+      "tags": [
+        "test",
+        "a2a",
+        "json-rpc",
+        "sse"
+      ]
+    },
+    {
+      "id": "file:figures/framework/plot_agent_architecture.py",
+      "type": "file",
+      "name": "plot_agent_architecture.py",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "summary": "Generates publication-quality diagrams of the LangGraph workflow and the Supervisor-led multi-agent architecture.",
+      "tags": [
+        "visualization",
+        "matplotlib",
+        "architecture-diagram",
+        "figure-generation"
+      ]
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "table",
+      "name": "glossary_knowledge",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Stores business terms, descriptions, synonyms, and their database scope for semantic recall.",
+      "tags": [
+        "database",
+        "business-glossary",
+        "knowledge-storage"
+      ]
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "table",
+      "name": "question_knowledge",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Stores historical question-answer examples used as retrieval evidence for new analytical requests.",
+      "tags": [
+        "database",
+        "question-answer",
+        "knowledge-storage"
+      ]
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "table",
+      "name": "db_table",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Stores metadata for business database tables, including names, descriptions, and database identifiers.",
+      "tags": [
+        "database",
+        "schema-metadata",
+        "table-catalog"
+      ]
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "table",
+      "name": "db_column",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Stores column metadata and primary-key flags, linked to their owning table with a cascading foreign key.",
+      "tags": [
+        "database",
+        "schema-metadata",
+        "column-catalog"
+      ]
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "table",
+      "name": "db_foreign_key",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Records source-to-target relationships between columns to support cross-table relation inference.",
+      "tags": [
+        "database",
+        "foreign-key",
+        "relationship-metadata"
+      ]
+    }
+  ],
+  "importEdges": [
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/db/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/db/knowledge_repo.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/markdown.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/markdown.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/db/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/db/schema_repo.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/agent_card.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/agent_card.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/knowledge_repo.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/knowledge_repo.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/session.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/session.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/a2a/agent_card.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/embeddings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/embeddings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/builder.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/edges.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "file:data-agent-py/app/graph/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "target": "file:data-agent-py/app/sandbox/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "target": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/sandbox/python_executor.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/sandbox/python_executor.py",
+      "target": "file:data-agent-py/app/domain/python_result.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/sandbox/python_executor.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-frontend/src/main.ts",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-frontend/src/main.ts",
+      "target": "file:data-agent-frontend/src/router/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/db/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/db/business_db.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/domain/result_set.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "allEdges": [
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/planner.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "target": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/db/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/db/knowledge_repo.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/planner.py",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/markdown.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/markdown.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/db/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/db/schema_repo.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/agent_card.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/agent_card.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/knowledge_repo.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/knowledge_repo.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/session.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/session.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/a2a/agent_card.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/embeddings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/embeddings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/builder.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/edges.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "file:data-agent-py/app/graph/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "target": "file:data-agent-py/app/sandbox/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "target": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/sandbox/python_executor.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/sandbox/python_executor.py",
+      "target": "file:data-agent-py/app/domain/python_result.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/sandbox/python_executor.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-frontend/src/main.ts",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-frontend/src/main.ts",
+      "target": "file:data-agent-frontend/src/router/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-frontend/src/App.vue",
+      "target": "file:data-agent-frontend/src/router/index.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/db/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/db/business_db.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/domain/result_set.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:data-agent-py/docker/python-sandbox/Dockerfile",
+      "target": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:DATA.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:DOCKER.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:data-agent-py/app/graph/builder.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "service:docker-compose.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "file:data-agent-py/scripts/ingest_bird.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DOCKER.md",
+      "target": "service:docker-compose.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DOCKER.md",
+      "target": "config:data-agent-py/.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/builder.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/nodes/planner.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/edges.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "service:docker-compose.yml:postgres",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:test.json",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:data-agent-frontend/.oxlintrc.json",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/.prettierrc.json",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/package.json",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/package.json",
+      "target": "file:data-agent-frontend/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/tsconfig.json",
+      "target": "config:data-agent-frontend/tsconfig.app.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/tsconfig.json",
+      "target": "config:data-agent-frontend/tsconfig.node.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/tsconfig.app.json",
+      "target": "file:data-agent-frontend/src/main.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/tsconfig.node.json",
+      "target": "file:data-agent-frontend/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:data-agent-frontend/README.md",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:data-agent-frontend/README.md",
+      "target": "config:data-agent-frontend/tsconfig.app.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:data-agent-frontend/index.html",
+      "target": "file:data-agent-frontend/src/main.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-py/.env.example",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-py/.env.example",
+      "target": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-py/pyproject.toml",
+      "target": "file:data-agent-py/app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:data-agent-py/README.md",
+      "target": "file:data-agent-py/app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:data-agent-py/README.md",
+      "target": "file:data-agent-py/app/a2a/agent_card.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:data-agent-py/data/bird/dev.json",
+      "target": "table:data-agent-py/data/bird/dev_gold_dump.sql:bird_dev_gold_queries",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:data-agent-py/data/bird/dev.json",
+      "target": "config:data-agent-py/data/bird/dev_tables.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:data-agent-py/data/bird/dev_tied_append.json",
+      "target": "config:data-agent-py/data/bird/dev.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/python-execution-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/python-generation-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/table-relation-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/utils/request.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "target": "file:data-agent-frontend/src/components/markdown-message.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/python-execution-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/python-generation-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/table-relation-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:A2A整体调用链.drawio",
+      "target": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:data-agent-frontend/vite.config.ts",
+      "target": "file:data-agent-frontend/src/main.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/agent-knowledge.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/business-knowledge.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/data-view-analyze.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/feasibility-assessment.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/intent-recognition.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/mix-selector.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/new-sql-generate.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/planner.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/python-analyze.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/python-generator.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/query-enhancement.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/report-generator-plain.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/semantic-consistency.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/semantic-model.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/sql-error-fixer.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "target": "file:data-agent-py/app/main.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_test.py",
+      "target": "file:data-agent-py/app/main.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_test.py",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

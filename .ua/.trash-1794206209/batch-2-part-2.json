@@ -1,0 +1,1158 @@
+{
+  "nodes": [
+    {
+      "id": "file:data-agent-py/app/main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "data-agent-py/app/main.py",
+      "summary": "Assembles the FastAPI application from the A2A agent card, graph executor, task store, and SDK-provided streaming routes.",
+      "tags": [
+        "entry-point",
+        "fastapi",
+        "a2a",
+        "application-bootstrap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/main.py:build_app",
+      "type": "function",
+      "name": "build_app",
+      "filePath": "data-agent-py/app/main.py",
+      "lineRange": [
+        33,
+        56
+      ],
+      "summary": "Builds the FastAPI app and wires the A2A request handler, task store, and discovery/JSON-RPC routes.",
+      "tags": [
+        "application-bootstrap",
+        "fastapi",
+        "a2a"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/retrieval/__init__.py",
+      "summary": "Marks the retrieval subsystem as an importable package.",
+      "tags": [
+        "python",
+        "package",
+        "retrieval"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "file",
+      "name": "document_mapper.py",
+      "filePath": "data-agent-py/app/retrieval/document_mapper.py",
+      "summary": "Converts tables, columns, glossaries, and historical questions into vector documents with database and type metadata.",
+      "tags": [
+        "retrieval",
+        "document-mapping",
+        "vector-search",
+        "serialization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/document_mapper.py:from_table",
+      "type": "function",
+      "name": "from_table",
+      "filePath": "data-agent-py/app/retrieval/document_mapper.py",
+      "lineRange": [
+        29,
+        38
+      ],
+      "summary": "Maps a table model to an embeddable document containing table and database metadata.",
+      "tags": [
+        "mapping",
+        "vector-search",
+        "table"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/document_mapper.py:from_column",
+      "type": "function",
+      "name": "from_column",
+      "filePath": "data-agent-py/app/retrieval/document_mapper.py",
+      "lineRange": [
+        41,
+        51
+      ],
+      "summary": "Maps a column model and owning table to an embeddable document with table and column identifiers.",
+      "tags": [
+        "mapping",
+        "vector-search",
+        "column"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/document_mapper.py:from_glossary",
+      "type": "function",
+      "name": "from_glossary",
+      "filePath": "data-agent-py/app/retrieval/document_mapper.py",
+      "lineRange": [
+        54,
+        64
+      ],
+      "summary": "Maps a glossary record to a searchable sentence with database and business-term metadata.",
+      "tags": [
+        "mapping",
+        "glossary",
+        "vector-search"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/document_mapper.py:from_question",
+      "type": "function",
+      "name": "from_question",
+      "filePath": "data-agent-py/app/retrieval/document_mapper.py",
+      "lineRange": [
+        67,
+        80
+      ],
+      "summary": "Maps a historical question to an embeddable document while retaining its record identifier for answer lookup.",
+      "tags": [
+        "mapping",
+        "question-answer",
+        "vector-search"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/retrieval/document_mapper.py:VectorDocument",
+      "type": "class",
+      "name": "VectorDocument",
+      "filePath": "data-agent-py/app/retrieval/document_mapper.py",
+      "lineRange": [
+        22,
+        26
+      ],
+      "summary": "Carries embeddable text together with metadata used to filter vector searches.",
+      "tags": [
+        "data-model",
+        "vector-search",
+        "metadata"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/embeddings.py",
+      "type": "file",
+      "name": "embeddings.py",
+      "filePath": "data-agent-py/app/retrieval/embeddings.py",
+      "summary": "Wraps DashScope's OpenAI-compatible embedding API, lazily creates the client, and preserves embedding response order.",
+      "tags": [
+        "embeddings",
+        "dashscope",
+        "openai-compatible",
+        "retrieval"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/embeddings.py:_get_client",
+      "type": "function",
+      "name": "_get_client",
+      "filePath": "data-agent-py/app/retrieval/embeddings.py",
+      "lineRange": [
+        17,
+        28
+      ],
+      "summary": "Lazily creates and caches the OpenAI-compatible DashScope client after validating the API key.",
+      "tags": [
+        "factory",
+        "singleton",
+        "dashscope"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/embeddings.py:embed_texts",
+      "type": "function",
+      "name": "embed_texts",
+      "filePath": "data-agent-py/app/retrieval/embeddings.py",
+      "lineRange": [
+        31,
+        40
+      ],
+      "summary": "Embeds a batch of texts with DashScope and restores response ordering by provider index.",
+      "tags": [
+        "embeddings",
+        "batch",
+        "dashscope"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/embeddings.py:embed_one",
+      "type": "function",
+      "name": "embed_one",
+      "filePath": "data-agent-py/app/retrieval/embeddings.py",
+      "lineRange": [
+        43,
+        45
+      ],
+      "summary": "Embeds one text through the batch embedding function for retrieval and diagnostics.",
+      "tags": [
+        "embeddings",
+        "utility",
+        "retrieval"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "file",
+      "name": "vector_store.py",
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "summary": "Creates and queries the PostgreSQL pgvector store, writing document embeddings and filtering similarity searches by database and vector type.",
+      "tags": [
+        "pgvector",
+        "vector-store",
+        "postgresql",
+        "retrieval"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/vector_store.py:init_schema",
+      "type": "function",
+      "name": "init_schema",
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "lineRange": [
+        33,
+        39
+      ],
+      "summary": "Creates the pgvector table, metadata index, and cosine-distance embedding index idempotently.",
+      "tags": [
+        "pgvector",
+        "schema",
+        "initialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/vector_store.py:add_documents",
+      "type": "function",
+      "name": "add_documents",
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "lineRange": [
+        42,
+        65
+      ],
+      "summary": "Validates document-vector alignment and bulk inserts vectorized documents into PostgreSQL.",
+      "tags": [
+        "pgvector",
+        "batch-insert",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/vector_store.py:search",
+      "type": "function",
+      "name": "search",
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "lineRange": [
+        68,
+        105
+      ],
+      "summary": "Executes a filtered pgvector similarity search and returns rows ranked by cosine similarity.",
+      "tags": [
+        "pgvector",
+        "similarity-search",
+        "filtering"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/vector_store.py:count",
+      "type": "function",
+      "name": "count",
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "lineRange": [
+        108,
+        111
+      ],
+      "summary": "Counts all rows currently stored in the vector table.",
+      "tags": [
+        "pgvector",
+        "diagnostics",
+        "count"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/vector_store.py:search_by_text",
+      "type": "function",
+      "name": "search_by_text",
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "lineRange": [
+        114,
+        127
+      ],
+      "summary": "Embeds a text query and runs a filtered vector-store search in one retrieval helper.",
+      "tags": [
+        "retrieval",
+        "embeddings",
+        "vector-search"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/retrieval/vector_store.py:_to_vector_literal",
+      "type": "function",
+      "name": "_to_vector_literal",
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "lineRange": [
+        130,
+        132
+      ],
+      "summary": "Serializes a numeric embedding list into the string literal accepted by pgvector.",
+      "tags": [
+        "serialization",
+        "pgvector",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/settings.py",
+      "type": "file",
+      "name": "settings.py",
+      "filePath": "data-agent-py/app/settings.py",
+      "summary": "Loads environment-driven application, PostgreSQL, model, sandbox, and BIRD dataset settings with runtime defaults.",
+      "tags": [
+        "configuration",
+        "environment",
+        "settings",
+        "runtime"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/scripts/ingest_bird.py",
+      "type": "file",
+      "name": "ingest_bird.py",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "summary": "Idempotently imports BIRD schemas and historical knowledge into PostgreSQL, then batches and stores their embeddings in pgvector.",
+      "tags": [
+        "data-pipeline",
+        "ingestion",
+        "bird",
+        "embeddings"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/scripts/ingest_bird.py:load_json",
+      "type": "function",
+      "name": "load_json",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "lineRange": [
+        45,
+        51
+      ],
+      "summary": "Loads a JSON dataset file from the configured BIRD data directory with an existence check.",
+      "tags": [
+        "file-io",
+        "json",
+        "ingestion"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/scripts/ingest_bird.py:reset_tables",
+      "type": "function",
+      "name": "reset_tables",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "lineRange": [
+        59,
+        69
+      ],
+      "summary": "Truncates the five metadata tables and restarts identities before an idempotent import.",
+      "tags": [
+        "database",
+        "reset",
+        "idempotency"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/scripts/ingest_bird.py:_primary_key_indexes",
+      "type": "function",
+      "name": "_primary_key_indexes",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "lineRange": [
+        72,
+        81
+      ],
+      "summary": "Normalizes BIRD primary-key declarations, including composite keys, into a flat index set.",
+      "tags": [
+        "normalization",
+        "primary-key",
+        "bird"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/scripts/ingest_bird.py:ingest_schema",
+      "type": "function",
+      "name": "ingest_schema",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "lineRange": [
+        84,
+        197
+      ],
+      "summary": "Imports BIRD tables, columns, primary-key markers, and foreign keys into SQLAlchemy models.",
+      "tags": [
+        "ingestion",
+        "schema",
+        "foreign-key"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/scripts/ingest_bird.py:ingest_knowledge",
+      "type": "function",
+      "name": "ingest_knowledge",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "lineRange": [
+        200,
+        240
+      ],
+      "summary": "Imports deduplicated BIRD evidence as glossaries and all question-SQL pairs as historical knowledge.",
+      "tags": [
+        "ingestion",
+        "glossary",
+        "question-answer"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/ingest_bird.py:build_vector_documents",
+      "type": "function",
+      "name": "build_vector_documents",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "lineRange": [
+        248,
+        274
+      ],
+      "summary": "Transforms all imported tables, columns, glossaries, and questions into an ordered document collection.",
+      "tags": [
+        "document-mapping",
+        "batch",
+        "retrieval"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/ingest_bird.py:ingest_vectors",
+      "type": "function",
+      "name": "ingest_vectors",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "lineRange": [
+        277,
+        300
+      ],
+      "summary": "Initializes the vector table, embeds documents in bounded batches, and reports ingestion completion.",
+      "tags": [
+        "embeddings",
+        "batch-processing",
+        "pgvector"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/ingest_bird.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "lineRange": [
+        306,
+        326
+      ],
+      "summary": "Runs the module's command-line workflow and validates required runtime configuration.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "application-bootstrap"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/scripts/search_demo.py",
+      "type": "file",
+      "name": "search_demo.py",
+      "filePath": "data-agent-py/scripts/search_demo.py",
+      "summary": "Provides a command-line demonstration that searches tables, columns, glossaries, and historical questions for a natural-language query.",
+      "tags": [
+        "cli",
+        "retrieval",
+        "diagnostics",
+        "demonstration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/search_demo.py:search_all",
+      "type": "function",
+      "name": "search_all",
+      "filePath": "data-agent-py/scripts/search_demo.py",
+      "lineRange": [
+        23,
+        45
+      ],
+      "summary": "Searches all four knowledge categories and prints ranked, truncated results for a query.",
+      "tags": [
+        "cli",
+        "retrieval",
+        "diagnostics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/search_demo.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "data-agent-py/scripts/search_demo.py",
+      "lineRange": [
+        48,
+        61
+      ],
+      "summary": "Runs the module's command-line workflow and validates required runtime configuration.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "application-bootstrap"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "function:data-agent-py/app/main.py:build_app",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_table",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_column",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_glossary",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_question",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "class:data-agent-py/app/retrieval/document_mapper.py:VectorDocument",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:_get_client",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:embed_texts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:embed_one",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:init_schema",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:add_documents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:search",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:count",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:search_by_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:_to_vector_literal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:load_json",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:reset_tables",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:_primary_key_indexes",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:ingest_schema",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:ingest_knowledge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:build_vector_documents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:ingest_vectors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "function:data-agent-py/scripts/search_demo.py:search_all",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "function:data-agent-py/scripts/search_demo.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "function:data-agent-py/app/main.py:build_app",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "class:data-agent-py/app/retrieval/document_mapper.py:VectorDocument",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_table",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_column",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_glossary",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_question",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:_get_client",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:embed_texts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:embed_one",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:init_schema",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:add_documents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:search",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:count",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:search_by_text",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:_to_vector_literal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:load_json",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:reset_tables",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:_primary_key_indexes",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:ingest_schema",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:ingest_knowledge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:build_vector_documents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:ingest_vectors",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "function:data-agent-py/scripts/ingest_bird.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "function:data-agent-py/scripts/search_demo.py:search_all",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "function:data-agent-py/scripts/search_demo.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/a2a/agent_card.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/main.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/embeddings.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/retrieval/vector_store.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/embeddings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/ingest_bird.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/embeddings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/search_demo.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:data-agent-py/app/main.py:build_app",
+      "target": "function:data-agent-py/app/a2a/agent_card.py:build_agent_card",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/main.py:build_app",
+      "target": "class:data-agent-py/app/a2a/executor.py:GraphAgentExecutor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/retrieval/vector_store.py:search_by_text",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:embed_one",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/ingest_bird.py:build_vector_documents",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_table",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/ingest_bird.py:build_vector_documents",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_column",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/ingest_bird.py:build_vector_documents",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_glossary",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/ingest_bird.py:build_vector_documents",
+      "target": "function:data-agent-py/app/retrieval/document_mapper.py:from_question",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/ingest_bird.py:ingest_vectors",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:init_schema",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/ingest_bird.py:ingest_vectors",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:embed_texts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/ingest_bird.py:ingest_vectors",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:add_documents",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/ingest_bird.py:ingest_vectors",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:count",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/search_demo.py:search_all",
+      "target": "function:data-agent-py/app/retrieval/embeddings.py:embed_one",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/scripts/search_demo.py:search_all",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:search",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

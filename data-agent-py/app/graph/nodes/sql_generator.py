@@ -80,7 +80,7 @@ async def sql_generator_node(state: AgentState) -> dict:
         #   step_N_error        → Supervisor 做通用失败判定
         #   step_N_sqlgen_error → 单独保留根因，免得被执行阶段的错误覆盖
         return {
-            StateKey.SQL_GENERATION_RESULT: "",
+            StateKey.SQL_GENERATION_RESULT: "",#结构是空字符串
             StateKey.EXECUTION_OUTPUT: {
                 f"step_{current_step}_error": summary,
                 f"step_{current_step}_sqlgen_error": summary,

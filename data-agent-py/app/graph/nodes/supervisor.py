@@ -153,7 +153,7 @@ def _build_agent_trace(state: AgentState, history) -> str:
             line += f" | 指令: {instruction}"
         line += _format_errors(output, step_no)
         lines.append(line + "\n")
-
+#这以下不能看懂
     # 最后一步是否失败——失败了就不展示"最近产出"，
     # 免得把上一轮遗留的旧结果当成本轮的成果，误导大模型
     last_step_no = len(history)

@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "id": "file:data-agent-frontend/src/App.vue",
+      "type": "file",
+      "name": "App.vue",
+      "filePath": "data-agent-frontend/src/App.vue",
+      "summary": "Defines the frontend application shell and global visual system, rendering routed pages through a transition while applying the Material-derived theme for workflow cards and controls.",
+      "tags": [
+        "frontend-shell",
+        "routing",
+        "global-styles",
+        "theme",
+        "vue"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Vue single-file component combining a router-view template with extensive scoped global CSS custom properties."
+    },
+    {
+      "id": "file:data-agent-frontend/src/main.ts",
+      "type": "file",
+      "name": "main.ts",
+      "filePath": "data-agent-frontend/src/main.ts",
+      "summary": "Bootstraps the Vue application, installs Element Plus, Pinia, and the router, and registers the complete Element Plus icon set before mounting the root component.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "pinia",
+        "element-plus",
+        "vue"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Registers every Element Plus icon through Object.entries before mounting the application."
+    },
+    {
+      "id": "file:data-agent-frontend/src/router/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "data-agent-frontend/src/router/index.ts",
+      "summary": "Configures browser-history routing between the landing page and the interactive workspace where agent workflow traces are displayed.",
+      "tags": [
+        "routing",
+        "navigation",
+        "vue-router",
+        "frontend"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:data-agent-frontend/src/main.ts",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-frontend/src/main.ts",
+      "target": "file:data-agent-frontend/src/router/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-frontend/src/App.vue",
+      "target": "file:data-agent-frontend/src/router/index.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

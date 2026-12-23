@@ -1,0 +1,31 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "batchFiles": [
+    {
+      "path": "data-agent-frontend/src/App.vue",
+      "language": "vue",
+      "sizeLines": 693,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/main.ts",
+      "language": "typescript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/router/index.ts",
+      "language": "typescript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "data-agent-frontend/src/App.vue": [],
+    "data-agent-frontend/src/main.ts": [
+      "data-agent-frontend/src/App.vue",
+      "data-agent-frontend/src/router/index.ts"
+    ],
+    "data-agent-frontend/src/router/index.ts": []
+  }
+}

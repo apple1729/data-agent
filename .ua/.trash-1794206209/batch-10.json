@@ -1,0 +1,85 @@
+{
+  "nodes": [
+    {
+      "id": "config:data-agent-py/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "data-agent-py/.env.example",
+      "summary": "Documents the backend environment contract for the A2A service, PostgreSQL, DashScope models, embeddings, and the Dockerized Python execution sandbox.",
+      "tags": [
+        "configuration",
+        "environment",
+        "backend",
+        "python-sandbox"
+      ],
+      "complexity": "simple",
+      "languageNotes": "The example groups variables by runtime stage and intentionally leaves the DashScope API key blank for local configuration."
+    },
+    {
+      "id": "document:data-agent-py/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "data-agent-py/README.md",
+      "summary": "Explains how to install, run, and validate the Python A2A skeleton, including agent-card discovery, JSON-RPC streaming, and the transition toward the full LangGraph implementation.",
+      "tags": [
+        "documentation",
+        "a2a",
+        "getting-started",
+        "python-backend"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:data-agent-py/pyproject.toml",
+      "type": "config",
+      "name": "pyproject.toml",
+      "filePath": "data-agent-py/pyproject.toml",
+      "summary": "Defines the Python package metadata and runtime dependencies for the FastAPI, A2A, SQLAlchemy, PostgreSQL, DashScope, and LangGraph backend.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "python",
+        "dependencies"
+      ],
+      "complexity": "simple",
+      "languageNotes": "The project uses setuptools package discovery for both app and scripts packages and constrains Python to versions 3.11 through 3.13."
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:data-agent-py/.env.example",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-py/.env.example",
+      "target": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-py/pyproject.toml",
+      "target": "file:data-agent-py/app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:data-agent-py/README.md",
+      "target": "file:data-agent-py/app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:data-agent-py/README.md",
+      "target": "file:data-agent-py/app/a2a/agent_card.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

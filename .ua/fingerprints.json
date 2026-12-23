@@ -1,0 +1,4343 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "d861cf3eedd61e43f1d36a51fe3c201825cb4cd5",
+  "generatedAt": "2026-11-09T06:36:26.197Z",
+  "files": {
+    "A2A整体调用链.drawio": {
+      "filePath": "A2A整体调用链.drawio",
+      "contentHash": "f716dece12db6057da8aac5b4b6a937a6f1d2060e835126b1672fb1096b0c22c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 92,
+      "hasStructuralAnalysis": false
+    },
+    "DATA.md": {
+      "filePath": "DATA.md",
+      "contentHash": "cc3dd0660c96e05b0b9821b1d34b419745e6bfbdc3c308e2c7efe82124194fe2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 296,
+      "hasStructuralAnalysis": false
+    },
+    "DOCKER.md": {
+      "filePath": "DOCKER.md",
+      "contentHash": "010f5514935d0d34a22c6d302224e66740d530077cfa0dd585ab2b4c418b6ca0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 112,
+      "hasStructuralAnalysis": false
+    },
+    "INTERVIEW.md": {
+      "filePath": "INTERVIEW.md",
+      "contentHash": "d2152493d09715df7cd9892a959b94e3f7a6bb3524783c342f0f98a53405cfda",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 284,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "8ad3308ab9b62393f8e6afdd31cb7597bc150f97985f0ce0e9152a64a67805bd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 221,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/.gitattributes": {
+      "filePath": "data-agent-frontend/.gitattributes",
+      "contentHash": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/.oxlintrc.json": {
+      "filePath": "data-agent-frontend/.oxlintrc.json",
+      "contentHash": "58cbfc88952fb4161e8c8f0e6ae42dec56ef318030bd98e74cd3f56144aa0e45",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/.prettierrc.json": {
+      "filePath": "data-agent-frontend/.prettierrc.json",
+      "contentHash": "f676d50058f1d9c72b54328a9a44c0f0df5ad31be3252849ab910ce83123cca6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/README.md": {
+      "filePath": "data-agent-frontend/README.md",
+      "contentHash": "a6e53199997fad9f38863693414ff935fc492ffe3d9c07eafd633b83ed57d9e4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 49,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/env.d.ts": {
+      "filePath": "data-agent-frontend/env.d.ts",
+      "contentHash": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/eslint.config.ts": {
+      "filePath": "data-agent-frontend/eslint.config.ts",
+      "contentHash": "4aaed3af724a98905d44ff7c7a20b5cecd0dfd142789f40d072972bffaba3884",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "eslint/config",
+          "specifiers": [
+            "globalIgnores"
+          ]
+        },
+        {
+          "source": "@vue/eslint-config-typescript",
+          "specifiers": [
+            "defineConfigWithVueTs",
+            "vueTsConfigs"
+          ]
+        },
+        {
+          "source": "eslint-plugin-vue",
+          "specifiers": [
+            "pluginVue"
+          ]
+        },
+        {
+          "source": "eslint-plugin-oxlint",
+          "specifiers": [
+            "pluginOxlint"
+          ]
+        },
+        {
+          "source": "eslint-config-prettier/flat",
+          "specifiers": [
+            "skipFormatting"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/index.html": {
+      "filePath": "data-agent-frontend/index.html",
+      "contentHash": "f2174e2a35991fdccb2a9f2c336d52c5f09244fa86ca7baaec523754d083a6ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/package.json": {
+      "filePath": "data-agent-frontend/package.json",
+      "contentHash": "cab3c636cd4945943d3d431f4afa96d85bc01edf488e3d4bd9df13670612409b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 54,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/scripts/generate-api.js": {
+      "filePath": "data-agent-frontend/scripts/generate-api.js",
+      "contentHash": "e545982246cf364de2daa3983c59195ab0f728579d26b62945770e0a9f4fb6f6",
+      "functions": [
+        {
+          "name": "traverseDirectory",
+          "params": [
+            "directoryPath"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "replaceInFile",
+          "params": [
+            "filePath"
+          ],
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "http",
+          "specifiers": [
+            "http"
+          ]
+        },
+        {
+          "source": "fs",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "fs-extra",
+          "specifiers": [
+            "fse"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuidv4"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "path",
+          "specifiers": [
+            "path"
+          ]
+        },
+        {
+          "source": "adm-zip",
+          "specifiers": [
+            "AdmZip"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 79,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/src/App.vue": {
+      "filePath": "data-agent-frontend/src/App.vue",
+      "contentHash": "5ab423048909cc978dd648476ed266938d3468870b20335bb916b3014ee570bf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 694,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/evidence-recall-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "contentHash": "c9cbe11c715a87d1af519a6684f87e0f6b104906cc419721b72157c506935e65",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 160,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/feasibility-assessment-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "contentHash": "210c4f54cfffbb947e8830d30269aae30aeda4d6ebb208de70a799526489f231",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 110,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/human-feedback-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "contentHash": "94140842605013b95c64f6bbf1c67aedab82fe3bf6d4faf30330add3b14da736",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 142,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/markdown-message.vue": {
+      "filePath": "data-agent-frontend/src/components/markdown-message.vue",
+      "contentHash": "d7f655bdbd0a41313d9ec07326af75c6565629acb45325d5c164912c32c18062",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 70,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/planner-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/planner-node-card.vue",
+      "contentHash": "2d752d6b1f0ed0d9b5e009d9cb925b3cd3bc982e168150ba24c2797c3e313b07",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 264,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/python-analysis-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "contentHash": "c757a3f5334a3f333c83735df5391185421dc704183a6b5a0fd0fad169dcb621",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 122,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/python-execution-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/python-execution-node-card.vue",
+      "contentHash": "a4ce2372f43ffd18bf8f9bf79c71adbfd77c69f0af1391745d6f37dea01e0cd9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/python-generation-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/python-generation-node-card.vue",
+      "contentHash": "457efca34991a948889e324024a0c55bcd9e44d7cbfb1c27b59cff694a624050",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 116,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/report-generation-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/report-generation-node-card.vue",
+      "contentHash": "5ee2797443100f1446d38a76d1ae41ea6a91c8fcd4112d026ec39c631b86c387",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 148,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/scheme-recall-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "contentHash": "068073723416f4722ed4baa33304d21d26fba2e837f9141c6744f2a490d0db3c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 208,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/sql-execution-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "contentHash": "bb32aa506e3dbc98824d578e763fa8179782644362aae7a5751cd7dfa4e023e1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 215,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/sql-generation-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "contentHash": "39235cde89b66c136771e8163558f4218d878a7748ca7044bfd912c9cbd4d95b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 113,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/supervisor-trace-card.vue": {
+      "filePath": "data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "contentHash": "e5830697c275a828e0131b94b2d737ea2a7e7d5fa4e839e296ba6624cb2a0dd9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 524,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/components/table-relation-node-card.vue": {
+      "filePath": "data-agent-frontend/src/components/table-relation-node-card.vue",
+      "contentHash": "edb0b44124a391d5f3c066b48c6f480a63f599a57cef8c603154b7b977534245",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 250,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/constants/data-agent-graph-spec.ts": {
+      "filePath": "data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "contentHash": "9111b1453c085b69a22431eb7118b1c4ee944b2ccba6b3fce37d5d3cc70b1169",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "DATA_AGENT_GRAPH_NODE",
+        "DATA_AGENT_NODE_ORDER",
+        "DATA_AGENT_ARTIFACT_OUTPUT",
+        "DATA_AGENT_MESSAGE_METADATA",
+        "DATA_AGENT_STATE_KEY_RECALL",
+        "DATA_AGENT_STATE_KEY_EXECUTION",
+        "DATA_AGENT_STATE_KEY_PLANNING",
+        "DATA_AGENT_STATE_KEY_HUMAN_REVIEW"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/src/main.ts": {
+      "filePath": "data-agent-frontend/src/main.ts",
+      "contentHash": "81f0a42ba8e6b775f83d9d6a204876136a540c42ce1eccefdfc1574dad8205b9",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vue",
+          "specifiers": [
+            "createApp"
+          ]
+        },
+        {
+          "source": "pinia",
+          "specifiers": [
+            "createPinia"
+          ]
+        },
+        {
+          "source": "element-plus",
+          "specifiers": [
+            "ElementPlus"
+          ]
+        },
+        {
+          "source": "element-plus/dist/index.css",
+          "specifiers": []
+        },
+        {
+          "source": "@element-plus/icons-vue",
+          "specifiers": [
+            "* as ElementPlusIconsVue"
+          ]
+        },
+        {
+          "source": "./App.vue",
+          "specifiers": [
+            "App"
+          ]
+        },
+        {
+          "source": "./router",
+          "specifiers": [
+            "router"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/src/router/index.ts": {
+      "filePath": "data-agent-frontend/src/router/index.ts",
+      "contentHash": "a129843b1f29e731d2d8be00d91b8bdca4c34ad6a26506f803df34356d19261d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vue-router",
+          "specifiers": [
+            "createRouter",
+            "createWebHistory"
+          ]
+        },
+        {
+          "source": "@/views/HomePage.vue",
+          "specifiers": [
+            "HomePage"
+          ]
+        },
+        {
+          "source": "@/views/WorkspacePage.vue",
+          "specifiers": [
+            "WorkspacePage"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/src/stores/counter.ts": {
+      "filePath": "data-agent-frontend/src/stores/counter.ts",
+      "contentHash": "020df900053c3934ba667626d2ce87127be2e71a77aeaf4089f0070a0d4a1af1",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vue",
+          "specifiers": [
+            "ref",
+            "computed"
+          ]
+        },
+        {
+          "source": "pinia",
+          "specifiers": [
+            "defineStore"
+          ]
+        }
+      ],
+      "exports": [
+        "useCounterStore"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/src/utils/api-instance.ts": {
+      "filePath": "data-agent-frontend/src/utils/api-instance.ts",
+      "contentHash": "170676221fcb92932cd3b66e82511664314df7a79fd0a5436d30ccadff67627d",
+      "functions": [
+        {
+          "name": "getAgentCard",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@a2a-js/sdk",
+          "specifiers": [
+            "AgentCard"
+          ]
+        },
+        {
+          "source": "@/utils/request",
+          "specifiers": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        "getAgentCard"
+      ],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/src/utils/request.ts": {
+      "filePath": "data-agent-frontend/src/utils/request.ts",
+      "contentHash": "4ccdb7f4220546770876be7b3ed8e081f6935094674bc03c2b2aa7e81d387da0",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "axios",
+          "specifiers": [
+            "axios"
+          ]
+        }
+      ],
+      "exports": [
+        "request"
+      ],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-frontend/src/views/HomePage.vue": {
+      "filePath": "data-agent-frontend/src/views/HomePage.vue",
+      "contentHash": "93e24ef80c6db9b7c2556944a6383301428d0ac7dd73585c2d823382a565685c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1467,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/src/views/WorkspacePage.vue": {
+      "filePath": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "contentHash": "864c74cebd71a681f47ddbecdf6ff79dafde6096c30026a18cd4990a24947c35",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2025,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/tsconfig.app.json": {
+      "filePath": "data-agent-frontend/tsconfig.app.json",
+      "contentHash": "92496d0db20bb707be8b697a9dc316c7ded1011f8a9998a472c89f3e612822f2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/tsconfig.json": {
+      "filePath": "data-agent-frontend/tsconfig.json",
+      "contentHash": "3dd280df663fb5fbe9e85e5981289d27a7120b97a852827dd16e0ac296836d1b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/tsconfig.node.json": {
+      "filePath": "data-agent-frontend/tsconfig.node.json",
+      "contentHash": "72dbb38a180d6832378935c54353979bf05436c8b9ffd931af742af5991b6e03",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 28,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-frontend/vite.config.ts": {
+      "filePath": "data-agent-frontend/vite.config.ts",
+      "contentHash": "eb3cb8ac84ea481df68e1253469eb4ba0de64a7c5b082f9ec7aedf3cd2bc9eba",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath",
+            "URL"
+          ]
+        },
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-vue",
+          "specifiers": [
+            "vue"
+          ]
+        },
+        {
+          "source": "vite-plugin-vue-devtools",
+          "specifiers": [
+            "vueDevTools"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/.env.example": {
+      "filePath": "data-agent-py/.env.example",
+      "contentHash": "8b95ebe702ff735b9d40d689d45d078fe2d8708504911c4e6029b73cc2a107e9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/README.md": {
+      "filePath": "data-agent-py/README.md",
+      "contentHash": "3cf79df2b54d12616cb90c98b93143515c045471c90a8b780e4e15055797a553",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 65,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/__init__.py": {
+      "filePath": "data-agent-py/app/__init__.py",
+      "contentHash": "6618e9982578c54b26ee3b00b0e46cc36ab2175045a1b44879b8e80abe35d869",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/a2a/__init__.py": {
+      "filePath": "data-agent-py/app/a2a/__init__.py",
+      "contentHash": "df0cf3fe651e354fcb111106d15145b661ada121b03f2f0ab16e030358ba3dfe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/a2a/agent_card.py": {
+      "filePath": "data-agent-py/app/a2a/agent_card.py",
+      "contentHash": "172c619f0f875de3e6566117e84c930c3fd5f53aaa48e66f4836733b58022b13",
+      "functions": [
+        {
+          "name": "build_agent_card",
+          "params": [],
+          "returnType": "AgentCard",
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "a2a.types",
+          "specifiers": [
+            "AgentCapabilities",
+            "AgentCard",
+            "AgentInterface",
+            "AgentSkill"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "build_agent_card"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/a2a/executor.py": {
+      "filePath": "data-agent-py/app/a2a/executor.py",
+      "contentHash": "52ebb3fba854a7d7af3269a7157868dee9f3ced1f5272df39f1a8e17725d8555",
+      "functions": [
+        {
+          "name": "_summarize",
+          "params": [
+            "update"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "_node_output_text",
+          "params": [
+            "node_name",
+            "update"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "_metadata_to_dict",
+          "params": [
+            "metadata"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [
+        {
+          "name": "GraphAgentExecutor",
+          "methods": [
+            "__init__",
+            "execute",
+            "cancel"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 125
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "a2a.server.agent_execution",
+          "specifiers": [
+            "AgentExecutor",
+            "RequestContext"
+          ]
+        },
+        {
+          "source": "a2a.server.events",
+          "specifiers": [
+            "EventQueue"
+          ]
+        },
+        {
+          "source": "a2a.server.tasks",
+          "specifiers": [
+            "TaskUpdater"
+          ]
+        },
+        {
+          "source": "a2a.types",
+          "specifiers": [
+            "Part",
+            "Task",
+            "TaskState",
+            "TaskStatus"
+          ]
+        },
+        {
+          "source": "a2a.utils.errors",
+          "specifiers": [
+            "UnsupportedOperationError"
+          ]
+        },
+        {
+          "source": "google.protobuf",
+          "specifiers": [
+            "json_format"
+          ]
+        },
+        {
+          "source": "app.graph.builder",
+          "specifiers": [
+            "compile_graph"
+          ]
+        },
+        {
+          "source": "app.graph.node_names",
+          "specifiers": [
+            "END_ARTIFACT_NAME",
+            "GraphNode"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "StateKey"
+          ]
+        }
+      ],
+      "exports": [
+        "GraphAgentExecutor",
+        "_summarize",
+        "_node_output_text",
+        "_metadata_to_dict"
+      ],
+      "totalLines": 215,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/db/__init__.py": {
+      "filePath": "data-agent-py/app/db/__init__.py",
+      "contentHash": "05ff4f0a6cf5185cbbbb3b4cb002e6d8d32101d5b8a86210b9358e306fecd846",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/db/business_db.py": {
+      "filePath": "data-agent-py/app/db/business_db.py",
+      "contentHash": "755924e008beb7bb681a83d05330f68cfb4d287c79332a0489bd422d1e94bce0",
+      "functions": [
+        {
+          "name": "get_database_path",
+          "params": [
+            "database_id"
+          ],
+          "returnType": "Path",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "connect",
+          "params": [
+            "database_id"
+          ],
+          "returnType": "sqlite3.Connection",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "available_databases",
+          "params": [],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sqlite3",
+          "specifiers": [
+            "sqlite3"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "get_database_path",
+        "connect",
+        "available_databases"
+      ],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/db/database.sql": {
+      "filePath": "data-agent-py/app/db/database.sql",
+      "contentHash": "761c87fbe49052c7e1c35dcc5731e38766e55e0d8f81ca303c1c96c2ecee6eec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/db/init-pgvector.sql": {
+      "filePath": "data-agent-py/app/db/init-pgvector.sql",
+      "contentHash": "bb508cf3f08f058bc0877b951c9afbfaea6bf24e40404d149f7540475677541b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/db/knowledge_repo.py": {
+      "filePath": "data-agent-py/app/db/knowledge_repo.py",
+      "contentHash": "0d1dc64ac8bbb691365c1341c3fa9005634ee5b4af10ddca12945a6649ad9af4",
+      "functions": [
+        {
+          "name": "find_questions_by_ids",
+          "params": [
+            "ids"
+          ],
+          "returnType": "list[QuestionKnowledge]",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "app.db.models",
+          "specifiers": [
+            "QuestionKnowledge"
+          ]
+        },
+        {
+          "source": "app.db.session",
+          "specifiers": [
+            "SessionLocal"
+          ]
+        }
+      ],
+      "exports": [
+        "find_questions_by_ids"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/db/models.py": {
+      "filePath": "data-agent-py/app/db/models.py",
+      "contentHash": "75b3b35ace9170661f5953eb0a238950082e79cc8d4614859061f64af535d1a7",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Base",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "DbTable",
+          "methods": [],
+          "properties": [
+            "id",
+            "name",
+            "description",
+            "database_id",
+            "columns"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "DbColumn",
+          "methods": [],
+          "properties": [
+            "id",
+            "name",
+            "type",
+            "description",
+            "is_primary_key",
+            "table_id",
+            "table"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "DbForeignKey",
+          "methods": [],
+          "properties": [
+            "id",
+            "source_column_id",
+            "target_column_id",
+            "source_column",
+            "target_column"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "GlossaryKnowledge",
+          "methods": [],
+          "properties": [
+            "id",
+            "database_id",
+            "term",
+            "description",
+            "synonyms"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "QuestionKnowledge",
+          "methods": [],
+          "properties": [
+            "id",
+            "database_id",
+            "question",
+            "answer"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "Boolean",
+            "ForeignKey",
+            "String",
+            "Text",
+            "UniqueConstraint"
+          ]
+        },
+        {
+          "source": "sqlalchemy.dialects.postgresql",
+          "specifiers": [
+            "UUID"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "DeclarativeBase",
+            "Mapped",
+            "mapped_column",
+            "relationship"
+          ]
+        }
+      ],
+      "exports": [
+        "Base",
+        "DbTable",
+        "DbColumn",
+        "DbForeignKey",
+        "GlossaryKnowledge",
+        "QuestionKnowledge"
+      ],
+      "totalLines": 115,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/db/schema_repo.py": {
+      "filePath": "data-agent-py/app/db/schema_repo.py",
+      "contentHash": "b933f30c616713d233f42f53056a76ea3378c6d043127bee349533fe1d9ca717",
+      "functions": [
+        {
+          "name": "find_foreign_keys_by_database",
+          "params": [
+            "database_id"
+          ],
+          "returnType": "list[DbForeignKey]",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "find_tables_with_columns",
+          "params": [
+            "table_ids"
+          ],
+          "returnType": "list[DbTable]",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "find_all_tables_with_columns",
+          "params": [
+            "database_id"
+          ],
+          "returnType": "list[DbTable]",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "find_tables_by_database_and_names",
+          "params": [
+            "database_id",
+            "names"
+          ],
+          "returnType": "list[DbTable]",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "joinedload",
+            "selectinload"
+          ]
+        },
+        {
+          "source": "app.db.models",
+          "specifiers": [
+            "DbColumn",
+            "DbForeignKey",
+            "DbTable"
+          ]
+        },
+        {
+          "source": "app.db.session",
+          "specifiers": [
+            "SessionLocal"
+          ]
+        }
+      ],
+      "exports": [
+        "find_foreign_keys_by_database",
+        "find_tables_with_columns",
+        "find_all_tables_with_columns",
+        "find_tables_by_database_and_names"
+      ],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/db/session.py": {
+      "filePath": "data-agent-py/app/db/session.py",
+      "contentHash": "259f16be0bf67271e7e0ed8071afb92623d10718169b89659cfbeb947896145e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "create_engine"
+          ]
+        },
+        {
+          "source": "sqlalchemy.orm",
+          "specifiers": [
+            "sessionmaker"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/domain/__init__.py": {
+      "filePath": "data-agent-py/app/domain/__init__.py",
+      "contentHash": "7ddd0e875495188bdc69a82b707be3a751258b20008124d48738cc803af78c04",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/domain/python_result.py": {
+      "filePath": "data-agent-py/app/domain/python_result.py",
+      "contentHash": "690ec79303e23de3a88eff1df69391db935182bdd42d96e0f18ab547166a06e1",
+      "functions": [],
+      "classes": [
+        {
+          "name": "PythonExecutionResult",
+          "methods": [],
+          "properties": [
+            "success",
+            "output",
+            "error"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "Field"
+          ]
+        }
+      ],
+      "exports": [
+        "PythonExecutionResult"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/domain/result_set.py": {
+      "filePath": "data-agent-py/app/domain/result_set.py",
+      "contentHash": "dba9708f2dba51589b69ccac0faac3f556f8932abf246975b230900f4974b7c0",
+      "functions": [
+        {
+          "name": "build_result_set",
+          "params": [
+            "description",
+            "rows"
+          ],
+          "returnType": "SqlResultSet",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "build_display_spec",
+          "params": [
+            "result_set"
+          ],
+          "returnType": "DisplaySpec",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_clean_name",
+          "params": [
+            "name"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [
+        {
+          "name": "SqlResultSet",
+          "methods": [],
+          "properties": [
+            "column",
+            "data",
+            "errorMsg"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "DisplaySpec",
+          "methods": [],
+          "properties": [
+            "type",
+            "title",
+            "x",
+            "y"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "SqlExecuteResult",
+          "methods": [],
+          "properties": [
+            "resultSet",
+            "display"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "Field"
+          ]
+        }
+      ],
+      "exports": [
+        "SqlResultSet",
+        "DisplaySpec",
+        "SqlExecuteResult",
+        "build_result_set",
+        "build_display_spec",
+        "_clean_name"
+      ],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/domain/schema.py": {
+      "filePath": "data-agent-py/app/domain/schema.py",
+      "contentHash": "65f8264439fb5e0b07b4259cecaa146aa9b106c85383eb08437d5ad268cda610",
+      "functions": [],
+      "classes": [
+        {
+          "name": "DbColumnView",
+          "methods": [],
+          "properties": [
+            "name",
+            "type",
+            "description",
+            "isPrimaryKey"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "DbTableView",
+          "methods": [],
+          "properties": [
+            "name",
+            "columns"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "ForeignKeyTableView",
+          "methods": [],
+          "properties": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "ForeignKeyColumnView",
+          "methods": [],
+          "properties": [
+            "name",
+            "dbTable"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "DbForeignKeyView",
+          "methods": [
+            "to_expression"
+          ],
+          "properties": [
+            "sourceColumn",
+            "targetColumn"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "Schema",
+          "methods": [
+            "build_scheme_prompt",
+            "_build_table_prompt"
+          ],
+          "properties": [
+            "databaseId",
+            "dbTables",
+            "dbForeignKeys",
+            "enableExampleSampling"
+          ],
+          "exported": true,
+          "lineCount": 51
+        }
+      ],
+      "imports": [
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "Field"
+          ]
+        }
+      ],
+      "exports": [
+        "DbColumnView",
+        "DbTableView",
+        "ForeignKeyTableView",
+        "ForeignKeyColumnView",
+        "DbForeignKeyView",
+        "Schema"
+      ],
+      "totalLines": 121,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/__init__.py": {
+      "filePath": "data-agent-py/app/graph/__init__.py",
+      "contentHash": "11e528ceb41bd21186b1451708667e296b1c7f75c4a5baab583f3a2d6bf3f9e4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/builder.py": {
+      "filePath": "data-agent-py/app/graph/builder.py",
+      "contentHash": "5e7bb8bf15d4add4600e4111d0da1fffa508694b1edece39e18c39596065ac16",
+      "functions": [
+        {
+          "name": "build_graph",
+          "params": [],
+          "returnType": "StateGraph",
+          "exported": true,
+          "lineCount": 72
+        },
+        {
+          "name": "compile_graph",
+          "params": [],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "langgraph.graph",
+          "specifiers": [
+            "END",
+            "START",
+            "StateGraph"
+          ]
+        },
+        {
+          "source": "langgraph.checkpoint.memory",
+          "specifiers": [
+            "MemorySaver"
+          ]
+        },
+        {
+          "source": "app.graph.edges",
+          "specifiers": [
+            "feasibility_edge",
+            "human_feedback_edge",
+            "supervisor_edge"
+          ]
+        },
+        {
+          "source": "app.graph.node_names",
+          "specifiers": [
+            "END_ARTIFACT_NAME",
+            "GraphNode"
+          ]
+        },
+        {
+          "source": "app.graph.nodes",
+          "specifiers": [
+            "evidence_recall_node",
+            "feasibility_node",
+            "human_feedback_node",
+            "planner_node",
+            "python_analyze_node",
+            "python_execute_node",
+            "python_generator_node",
+            "report_generator_node",
+            "scheme_recall_node",
+            "sql_execute_node",
+            "sql_generator_node",
+            "supervisor_node",
+            "table_relation_node"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState"
+          ]
+        }
+      ],
+      "exports": [
+        "build_graph",
+        "compile_graph"
+      ],
+      "totalLines": 149,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/edges.py": {
+      "filePath": "data-agent-py/app/graph/edges.py",
+      "contentHash": "d1f2ea356bbf75d2976bbdfeff1ebc5d87184ae6acd9ea09703b92616d69544a",
+      "functions": [
+        {
+          "name": "feasibility_edge",
+          "params": [
+            "state"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "human_feedback_edge",
+          "params": [
+            "state"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "supervisor_edge",
+          "params": [
+            "state"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "app.graph.node_names",
+          "specifiers": [
+            "GraphNode"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        }
+      ],
+      "exports": [
+        "feasibility_edge",
+        "human_feedback_edge",
+        "supervisor_edge"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/node_names.py": {
+      "filePath": "data-agent-py/app/graph/node_names.py",
+      "contentHash": "759bafb5bc6fae39b9e9536433436acd73a78b9f57dce25a682673305b0b3b56",
+      "functions": [],
+      "classes": [
+        {
+          "name": "GraphNode",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "GraphNode"
+      ],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/__init__.py": {
+      "filePath": "data-agent-py/app/graph/nodes/__init__.py",
+      "contentHash": "82cd1c3ee30539d20b33b8afd2bbceb1022ee95efc7f7ef96a290ba29a62435e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "app.graph.nodes.evidence_recall",
+          "specifiers": [
+            "evidence_recall_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.feasibility",
+          "specifiers": [
+            "feasibility_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.human_feedback",
+          "specifiers": [
+            "human_feedback_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.planner",
+          "specifiers": [
+            "planner_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.python_analyze",
+          "specifiers": [
+            "python_analyze_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.python_execute",
+          "specifiers": [
+            "python_execute_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.python_generator",
+          "specifiers": [
+            "python_generator_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.report_generator",
+          "specifiers": [
+            "report_generator_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.scheme_recall",
+          "specifiers": [
+            "scheme_recall_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.sql_execute",
+          "specifiers": [
+            "sql_execute_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.sql_generator",
+          "specifiers": [
+            "sql_generator_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.supervisor",
+          "specifiers": [
+            "supervisor_node"
+          ]
+        },
+        {
+          "source": "app.graph.nodes.table_relation",
+          "specifiers": [
+            "table_relation_node"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/evidence_recall.py": {
+      "filePath": "data-agent-py/app/graph/nodes/evidence_recall.py",
+      "contentHash": "7dd74eb17c2487ffbabb9d77829175c71e13f30491aeefc65d7fe6b4a84cb9a8",
+      "functions": [
+        {
+          "name": "evidence_recall_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 81
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "knowledge_repo"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "prompts",
+            "structured"
+          ]
+        },
+        {
+          "source": "app.llm.dto",
+          "specifiers": [
+            "EvidenceQueryRewrite"
+          ]
+        },
+        {
+          "source": "app.retrieval",
+          "specifiers": [
+            "vector_store"
+          ]
+        },
+        {
+          "source": "app.retrieval.document_mapper",
+          "specifiers": [
+            "VECTOR_TYPE_GLOSSARY",
+            "VECTOR_TYPE_QUESTION"
+          ]
+        }
+      ],
+      "exports": [
+        "evidence_recall_node"
+      ],
+      "totalLines": 112,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/feasibility.py": {
+      "filePath": "data-agent-py/app/graph/nodes/feasibility.py",
+      "contentHash": "a1451ce37eb67c776b00223cbbfd76dcd6c54478834c17cf4cb30c74bbae1d01",
+      "functions": [
+        {
+          "name": "feasibility_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "app.domain.schema",
+          "specifiers": [
+            "Schema"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "prompts"
+          ]
+        }
+      ],
+      "exports": [
+        "feasibility_node"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/human_feedback.py": {
+      "filePath": "data-agent-py/app/graph/nodes/human_feedback.py",
+      "contentHash": "da57791ec966d27484a99dde524e005dd9bbcd267a3678f9a248c7b72726a1f8",
+      "functions": [
+        {
+          "name": "human_feedback_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "app.graph.node_names",
+          "specifiers": [
+            "END_ARTIFACT_NAME",
+            "GraphNode"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        }
+      ],
+      "exports": [
+        "human_feedback_node"
+      ],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/planner.py": {
+      "filePath": "data-agent-py/app/graph/nodes/planner.py",
+      "contentHash": "b10ffeb3f8be3ad7573831601eacf67858d94c0d760719486f80c44294a95e36",
+      "functions": [
+        {
+          "name": "planner_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 45
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "app.domain.schema",
+          "specifiers": [
+            "Schema"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "prompts",
+            "structured"
+          ]
+        },
+        {
+          "source": "app.llm.dto",
+          "specifiers": [
+            "Plan"
+          ]
+        }
+      ],
+      "exports": [
+        "planner_node"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/python_analyze.py": {
+      "filePath": "data-agent-py/app/graph/nodes/python_analyze.py",
+      "contentHash": "0a8bb092aa946fdbfae897bc40ee09b7ba64a6b64a92a9b1fa60b8d35b2c6a11",
+      "functions": [
+        {
+          "name": "python_analyze_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 49
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "prompts"
+          ]
+        }
+      ],
+      "exports": [
+        "python_analyze_node"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/python_execute.py": {
+      "filePath": "data-agent-py/app/graph/nodes/python_execute.py",
+      "contentHash": "7b22ffb7ff49b30f3315675bcfdeb02963d3f8a0c70d410026f6befc19565313",
+      "functions": [
+        {
+          "name": "python_execute_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.sandbox",
+          "specifiers": [
+            "python_executor"
+          ]
+        }
+      ],
+      "exports": [
+        "python_execute_node"
+      ],
+      "totalLines": 80,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/python_generator.py": {
+      "filePath": "data-agent-py/app/graph/nodes/python_generator.py",
+      "contentHash": "5527bb60a00f5382b19d67bde4b6740481ba4a34cbe63165446e53d474d42c3f",
+      "functions": [
+        {
+          "name": "python_generator_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 62
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "app.domain.schema",
+          "specifiers": [
+            "Schema"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "markdown",
+            "prompts"
+          ]
+        },
+        {
+          "source": "app.llm.dto",
+          "specifiers": [
+            "Plan"
+          ]
+        }
+      ],
+      "exports": [
+        "python_generator_node"
+      ],
+      "totalLines": 91,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/report_generator.py": {
+      "filePath": "data-agent-py/app/graph/nodes/report_generator.py",
+      "contentHash": "ac6734eda13697c453c51a88834abf96673c4b9de609da58eb0a57aadb034cc7",
+      "functions": [
+        {
+          "name": "report_generator_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 34
+        },
+        {
+          "name": "_build_user_requirements_and_plan",
+          "params": [
+            "user_input",
+            "plan"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "_build_analysis_steps_and_data",
+          "params": [
+            "plan",
+            "execution_results"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "prompts"
+          ]
+        },
+        {
+          "source": "app.llm.dto",
+          "specifiers": [
+            "Plan"
+          ]
+        }
+      ],
+      "exports": [
+        "report_generator_node",
+        "_build_user_requirements_and_plan",
+        "_build_analysis_steps_and_data"
+      ],
+      "totalLines": 141,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/scheme_recall.py": {
+      "filePath": "data-agent-py/app/graph/nodes/scheme_recall.py",
+      "contentHash": "7534ba0bdae199a2ac13d425c823741054e03cb905e2093bfe3c41b34edd31a4",
+      "functions": [
+        {
+          "name": "scheme_recall_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.retrieval",
+          "specifiers": [
+            "vector_store"
+          ]
+        },
+        {
+          "source": "app.retrieval.document_mapper",
+          "specifiers": [
+            "VECTOR_TYPE_COLUMN",
+            "VECTOR_TYPE_TABLE"
+          ]
+        }
+      ],
+      "exports": [
+        "scheme_recall_node"
+      ],
+      "totalLines": 55,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/sql_execute.py": {
+      "filePath": "data-agent-py/app/graph/nodes/sql_execute.py",
+      "contentHash": "ebf32276c197d7d87c88105353dcf79548a575d025828588f9edf81ca130456a",
+      "functions": [
+        {
+          "name": "sql_execute_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 59
+        },
+        {
+          "name": "_run_sql",
+          "params": [
+            "database_id",
+            "sql"
+          ],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "business_db"
+          ]
+        },
+        {
+          "source": "app.domain.result_set",
+          "specifiers": [
+            "SqlExecuteResult",
+            "build_display_spec",
+            "build_result_set"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm.dto",
+          "specifiers": [
+            "Plan"
+          ]
+        }
+      ],
+      "exports": [
+        "sql_execute_node",
+        "_run_sql"
+      ],
+      "totalLines": 114,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/sql_generator.py": {
+      "filePath": "data-agent-py/app/graph/nodes/sql_generator.py",
+      "contentHash": "8ef83cb8fa14d3e74b575335f01ae5ebb42a58a423750c17d8d576c1799bc123",
+      "functions": [
+        {
+          "name": "sql_generator_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 55
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "app.domain.schema",
+          "specifiers": [
+            "Schema"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "markdown",
+            "prompts"
+          ]
+        },
+        {
+          "source": "app.llm.dto",
+          "specifiers": [
+            "Plan"
+          ]
+        }
+      ],
+      "exports": [
+        "sql_generator_node"
+      ],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/supervisor.py": {
+      "filePath": "data-agent-py/app/graph/nodes/supervisor.py",
+      "contentHash": "262cb16364b57c069982efb05b55085fbe25095220008b006a20c14597c2d14c",
+      "functions": [
+        {
+          "name": "supervisor_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 72
+        },
+        {
+          "name": "_build_agent_trace",
+          "params": [
+            "state",
+            "history"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 49
+        },
+        {
+          "name": "_format_errors",
+          "params": [
+            "output",
+            "step_no"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 30
+        },
+        {
+          "name": "_decide_next_step",
+          "params": [
+            "user_question",
+            "trace"
+          ],
+          "returnType": "SupervisorDecision",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "_normalize_node_name",
+          "params": [
+            "agent"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_to_text",
+          "params": [
+            "value"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "_truncate",
+          "params": [
+            "text",
+            "limit"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "app.graph.node_names",
+          "specifiers": [
+            "GraphNode"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "structured"
+          ]
+        },
+        {
+          "source": "app.llm.dto",
+          "specifiers": [
+            "Plan",
+            "SupervisorDecision",
+            "ToolParameters"
+          ]
+        }
+      ],
+      "exports": [
+        "supervisor_node",
+        "_build_agent_trace",
+        "_format_errors",
+        "_decide_next_step",
+        "_normalize_node_name",
+        "_to_text",
+        "_truncate"
+      ],
+      "totalLines": 303,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/nodes/table_relation.py": {
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "contentHash": "1c1124e506a83cc05624cb954ee797d84542e5594a1dcf14b9a914c59b518ef3",
+      "functions": [
+        {
+          "name": "table_relation_node",
+          "params": [
+            "state"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 96
+        },
+        {
+          "name": "_to_column_view",
+          "params": [
+            "column"
+          ],
+          "returnType": "DbColumnView",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "_to_table_view",
+          "params": [
+            "table",
+            "keep_column_ids"
+          ],
+          "returnType": "DbTableView",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "_to_fk_view",
+          "params": [
+            "foreign_key"
+          ],
+          "returnType": "DbForeignKeyView",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "_has_any_table",
+          "params": [
+            "foreign_key",
+            "table_ids"
+          ],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "_build_selection",
+          "params": [
+            "threshold",
+            "table_scores",
+            "column_scores"
+          ],
+          "returnType": "_Selection",
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "_select_threshold",
+          "params": [
+            "table_scores",
+            "column_scores"
+          ],
+          "returnType": "_Selection",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "_parse_table_names",
+          "params": [
+            "text"
+          ],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [
+        {
+          "name": "_Selection",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "AgentState",
+            "StateKey"
+          ]
+        },
+        {
+          "source": "app.db",
+          "specifiers": [
+            "schema_repo"
+          ]
+        },
+        {
+          "source": "app.domain.schema",
+          "specifiers": [
+            "DbColumnView",
+            "DbForeignKeyView",
+            "DbTableView",
+            "ForeignKeyColumnView",
+            "ForeignKeyTableView",
+            "Schema"
+          ]
+        },
+        {
+          "source": "app.llm",
+          "specifiers": [
+            "client",
+            "prompts"
+          ]
+        }
+      ],
+      "exports": [
+        "table_relation_node",
+        "_to_column_view",
+        "_to_table_view",
+        "_to_fk_view",
+        "_has_any_table",
+        "_Selection",
+        "_build_selection",
+        "_select_threshold",
+        "_parse_table_names"
+      ],
+      "totalLines": 277,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/graph/state.py": {
+      "filePath": "data-agent-py/app/graph/state.py",
+      "contentHash": "6184ac703e55cc3d3c4867076c22c8762135db6e845d45aa0b3a04e46f287b55",
+      "functions": [
+        {
+          "name": "merge_dict",
+          "params": [
+            "old",
+            "new"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [
+        {
+          "name": "StateKey",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "AgentState",
+          "methods": [],
+          "properties": [
+            "input",
+            "databaseId",
+            "MULTI_TURN_CONTEXT",
+            "REWRITE_QUERY",
+            "EVIDENCE",
+            "TABLE_SCHEME",
+            "COLUMN_SCHEME",
+            "TABLE_RELATION_OUTPUT",
+            "PLANNER_NODE_OUTPUT",
+            "PLAN_VALIDATION_ERROR",
+            "PLAN_VALIDATION_STATUS",
+            "PLAN_REPAIR_COUNT",
+            "PLAN_NEXT_NODE",
+            "PLAN_CURRENT_STEP",
+            "SUPERVISOR_ITERATION",
+            "PLAN_EXECUTE_NODE_OUTPUT",
+            "confirmationApproved",
+            "confirmationFeedback",
+            "HUMAN_NEXT_NODE",
+            "FEASIBILITY_ASSESSMENT_NODE_OUTPUT",
+            "SQL_GENERATE_OUTPUT",
+            "SQL_EXECUTE_OUTPUT",
+            "PYTHON_GENERATE_NODE_OUTPUT",
+            "PYTHON_EXECUTE_NODE_OUTPUT",
+            "REPORT_GENERATOR_NODE_OUTPUT"
+          ],
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Annotated",
+            "Any",
+            "TypedDict"
+          ]
+        }
+      ],
+      "exports": [
+        "StateKey",
+        "merge_dict",
+        "AgentState"
+      ],
+      "totalLines": 127,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/llm/__init__.py": {
+      "filePath": "data-agent-py/app/llm/__init__.py",
+      "contentHash": "9818b3240dd394a3e6e5d4232d93f3638c6ce7a8a3236d82fc3aa258a1c5e99a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/llm/client.py": {
+      "filePath": "data-agent-py/app/llm/client.py",
+      "contentHash": "496e68975ca67e186ec49f3c448c0bf1b317ad8ffbf28c45c7912e401b89cdc8",
+      "functions": [
+        {
+          "name": "_get_client",
+          "params": [],
+          "returnType": "OpenAI",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "chat",
+          "params": [
+            "prompt",
+            "system"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "openai",
+          "specifiers": [
+            "OpenAI"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "_get_client",
+        "chat"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/llm/dto.py": {
+      "filePath": "data-agent-py/app/llm/dto.py",
+      "contentHash": "b1ecce3f36fbc59db63e96d3126f029572316cd42a9ff4d7b99e194d4bdcbbe5",
+      "functions": [],
+      "classes": [
+        {
+          "name": "EvidenceQueryRewrite",
+          "methods": [],
+          "properties": [
+            "standalone_query"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "ToolParameters",
+          "methods": [],
+          "properties": [
+            "instruction",
+            "summary_and_recommendations",
+            "sql_query"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "ExecutionStep",
+          "methods": [],
+          "properties": [
+            "step",
+            "tool_to_use",
+            "tool_parameters",
+            "instruction",
+            "summary_and_recommendations",
+            "sql_query"
+          ],
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "Plan",
+          "methods": [
+            "get_step",
+            "append_step"
+          ],
+          "properties": [
+            "thought_process",
+            "execution_plan"
+          ],
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "SupervisorDecision",
+          "methods": [],
+          "properties": [
+            "thought",
+            "next_agent",
+            "task_instruction",
+            "summary_and_recommendations",
+            "finished"
+          ],
+          "exported": true,
+          "lineCount": 19
+        }
+      ],
+      "imports": [
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "Field"
+          ]
+        }
+      ],
+      "exports": [
+        "EvidenceQueryRewrite",
+        "ToolParameters",
+        "ExecutionStep",
+        "Plan",
+        "SupervisorDecision"
+      ],
+      "totalLines": 124,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/llm/markdown.py": {
+      "filePath": "data-agent-py/app/llm/markdown.py",
+      "contentHash": "bbab96a8623030f70555593870fa914d549b887612c7a34e7cdc4c2cc03615c2",
+      "functions": [
+        {
+          "name": "extract_raw_text",
+          "params": [
+            "markdown_code"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        }
+      ],
+      "exports": [
+        "extract_raw_text"
+      ],
+      "totalLines": 37,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/llm/prompts.py": {
+      "filePath": "data-agent-py/app/llm/prompts.py",
+      "contentHash": "74384cdb75db5ac27123c8a146a102c492d0e50d0922d24aee5367bf24a42262",
+      "functions": [
+        {
+          "name": "load",
+          "params": [
+            "name"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "render",
+          "params": [
+            "name",
+            "variables"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "available",
+          "params": [],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "functools",
+          "specifiers": [
+            "lru_cache"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "load",
+        "render",
+        "available"
+      ],
+      "totalLines": 65,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/llm/structured.py": {
+      "filePath": "data-agent-py/app/llm/structured.py",
+      "contentHash": "2dc945cb1184d408c3e6eecc9d414b56e169c0ff9fba36d7aaaf160488c09989",
+      "functions": [
+        {
+          "name": "format_hint",
+          "params": [
+            "model"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "parse",
+          "params": [
+            "text",
+            "model"
+          ],
+          "returnType": "T",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "_extract_json",
+          "params": [
+            "text"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "_strip_trailing_commas",
+          "params": [
+            "text"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "TypeVar"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel"
+          ]
+        }
+      ],
+      "exports": [
+        "format_hint",
+        "parse",
+        "_extract_json",
+        "_strip_trailing_commas"
+      ],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/main.py": {
+      "filePath": "data-agent-py/app/main.py",
+      "contentHash": "29707b500f0f7e68cbb275c083a2fcd745d5f3124176a6ce7a1c6faf3cdc81ac",
+      "functions": [
+        {
+          "name": "build_app",
+          "params": [],
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "uvicorn",
+          "specifiers": [
+            "uvicorn"
+          ]
+        },
+        {
+          "source": "a2a.server.request_handlers",
+          "specifiers": [
+            "DefaultRequestHandler"
+          ]
+        },
+        {
+          "source": "a2a.server.routes",
+          "specifiers": [
+            "add_a2a_routes_to_fastapi",
+            "create_agent_card_routes",
+            "create_jsonrpc_routes"
+          ]
+        },
+        {
+          "source": "a2a.server.tasks",
+          "specifiers": [
+            "InMemoryTaskStore"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "FastAPI"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "app.a2a.agent_card",
+          "specifiers": [
+            "build_agent_card"
+          ]
+        },
+        {
+          "source": "app.a2a.executor",
+          "specifiers": [
+            "GraphAgentExecutor"
+          ]
+        }
+      ],
+      "exports": [
+        "build_app"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/prompts/agent-knowledge.st": {
+      "filePath": "data-agent-py/app/prompts/agent-knowledge.st",
+      "contentHash": "50efb265b2e4c93a5bebd9c7d087c3fb9f415dad20158ee230e1831f9812d528",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/business-knowledge.st": {
+      "filePath": "data-agent-py/app/prompts/business-knowledge.st",
+      "contentHash": "3ca4b81cb78d0da685a624e732b91111dbe6cb0de44af4b1505e739e432cefbc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/data-view-analyze.st": {
+      "filePath": "data-agent-py/app/prompts/data-view-analyze.st",
+      "contentHash": "7ddc41c4aacc6bd04e73ae41f7c4445e0ff5a0de1a35cd92f7460be8cf71c898",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/evidence-query-rewrite.st": {
+      "filePath": "data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "contentHash": "9e6f8e08319ca09145a9831b90aea37a027fd0829ac890fffd7c6d23e6b62962",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/feasibility-assessment.st": {
+      "filePath": "data-agent-py/app/prompts/feasibility-assessment.st",
+      "contentHash": "0ae5c59b49d290905f00b44870fbc874d51e63ebd68d3dcd7552400971ddf2b4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 98,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/intent-recognition.st": {
+      "filePath": "data-agent-py/app/prompts/intent-recognition.st",
+      "contentHash": "37621faf530998d899a54cc88e4662940df4bb1dc0afb31b2174c4f21ead45ff",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/mix-selector.st": {
+      "filePath": "data-agent-py/app/prompts/mix-selector.st",
+      "contentHash": "b8f9927dca8dc77cd112f12b8153eea5977e8a7e05248f8f466c10190e3d8508",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 134,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/new-sql-generate.st": {
+      "filePath": "data-agent-py/app/prompts/new-sql-generate.st",
+      "contentHash": "ffeca8c7bfcf8ae0c36cea533e7b0eb89a4f3581afe51578967547759813165e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/planner.st": {
+      "filePath": "data-agent-py/app/prompts/planner.st",
+      "contentHash": "d0925ef8ec3937565e6b211379c0d576b26ec6600187e26271e95d3b12255d7c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 154,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/python-analyze.st": {
+      "filePath": "data-agent-py/app/prompts/python-analyze.st",
+      "contentHash": "e34a3110736bc02e0da77703153024a4f41b6eda1db02b5bff8596e4ae6a5411",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 109,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/python-generator.st": {
+      "filePath": "data-agent-py/app/prompts/python-generator.st",
+      "contentHash": "06f2769406554f30a9ecd391b87110f7b2a9ff3110d2a56cac28d232c13c1609",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 161,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/query-enhancement.st": {
+      "filePath": "data-agent-py/app/prompts/query-enhancement.st",
+      "contentHash": "9621bb52e194daf622c3c0fafac1b6b49f0e0d2bf436845dfb98c74527c5ec78",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/report-generator-plain.st": {
+      "filePath": "data-agent-py/app/prompts/report-generator-plain.st",
+      "contentHash": "1fa0139af97fdb5af7a92da368dbc1f3d4fd7ba8a7fc275d9620297d8b2ce8c9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/semantic-consistency.st": {
+      "filePath": "data-agent-py/app/prompts/semantic-consistency.st",
+      "contentHash": "f950ee816e82ee1be1179f48039e0d78fc9370369cd667ccce7c00e07c07dd65",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/semantic-model.st": {
+      "filePath": "data-agent-py/app/prompts/semantic-model.st",
+      "contentHash": "e9c3356730a73462bbccc803714d49d9b0b457a6f313704691936aa813091716",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/prompts/sql-error-fixer.st": {
+      "filePath": "data-agent-py/app/prompts/sql-error-fixer.st",
+      "contentHash": "e1aa8cd0703ee04acd472c97282510513aaff9b9e8939b00f270e2b718e5a80d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/app/retrieval/__init__.py": {
+      "filePath": "data-agent-py/app/retrieval/__init__.py",
+      "contentHash": "1f0d7391cdad71b8a2cad6734564f01fa5239c273018d94d4a39c4a3fd12f546",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/retrieval/document_mapper.py": {
+      "filePath": "data-agent-py/app/retrieval/document_mapper.py",
+      "contentHash": "772568886735c178a05492678f85d0bbbf26c7e93d5558d12a0e40034f783e5f",
+      "functions": [
+        {
+          "name": "from_table",
+          "params": [
+            "table"
+          ],
+          "returnType": "VectorDocument",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "from_column",
+          "params": [
+            "column",
+            "table"
+          ],
+          "returnType": "VectorDocument",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "from_glossary",
+          "params": [
+            "item"
+          ],
+          "returnType": "VectorDocument",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "from_question",
+          "params": [
+            "item"
+          ],
+          "returnType": "VectorDocument",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "VectorDocument",
+          "methods": [],
+          "properties": [
+            "text",
+            "metadata"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass",
+            "field"
+          ]
+        },
+        {
+          "source": "app.db.models",
+          "specifiers": [
+            "DbColumn",
+            "DbTable",
+            "GlossaryKnowledge",
+            "QuestionKnowledge"
+          ]
+        }
+      ],
+      "exports": [
+        "VectorDocument",
+        "from_table",
+        "from_column",
+        "from_glossary",
+        "from_question"
+      ],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/retrieval/embeddings.py": {
+      "filePath": "data-agent-py/app/retrieval/embeddings.py",
+      "contentHash": "f6f8cd71ccb09c7994af5918b6e7842bffef72a07b73961f9a4f9a7d60c9c337",
+      "functions": [
+        {
+          "name": "_get_client",
+          "params": [],
+          "returnType": "OpenAI",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "embed_texts",
+          "params": [
+            "texts"
+          ],
+          "returnType": "list[list[float]]",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "embed_one",
+          "params": [
+            "text"
+          ],
+          "returnType": "list[float]",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "openai",
+          "specifiers": [
+            "OpenAI"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        }
+      ],
+      "exports": [
+        "_get_client",
+        "embed_texts",
+        "embed_one"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/retrieval/vector_store.py": {
+      "filePath": "data-agent-py/app/retrieval/vector_store.py",
+      "contentHash": "68c25796b85d9d742a7ba38a4e682f8756a31a994537365fcc7c73915402e4ad",
+      "functions": [
+        {
+          "name": "init_schema",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "add_documents",
+          "params": [
+            "docs",
+            "embeddings"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "search",
+          "params": [
+            "query_embedding",
+            "database_id",
+            "vector_type",
+            "top_k"
+          ],
+          "returnType": "list[dict]",
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "count",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "search_by_text",
+          "params": [
+            "query",
+            "database_id",
+            "vector_type",
+            "top_k"
+          ],
+          "returnType": "list[dict]",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "_to_vector_literal",
+          "params": [
+            "values"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "app.db.session",
+          "specifiers": [
+            "engine"
+          ]
+        },
+        {
+          "source": "app.retrieval.document_mapper",
+          "specifiers": [
+            "VectorDocument"
+          ]
+        }
+      ],
+      "exports": [
+        "init_schema",
+        "add_documents",
+        "search",
+        "count",
+        "search_by_text",
+        "_to_vector_literal"
+      ],
+      "totalLines": 133,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/sandbox/__init__.py": {
+      "filePath": "data-agent-py/app/sandbox/__init__.py",
+      "contentHash": "03be2e3b29870cf3ff5b38b6170b22fb00188286d7d1d5e03d21cca58538decc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/sandbox/python_executor.py": {
+      "filePath": "data-agent-py/app/sandbox/python_executor.py",
+      "contentHash": "708558648975799f9a49279656e00651cdfc694bd0707e6ea1b9c2ed28b23b59",
+      "functions": [
+        {
+          "name": "execute",
+          "params": [
+            "python_code",
+            "input_json",
+            "timeout_sec"
+          ],
+          "returnType": "PythonExecutionResult",
+          "exported": true,
+          "lineCount": 74
+        },
+        {
+          "name": "_docker_available",
+          "params": [],
+          "returnType": "bool",
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "shutil",
+          "specifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "source": "subprocess",
+          "specifiers": [
+            "subprocess"
+          ]
+        },
+        {
+          "source": "tempfile",
+          "specifiers": [
+            "tempfile"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "app.domain.python_result",
+          "specifiers": [
+            "PythonExecutionResult"
+          ]
+        }
+      ],
+      "exports": [
+        "execute",
+        "_docker_available"
+      ],
+      "totalLines": 123,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/app/settings.py": {
+      "filePath": "data-agent-py/app/settings.py",
+      "contentHash": "592447701bd2c063d629f7a2f0f62ad9f97acef2a890bb5330322dfa4e87cb67",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "load_dotenv"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 69,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/data/bird/dev.json": {
+      "filePath": "data-agent-py/data/bird/dev.json",
+      "contentHash": "507a3aef3ca16fc7a54a0f99fe03f35f7990439932916e84756a398303786032",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12275,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/data/bird/dev_gold_dump.sql": {
+      "filePath": "data-agent-py/data/bird/dev_gold_dump.sql",
+      "contentHash": "4796e333e32c5b4e06b22e7ab01dc72ddc163175440457622d368147c0114b60",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1535,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/data/bird/dev_tables.json": {
+      "filePath": "data-agent-py/data/bird/dev_tables.json",
+      "contentHash": "48ff164453e12e8cb1e023ccbcd405a719de9ea50c352d4bb384937d33374d80",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8120,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/data/bird/dev_tied_append.json": {
+      "filePath": "data-agent-py/data/bird/dev_tied_append.json",
+      "contentHash": "4b978fa61419e6e2ad0cad6f9b7f3773b94767728742edd8d9186bac5843c50e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 338,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/docker/python-sandbox/Dockerfile": {
+      "filePath": "data-agent-py/docker/python-sandbox/Dockerfile",
+      "contentHash": "b124ac49553335dd25cf561f7e8835e3ac9200ff5626eb6cdc4df03f952c53da",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/pyproject.toml": {
+      "filePath": "data-agent-py/pyproject.toml",
+      "contentHash": "59632910685f9da3d09f1bd15b619cf68c4385c4739392c970d303096c1a6d21",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "data-agent-py/scripts/__init__.py": {
+      "filePath": "data-agent-py/scripts/__init__.py",
+      "contentHash": "a238b9b57edc3930bc846f1994b5c04c85a22148daad64cba44bf9558219e17c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/scripts/a2a_hitl_test.py": {
+      "filePath": "data-agent-py/scripts/a2a_hitl_test.py",
+      "contentHash": "17244c16a7389655bcc28b3b13d568bd5fe7c2e03d7fb1fa6a01f20bbafbdecb",
+      "functions": [
+        {
+          "name": "send",
+          "params": [
+            "message",
+            "label"
+          ],
+          "returnType": "tuple[str | None, str | None, list[str]]",
+          "exported": true,
+          "lineCount": 60
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 64
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        }
+      ],
+      "exports": [
+        "send",
+        "main"
+      ],
+      "totalLines": 156,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/scripts/a2a_test.py": {
+      "filePath": "data-agent-py/scripts/a2a_test.py",
+      "contentHash": "168547b9f7a9107cfd687c2277999ac4d9e6b73c3e2617ec90ba7c66ad8731b4",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 65
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        }
+      ],
+      "exports": [
+        "main"
+      ],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/scripts/dev.py": {
+      "filePath": "data-agent-py/scripts/dev.py",
+      "contentHash": "49322b678972b9971604c5ad47be8e715d8496de5c15605ffe4bc1ab68fee5d4",
+      "functions": [
+        {
+          "name": "build_default_state",
+          "params": [],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "cmd_chat",
+          "params": [
+            "args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "cmd_prompt",
+          "params": [
+            "args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "cmd_nodes",
+          "params": [
+            "_args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "cmd_doctor",
+          "params": [
+            "_args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "cmd_schema",
+          "params": [
+            "args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 54
+        },
+        {
+          "name": "cmd_node",
+          "params": [
+            "args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "cmd_chain",
+          "params": [
+            "args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "cmd_graph",
+          "params": [
+            "args"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 79
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "app.graph",
+          "specifiers": [
+            "all_nodes"
+          ]
+        },
+        {
+          "source": "app.graph.state",
+          "specifiers": [
+            "StateKey"
+          ]
+        }
+      ],
+      "exports": [
+        "build_default_state",
+        "cmd_chat",
+        "cmd_prompt",
+        "cmd_nodes",
+        "cmd_doctor",
+        "cmd_schema",
+        "cmd_node",
+        "cmd_chain",
+        "cmd_graph",
+        "main"
+      ],
+      "totalLines": 378,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/scripts/ingest_bird.py": {
+      "filePath": "data-agent-py/scripts/ingest_bird.py",
+      "contentHash": "5aed1c95c0bb8126277b98d2d22c5e5bb2a8506212ec16c0f5c3cc958cd6def4",
+      "functions": [
+        {
+          "name": "load_json",
+          "params": [
+            "filename"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "reset_tables",
+          "params": [
+            "session"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "_primary_key_indexes",
+          "params": [
+            "bird_db"
+          ],
+          "returnType": "set[int]",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "ingest_schema",
+          "params": [
+            "session"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 114
+        },
+        {
+          "name": "ingest_knowledge",
+          "params": [
+            "session"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 41
+        },
+        {
+          "name": "build_vector_documents",
+          "params": [
+            "session"
+          ],
+          "returnType": "list[document_mapper.VectorDocument]",
+          "exported": true,
+          "lineCount": 27
+        },
+        {
+          "name": "ingest_vectors",
+          "params": [
+            "session"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "uuid",
+          "specifiers": [
+            "uuid"
+          ]
+        },
+        {
+          "source": "sqlalchemy",
+          "specifiers": [
+            "text"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "app.db.models",
+          "specifiers": [
+            "DbColumn",
+            "DbForeignKey",
+            "DbTable",
+            "GlossaryKnowledge",
+            "QuestionKnowledge"
+          ]
+        },
+        {
+          "source": "app.db.session",
+          "specifiers": [
+            "SessionLocal",
+            "engine"
+          ]
+        },
+        {
+          "source": "app.retrieval",
+          "specifiers": [
+            "document_mapper",
+            "embeddings",
+            "vector_store"
+          ]
+        }
+      ],
+      "exports": [
+        "load_json",
+        "reset_tables",
+        "_primary_key_indexes",
+        "ingest_schema",
+        "ingest_knowledge",
+        "build_vector_documents",
+        "ingest_vectors",
+        "main"
+      ],
+      "totalLines": 331,
+      "hasStructuralAnalysis": true
+    },
+    "data-agent-py/scripts/search_demo.py": {
+      "filePath": "data-agent-py/scripts/search_demo.py",
+      "contentHash": "5c707731f62938bca0194e715c5cc3c0e029c893ca19159b7df951b8b7e0508f",
+      "functions": [
+        {
+          "name": "search_all",
+          "params": [
+            "query",
+            "database_id"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "settings"
+          ]
+        },
+        {
+          "source": "app.retrieval",
+          "specifiers": [
+            "embeddings",
+            "vector_store"
+          ]
+        },
+        {
+          "source": "app.retrieval.document_mapper",
+          "specifiers": [
+            "VECTOR_TYPE_COLUMN",
+            "VECTOR_TYPE_GLOSSARY",
+            "VECTOR_TYPE_QUESTION",
+            "VECTOR_TYPE_TABLE"
+          ]
+        }
+      ],
+      "exports": [
+        "search_all",
+        "main"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "8b83603ac4ebb1b63feedef76e816bec16ae37440b33c59737f5fdc2b329d13d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": false
+    },
+    "figures/framework/plot_agent_architecture.py": {
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "contentHash": "c1e1f4c49979990d1817f8c32f61c59391a2f58b21d26e677c32cd08b3d49688",
+      "functions": [
+        {
+          "name": "_setup_publication_style",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "_draw_node",
+          "params": [
+            "ax",
+            "n"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "_anchor_point",
+          "params": [
+            "n",
+            "side",
+            "target"
+          ],
+          "returnType": "Tuple[float, float]",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "_draw_edge",
+          "params": [
+            "ax",
+            "nodes",
+            "e"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 80
+        },
+        {
+          "name": "build_figure_one",
+          "params": [],
+          "returnType": "plt.Figure",
+          "exported": true,
+          "lineCount": 360
+        },
+        {
+          "name": "build_figure_two",
+          "params": [],
+          "returnType": "plt.Figure",
+          "exported": true,
+          "lineCount": 280
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "methods": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "properties": [
+            "key",
+            "label",
+            "sub",
+            "x",
+            "y",
+            "w",
+            "h",
+            "style"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "Edge",
+          "methods": [],
+          "properties": [
+            "src",
+            "dst",
+            "kind",
+            "color",
+            "label",
+            "label_pos",
+            "label_offset",
+            "waypoints",
+            "rad",
+            "src_anchor",
+            "dst_anchor"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass",
+            "field"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Dict",
+            "List",
+            "Optional",
+            "Tuple"
+          ]
+        },
+        {
+          "source": "matplotlib",
+          "specifiers": [
+            "mpl"
+          ]
+        },
+        {
+          "source": "matplotlib.patches",
+          "specifiers": [
+            "mpatches"
+          ]
+        },
+        {
+          "source": "matplotlib.pyplot",
+          "specifiers": [
+            "plt"
+          ]
+        },
+        {
+          "source": "matplotlib.lines",
+          "specifiers": [
+            "Line2D"
+          ]
+        },
+        {
+          "source": "matplotlib.patches",
+          "specifiers": [
+            "FancyArrowPatch",
+            "FancyBboxPatch"
+          ]
+        }
+      ],
+      "exports": [
+        "_setup_publication_style",
+        "Node",
+        "Edge",
+        "_draw_node",
+        "_anchor_point",
+        "_draw_edge",
+        "build_figure_one",
+        "build_figure_two",
+        "main"
+      ],
+      "totalLines": 967,
+      "hasStructuralAnalysis": true
+    },
+    "test.json": {
+      "filePath": "test.json",
+      "contentHash": "b18bc101daaa0ef9b17a144819e49599c0e3f0cd5baeb03327fda37d535d42f3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 122,
+      "hasStructuralAnalysis": false
+    }
+  }
+}

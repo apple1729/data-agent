@@ -1,0 +1,791 @@
+{
+  "nodes": [
+    {
+      "id": "file:data-agent-frontend/vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "data-agent-frontend/vite.config.ts",
+      "summary": "Configures the Vue application build, local development server, source alias, and API proxy to the Python backend on port 9933.",
+      "tags": ["build-system", "vite", "api-proxy", "frontend"],
+      "complexity": "simple",
+      "languageNotes": "Vite's proxy rewrite strips the /api prefix before forwarding requests to FastAPI."
+    },
+    {
+      "id": "file:data-agent-py/app/a2a/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/a2a/__init__.py",
+      "summary": "Marks the A2A package boundary for the agent card and protocol executor modules.",
+      "tags": ["package", "a2a", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:schema",
+      "type": "table",
+      "name": "database.sql",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Defines the PostgreSQL schema and pgvector extension used for database metadata, glossary terms, historical questions, columns, and foreign-key relationships.",
+      "tags": ["database", "schema-definition", "pgvector", "migration"],
+      "complexity": "moderate",
+      "languageNotes": "The schema uses UUID primary keys, unique constraints, and cascading foreign keys to keep metadata relationships consistent."
+    },
+    {
+      "id": "table:data-agent-py/app/db/init-pgvector.sql:vector-extension",
+      "type": "table",
+      "name": "init-pgvector.sql",
+      "filePath": "data-agent-py/app/db/init-pgvector.sql",
+      "summary": "Enables the PostgreSQL vector extension required by the project's embedding and semantic-retrieval storage.",
+      "tags": ["database", "pgvector", "extension", "bootstrap"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/domain/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/domain/__init__.py",
+      "summary": "Documents the domain-model package and distinguishes business concepts from persistence models and LLM DTOs.",
+      "tags": ["package", "domain-model", "documentation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/agent-knowledge.st",
+      "type": "file",
+      "name": "agent-knowledge.st",
+      "filePath": "data-agent-py/app/prompts/agent-knowledge.st",
+      "summary": "Prompt fragment that supplies retrieved domain facts and business rules as grounding evidence for agent decisions.",
+      "tags": ["prompt-template", "retrieval-context", "grounding"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/business-knowledge.st",
+      "type": "file",
+      "name": "business-knowledge.st",
+      "filePath": "data-agent-py/app/prompts/business-knowledge.st",
+      "summary": "Prompt fragment that supplies glossary definitions for mapping user language to standardized business terms.",
+      "tags": ["prompt-template", "business-glossary", "semantic-mapping"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/data-view-analyze.st",
+      "type": "file",
+      "name": "data-view-analyze.st",
+      "filePath": "data-agent-py/app/prompts/data-view-analyze.st",
+      "summary": "Prompt instructions for selecting an appropriate visualization type and producing a structured chart specification from sample data.",
+      "tags": ["prompt-template", "visualization", "chart-selection"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "type": "file",
+      "name": "evidence-query-rewrite.st",
+      "filePath": "data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "summary": "Prompt for resolving conversational references and rewriting a user question into a self-contained semantic-search query.",
+      "tags": ["prompt-template", "query-rewrite", "coreference-resolution"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/feasibility-assessment.st",
+      "type": "file",
+      "name": "feasibility-assessment.st",
+      "filePath": "data-agent-py/app/prompts/feasibility-assessment.st",
+      "summary": "Prompt for deciding whether a normalized question can be answered with recalled schema and evidence or requires clarification.",
+      "tags": ["prompt-template", "feasibility", "clarification", "planning"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/intent-recognition.st",
+      "type": "file",
+      "name": "intent-recognition.st",
+      "filePath": "data-agent-py/app/prompts/intent-recognition.st",
+      "summary": "Prompt for conservatively classifying input as small talk or a potentially valid data-analysis request.",
+      "tags": ["prompt-template", "intent-classification", "input-validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/mix-selector.st",
+      "type": "file",
+      "name": "mix-selector.st",
+      "filePath": "data-agent-py/app/prompts/mix-selector.st",
+      "summary": "Prompt for identifying database tables that are relevant to a user question while excluding unrelated tables.",
+      "tags": ["prompt-template", "schema-recall", "table-selection"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/new-sql-generate.st",
+      "type": "file",
+      "name": "new-sql-generate.st",
+      "filePath": "data-agent-py/app/prompts/new-sql-generate.st",
+      "summary": "Prompt for generating one SQL statement for the current plan step from the authoritative schema, evidence, and original question.",
+      "tags": ["prompt-template", "sql-generation", "schema-grounded"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/planner.st",
+      "type": "file",
+      "name": "planner.st",
+      "filePath": "data-agent-py/app/prompts/planner.st",
+      "summary": "Prompt for producing a strict JSON execution plan, honoring user feedback and selecting SQL or Python tools for each step.",
+      "tags": ["prompt-template", "planning", "human-feedback", "tool-selection"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/python-analyze.st",
+      "type": "file",
+      "name": "python-analyze.st",
+      "filePath": "data-agent-py/app/prompts/python-analyze.st",
+      "summary": "Prompt for converting a Python execution result into a concise, evidence-based narrative analysis for the original question.",
+      "tags": ["prompt-template", "result-analysis", "reporting"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/python-generator.st",
+      "type": "file",
+      "name": "python-generator.st",
+      "filePath": "data-agent-py/app/prompts/python-generator.st",
+      "summary": "Prompt for generating a runnable stateless Python analysis script that reads JSON from stdin and emits JSON to stdout.",
+      "tags": ["prompt-template", "code-generation", "python", "structured-output"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/query-enhancement.st",
+      "type": "file",
+      "name": "query-enhancement.st",
+      "filePath": "data-agent-py/app/prompts/query-enhancement.st",
+      "summary": "Prompt for clarifying, normalizing, and expanding a user query with resolved time references and business terminology.",
+      "tags": ["prompt-template", "query-normalization", "semantic-enrichment"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/report-generator-plain.st",
+      "type": "file",
+      "name": "report-generator-plain.st",
+      "filePath": "data-agent-py/app/prompts/report-generator-plain.st",
+      "summary": "Prompt for producing a structured Markdown report, including embedded ECharts JSON blocks for visualizations.",
+      "tags": ["prompt-template", "report-generation", "markdown", "echarts"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/semantic-consistency.st",
+      "type": "file",
+      "name": "semantic-consistency.st",
+      "filePath": "data-agent-py/app/prompts/semantic-consistency.st",
+      "summary": "Prompt for auditing generated SQL against the current execution instruction and database schema.",
+      "tags": ["prompt-template", "sql-validation", "schema-audit"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/semantic-model.st",
+      "type": "file",
+      "name": "semantic-model.st",
+      "filePath": "data-agent-py/app/prompts/semantic-model.st",
+      "summary": "Prompt fragment that defines how business fields, synonyms, descriptions, and physical database columns are mapped.",
+      "tags": ["prompt-template", "semantic-model", "field-mapping"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/prompts/sql-error-fixer.st",
+      "type": "file",
+      "name": "sql-error-fixer.st",
+      "filePath": "data-agent-py/app/prompts/sql-error-fixer.st",
+      "summary": "Prompt for diagnosing a failed SQL query and repairing syntax, identifiers, or dialect usage without changing the task.",
+      "tags": ["prompt-template", "sql-repair", "error-handling"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/scripts/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/scripts/__init__.py",
+      "summary": "Marks the one-off database, data-ingestion, and protocol testing scripts as a Python package.",
+      "tags": ["package", "scripts", "tooling"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "type": "file",
+      "name": "a2a_hitl_test.py",
+      "filePath": "data-agent-py/scripts/a2a_hitl_test.py",
+      "summary": "End-to-end A2A test that verifies human-in-the-loop interruption, task resumption, rejection feedback, and final completion.",
+      "tags": ["test", "a2a", "human-in-the-loop", "streaming"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/scripts/a2a_test.py",
+      "type": "file",
+      "name": "a2a_test.py",
+      "filePath": "data-agent-py/scripts/a2a_test.py",
+      "summary": "Command-line end-to-end test that sends a natural-language request through the JSON-RPC and server-sent-events A2A transport.",
+      "tags": ["test", "a2a", "json-rpc", "sse"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:figures/framework/plot_agent_architecture.py",
+      "type": "file",
+      "name": "plot_agent_architecture.py",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "summary": "Generates publication-quality diagrams of the LangGraph workflow and the Supervisor-led multi-agent architecture.",
+      "tags": ["visualization", "matplotlib", "architecture-diagram", "figure-generation"],
+      "complexity": "complex",
+      "languageNotes": "Dataclasses model graph nodes and edges, while geometry helpers draw routing channels and publication-safe labels."
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "table",
+      "name": "glossary_knowledge",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Stores business terms, descriptions, synonyms, and their database scope for semantic recall.",
+      "tags": ["database", "business-glossary", "knowledge-storage"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "table",
+      "name": "question_knowledge",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Stores historical question-answer examples used as retrieval evidence for new analytical requests.",
+      "tags": ["database", "question-answer", "knowledge-storage"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "table",
+      "name": "db_table",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Stores metadata for business database tables, including names, descriptions, and database identifiers.",
+      "tags": ["database", "schema-metadata", "table-catalog"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "table",
+      "name": "db_column",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Stores column metadata and primary-key flags, linked to their owning table with a cascading foreign key.",
+      "tags": ["database", "schema-metadata", "column-catalog"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "table",
+      "name": "db_foreign_key",
+      "filePath": "data-agent-py/app/db/database.sql",
+      "summary": "Records source-to-target relationships between columns to support cross-table relation inference.",
+      "tags": ["database", "foreign-key", "relationship-metadata"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/scripts/a2a_hitl_test.py:send",
+      "type": "function",
+      "name": "send",
+      "filePath": "data-agent-py/scripts/a2a_hitl_test.py",
+      "lineRange": [26, 85],
+      "summary": "Streams one JSON-RPC A2A request, decodes SSE events, and captures task, context, and lifecycle states.",
+      "tags": ["test-helper", "sse", "task-resumption"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/a2a_hitl_test.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "data-agent-py/scripts/a2a_hitl_test.py",
+      "lineRange": [88, 151],
+      "summary": "Runs a multi-round human-in-the-loop protocol test, carrying task and context IDs across approval or rejection responses.",
+      "tags": ["test-runner", "human-in-the-loop", "a2a"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/scripts/a2a_test.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "data-agent-py/scripts/a2a_test.py",
+      "lineRange": [20, 84],
+      "summary": "Builds and streams an A2A question request while displaying returned artifacts and task status updates.",
+      "tags": ["test-runner", "a2a", "command-line"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:figures/framework/plot_agent_architecture.py:_setup_publication_style",
+      "type": "function",
+      "name": "_setup_publication_style",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [44, 61],
+      "summary": "Configures Matplotlib fonts, line sizes, and vector font embedding for publication-ready figures.",
+      "tags": ["visualization", "style-configuration", "publication"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:figures/framework/plot_agent_architecture.py:_draw_node",
+      "type": "function",
+      "name": "_draw_node",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [128, 177],
+      "summary": "Renders a workflow node with style-specific colors and automatically fitted title and subtitle text.",
+      "tags": ["visualization", "node-rendering", "geometry"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:figures/framework/plot_agent_architecture.py:_anchor_point",
+      "type": "function",
+      "name": "_anchor_point",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [180, 201],
+      "summary": "Computes the attachment point and direction for an edge at a requested side of a graph node.",
+      "tags": ["visualization", "geometry", "edge-routing"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:figures/framework/plot_agent_architecture.py:_draw_edge",
+      "type": "function",
+      "name": "_draw_edge",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [204, 283],
+      "summary": "Draws deterministic, conditional, or feedback edges with optional routing waypoints and labels.",
+      "tags": ["visualization", "edge-routing", "diagram"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:figures/framework/plot_agent_architecture.py:build_figure_one",
+      "type": "function",
+      "name": "build_figure_one",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [290, 649],
+      "summary": "Builds the end-to-end LangGraph workflow diagram with staged lanes, routing channels, and feedback loops.",
+      "tags": ["visualization", "workflow-diagram", "langgraph"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:figures/framework/plot_agent_architecture.py:build_figure_two",
+      "type": "function",
+      "name": "build_figure_two",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [656, 935],
+      "summary": "Builds the layered architecture diagram connecting the user, Supervisor, worker agents, and output sink.",
+      "tags": ["visualization", "layered-architecture", "multi-agent"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:figures/framework/plot_agent_architecture.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [942, 962],
+      "summary": "Configures figure output, generates both architecture diagrams, and saves them as PDF and PNG files.",
+      "tags": ["entry-point", "figure-generation", "export"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:figures/framework/plot_agent_architecture.py:Node",
+      "type": "class",
+      "name": "Node",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [89, 106],
+      "summary": "Dataclass describing a workflow box's identity, position, dimensions, style, and derived boundary coordinates.",
+      "tags": ["data-model", "diagram-node", "dataclass"],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:figures/framework/plot_agent_architecture.py:Edge",
+      "type": "class",
+      "name": "Edge",
+      "filePath": "figures/framework/plot_agent_architecture.py",
+      "lineRange": [110, 121],
+      "summary": "Dataclass describing an edge's endpoints, visual kind, label, routing waypoints, and anchor sides.",
+      "tags": ["data-model", "diagram-edge", "dataclass"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:data-agent-frontend/vite.config.ts",
+      "target": "file:data-agent-frontend/src/main.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:data-agent-py/app/db/database.sql:schema",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/agent-knowledge.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/business-knowledge.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/data-view-analyze.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/feasibility-assessment.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/intent-recognition.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/mix-selector.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/new-sql-generate.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/planner.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/python-analyze.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/python-generator.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/query-enhancement.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/report-generator-plain.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/semantic-consistency.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/semantic-model.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/app/prompts/sql-error-fixer.st",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "target": "file:data-agent-py/app/main.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_test.py",
+      "target": "file:data-agent-py/app/main.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_test.py",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "target": "function:data-agent-py/scripts/a2a_hitl_test.py:send",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "target": "function:data-agent-py/scripts/a2a_hitl_test.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_test.py",
+      "target": "function:data-agent-py/scripts/a2a_test.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:_setup_publication_style",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:_draw_node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:_anchor_point",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:_draw_edge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:build_figure_one",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:build_figure_two",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "class:figures/framework/plot_agent_architecture.py:Node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "class:figures/framework/plot_agent_architecture.py:Edge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "target": "function:data-agent-py/scripts/a2a_hitl_test.py:send",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "target": "function:data-agent-py/scripts/a2a_hitl_test.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/a2a_test.py",
+      "target": "function:data-agent-py/scripts/a2a_test.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:_setup_publication_style",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:_draw_node",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:_anchor_point",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:_draw_edge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:build_figure_one",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:build_figure_two",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "function:figures/framework/plot_agent_architecture.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "class:figures/framework/plot_agent_architecture.py:Node",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:figures/framework/plot_agent_architecture.py",
+      "target": "class:figures/framework/plot_agent_architecture.py:Edge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

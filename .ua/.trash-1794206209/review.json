@@ -1,0 +1,42 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'file:data-agent-frontend/.gitattributes' has no edges (orphan)",
+    "Node 'file:data-agent-frontend/env.d.ts' has no edges (orphan)",
+    "Node 'file:data-agent-frontend/eslint.config.ts' has no edges (orphan)",
+    "Node 'file:data-agent-frontend/src/stores/counter.ts' has no edges (orphan)",
+    "Node 'file:data-agent-frontend/src/views/HomePage.vue' has no edges (orphan)",
+    "Node 'file:data-agent-py/app/a2a/__init__.py' has no edges (orphan)",
+    "Node 'table:data-agent-py/app/db/init-pgvector.sql:vector-extension' has no edges (orphan)",
+    "Node 'file:data-agent-py/app/domain/__init__.py' has no edges (orphan)",
+    "Node 'file:data-agent-py/scripts/__init__.py' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 267,
+    "totalEdges": 560,
+    "totalLayers": 10,
+    "tourSteps": 13,
+    "nodeTypes": {
+      "file": 100,
+      "class": 25,
+      "function": 113,
+      "service": 3,
+      "document": 6,
+      "config": 12,
+      "table": 8
+    },
+    "edgeTypes": {
+      "contains": 144,
+      "exports": 111,
+      "imports": 141,
+      "calls": 57,
+      "depends_on": 56,
+      "deploys": 1,
+      "documents": 27,
+      "related": 5,
+      "configures": 12,
+      "migrates": 5,
+      "defines_schema": 1
+    }
+  }
+}

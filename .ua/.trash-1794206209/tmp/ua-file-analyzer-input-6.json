@@ -1,0 +1,34 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "batchFiles": [
+    {
+      "path": "data-agent-py/app/db/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/domain/result_set.py",
+      "language": "python",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/sql_execute.py",
+      "language": "python",
+      "sizeLines": 113,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "data-agent-py/app/db/__init__.py": [],
+    "data-agent-py/app/domain/result_set.py": [],
+    "data-agent-py/app/graph/nodes/sql_execute.py": [
+      "data-agent-py/app/db/__init__.py",
+      "data-agent-py/app/db/business_db.py",
+      "data-agent-py/app/domain/result_set.py",
+      "data-agent-py/app/graph/state.py",
+      "data-agent-py/app/llm/dto.py"
+    ]
+  }
+}

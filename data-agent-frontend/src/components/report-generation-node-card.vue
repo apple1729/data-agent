@@ -21,11 +21,26 @@ const reportText = computed(() => {
   return String(value)
 })
 
-const reportObject = computed(() => {
-  const value = typedData.value[DATA_AGENT_STATE_KEY_EXECUTION.REPORT_RESULT]
-  if (value != null && typeof value === 'object') return JSON.stringify(value, null, 2)
-  return ''
+const fullReport = computed(() => {
+  const streamed = props.content.trim()
+  return streamed || reportText.value.trim()
 })
+
+const downloadReport = () => {
+  if (!fullReport.value) return
+
+  const blob = new Blob([fullReport.value], {
+    type: 'text/markdown;charset=utf-8',
+  })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'data-agent-analysis-report.md'
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(url)
+}
 </script>
 
 <template>
@@ -38,11 +53,21 @@ const reportObject = computed(() => {
         <div class="report-generation-card__eyebrow">Report Generate</div>
         <h3 class="report-generation-card__title">{{ displayName }}</h3>
       </div>
-      <div class="report-generation-card__status">{{ status === 'success' ? '已完成' : '生成中' }}</div>
+      <div class="report-generation-card__actions">
+        <el-button
+          v-if="fullReport"
+          plain
+          size="small"
+          @click="downloadReport"
+        >
+          下载 Markdown
+        </el-button>
+        <div class="report-generation-card__status">{{ status === 'success' ? '已完成' : '生成中' }}</div>
+      </div>
     </div>
-    <div v-if="content" class="report-generation-card__section">
-      <div class="report-generation-card__label">流式输出</div>
-      <MarkdownMessage :id="`${displayName}-stream`" :message="content" />
+    <div v-if="fullReport" class="report-generation-card__section">
+      <div class="report-generation-card__label">完整报告</div>
+      <MarkdownMessage :id="`${displayName}-stream`" :message="fullReport" />
     </div>
   </section>
 </template>
@@ -88,6 +113,12 @@ const reportObject = computed(() => {
   padding: 6px 12px;
   background: #e2e8f0;
   color: #334155;
+}
+
+.report-generation-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .report-generation-card__section {

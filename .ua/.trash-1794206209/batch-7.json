@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    {
+      "id": "service:data-agent-py/docker/python-sandbox/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "data-agent-py/docker/python-sandbox/Dockerfile",
+      "summary": "Builds the network-isolated Python analysis sandbox image with a slim Python 3.12 runtime and preinstalled pandas 2.x, NumPy, and SciPy.",
+      "tags": ["containerization", "infrastructure", "python-sandbox", "analysis"],
+      "complexity": "simple",
+      "languageNotes": "The image preinstalls runtime dependencies because sandbox execution uses --network none and cannot install packages dynamically."
+    }
+  ],
+  "edges": [
+    {
+      "source": "service:data-agent-py/docker/python-sandbox/Dockerfile",
+      "target": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 >
 > 配套文档：
 > - 数据库容器启动见 [DOCKER.md](./DOCKER.md)
-> - 业务表 DDL 见 [database.sql](./data-agent-backend/src/main/resources/database.sql)
+> - 业务表 DDL 见 [database.sql](./data-agent-py/app/db/database.sql)
 
 ---
 
@@ -14,7 +14,7 @@
 （Benchmark for Large Language Models on Realistic Database for Cross-Domain Text-to-SQL Tasks）。
 它的定位很简单：**给"自然语言转 SQL"任务提供一批真实复杂数据库 + 标注好的问答对**。
 
-文件位置：[data-agent-backend/src/main/resources/dev_20240627](./data-agent-backend/src/main/resources/dev_20240627)
+文件位置：[data-agent-py/data/bird](./data-agent-py/data/bird)
 
 我们实际用到的关键文件：
 
@@ -74,7 +74,7 @@
 2. **业务上下文**：业务术语怎么解释、过去类似的问题是怎么写 SQL 的。
    → 对应 `glossary_knowledge` / `question_knowledge`
 
-再加上 Spring AI 帮我们建的：
+再加上向量检索层：
 3. **向量上下文**：把以上四类知识转成向量，按相似度召回最相关的几条喂给大模型。
    → 对应 `vector_store`
 
@@ -105,7 +105,7 @@ graph TD
 
 ## 三、5 张业务表逐个解释
 
-字段类型以 [database.sql](./data-agent-backend/src/main/resources/database.sql) 为准。
+字段类型以 [database.sql](./data-agent-py/app/db/database.sql) 为准。
 
 ### 1. `db_table`：库里有哪些表
 
@@ -173,9 +173,9 @@ graph TD
 
 ---
 
-## 四、向量表 `vector_store`（Spring AI 自动建）
+## 四、向量表 `vector_store`
 
-应用启动时由 `PgVectorStoreAutoConfiguration` 自动创建，表结构大致为：
+应用启动时由 [vector_store.py](./data-agent-py/app/retrieval/vector_store.py) 自动创建，表结构大致为：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -184,7 +184,7 @@ graph TD
 | `metadata` | jsonb | 元数据，关键字段：`vectorType`（TABLE/COLUMN/QUESTION/GLOSSARY）、`databaseId` |
 | `embedding` | vector(1024) | 1024 维向量（DashScope `text-embedding-v4`） |
 
-灌入由 [DatasetEmbeddingTest](./data-agent-backend/src/test/java/com/libambu/dataagent/dataset/DatasetEmbeddingTest.java) 完成：把 `db_table` / `db_column` / `question_knowledge` / `glossary_knowledge` 4 类记录通过 `DocumentMapperUtil` 转成 `Document` 后批量写入。
+灌入由 [ingest_bird.py](./data-agent-py/scripts/ingest_bird.py) 完成：把 `db_table` / `db_column` / `question_knowledge` / `glossary_knowledge` 4 类记录通过 [document_mapper.py](./data-agent-py/app/retrieval/document_mapper.py) 转换后批量写入。
 
 > ⚠️ HNSW 索引限制最大 2000 维，所以我们用 1024 维而不是 2048 维。
 
@@ -210,7 +210,7 @@ graph TD
 
 **Step 3：`embeddingTest` 把这一行映射成 `Document` 对象**
 
-由 [DocumentMapperUtil#toDocument(DbTable)](./data-agent-backend/src/main/java/com/libambu/dataagent/utils/DocumentMapperUtil.java) 完成，规则是 `content = description`、`metadata` 打三个标签：
+由 [document_mapper.py](./data-agent-py/app/retrieval/document_mapper.py) 完成，规则是 `content = description`、`metadata` 打三个标签：
 
 ```json
 {
@@ -272,10 +272,9 @@ flowchart LR
 ```
 
 对应到代码：
-- 灌结构：[BirdSqlDatasetImportTest#createSchemeTest](./data-agent-backend/src/test/java/com/libambu/dataagent/dataset/BirdSqlDatasetImportTest.java)
-- 灌知识：[BirdSqlDatasetImportTest#createKnowledgeTest](./data-agent-backend/src/test/java/com/libambu/dataagent/dataset/BirdSqlDatasetImportTest.java)
-- 向量化：[DatasetEmbeddingTest#embeddingTest](./data-agent-backend/src/test/java/com/libambu/dataagent/dataset/DatasetEmbeddingTest.java)
-- 检索验证：[DatasetEmbeddingTest#retrieveTest](./data-agent-backend/src/test/java/com/libambu/dataagent/dataset/DatasetEmbeddingTest.java)
+- 灌结构与知识：[ingest_bird.py](./data-agent-py/scripts/ingest_bird.py)
+- 向量化：[ingest_bird.py](./data-agent-py/scripts/ingest_bird.py)
+- 检索验证：[search_demo.py](./data-agent-py/scripts/search_demo.py)
 
 ---
 

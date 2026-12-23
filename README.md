@@ -4,10 +4,8 @@
 > 一个基于多节点 AI Agent 协作的端到端数据分析平台：自然语言进，可执行 SQL / Python 出，自动生成 Markdown 分析报告。
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Java-17-orange?logo=openjdk" />
-  <img src="https://img.shields.io/badge/Spring%20Boot-4.0-6DB33F?logo=spring" />
-  <img src="https://img.shields.io/badge/Spring%20AI-2.0.0--M5-6DB33F?logo=spring" />
-  <img src="https://img.shields.io/badge/Spring%20AI%20Alibaba%20Graph-1.1.2-FF6A00" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python" />
+  <img src="https://img.shields.io/badge/LangGraph-0.2%2B-1C3C3C" />
   <img src="https://img.shields.io/badge/Vue-3.5-42B883?logo=vuedotjs" />
   <img src="https://img.shields.io/badge/Element%20Plus-2.13-409EFF" />
   <img src="https://img.shields.io/badge/PostgreSQL%20%2B%20pgvector-pg16-336791?logo=postgresql" />
@@ -18,12 +16,12 @@
 
 ## 项目亮点
 
-- **端到端 Multi-Agent 编排**：基于 [Spring AI Alibaba Graph](https://github.com/alibaba/spring-ai-alibaba) 构建的 **13 节点 / 4 阶段 DAG** —— 从「证据召回 → Schema 召回 → 表关系推理 → 可行性评估 → 任务规划 → Supervisor 调度 → SQL/Python/Report 执行」全链路可观测。
+- **端到端 Multi-Agent 编排**：基于 [LangGraph](https://github.com/langchain-ai/langgraph) 构建的 **13 节点 / 4 阶段 DAG** —— 从「证据召回 → Schema 召回 → 表关系推理 → 可行性评估 → 任务规划 → Supervisor 调度 → SQL/Python/Report 执行」全链路可观测。
 - **Supervisor-Orchestrated 多智能体架构**：上层 LLM Supervisor 按迭代决策路由，下层 **SQL Sub-Agent / Python Sub-Agent / Report Sub-Agent** 三路 Worker 通过 Dispatch Bus 分派、Feedback Bus 回灌，自带循环熔断（`T_max=12`）。
 - **Human-in-the-Loop 可介入**：Planner 节点产出可解释的草稿计划，`HUMAN_FEEDBACK_NODE` 显式承接「approve / reject」，被拒绝则回到 Planner 重新规划，避免 Agent 一条道走到黑。
 - **三层知识体系（Schema + 业务术语 + 历史问答）**：业务关系表 + `pgvector` 向量库混合检索；表 / 列 / Glossary / Question 四类向量按 `vectorType + databaseId` 精准过滤召回，告别「一把梭塞 prompt」。
-- **双引擎执行（SQL · Python）**：复杂指标走 SQL，统计 / 绘图 / 透视走内置 Python 沙箱（`SimplePythonExecutor`），并由 `PythonAnalyzeNode` 自反思结果。
-- **原生 A2A 协议接入**：基于 [a2a-java-sdk](https://github.com/a2asdk) 的 JSON-RPC Transport，前端 `@a2a-js/sdk` 直连，**Live Streaming** 推送每个节点的 thought / dispatch / feedback。
+- **双引擎执行（SQL · Python）**：复杂指标走 SQL，统计 / 绘图 / 透视走 Python Docker 沙箱，并由 Python 分析节点自反思结果。
+- **原生 A2A 协议接入**：Python `a2a-sdk` 提供 JSON-RPC / SSE Transport，前端 `@a2a-js/sdk` 直连，**Live Streaming** 推送每个节点输出。
 - **可视化运行流水线**：前端实时绘制 System DAG，节点高亮、阶段进度、决策分支一目了然，节点级 Trace 完整可回放。
 - **一键 Docker 启动**：`pgvector/pgvector:pg16` + 自动初始化 SQL，零手工建表；BIRD-SQL 基准数据集（11 库 / 1534 题）开箱即用。
 
@@ -51,11 +49,11 @@
 
 | 层 | 技术 |
 | --- | --- |
-| **Agent 编排** | Spring AI 2.0 · Spring AI Alibaba Graph 1.1.2 · A2A SDK 0.3 |
+| **Agent 编排** | Python 3.11+ · LangGraph · A2A SDK |
 | **大模型 / 向量** | DashScope OpenAI 兼容模式（`deepseek-v4-pro` · `text-embedding-v4` 1024d） |
-| **后端** | Spring Boot 4.0 · Java 17 · MyBatis 3 · WebMVC |
+| **后端** | FastAPI · SQLAlchemy · PostgreSQL |
 | **存储** | PostgreSQL 16 + pgvector（HNSW · COSINE） |
-| **Python 沙箱** | 内置 `SimplePythonExecutor`（subprocess + 临时工作区） |
+| **Python 沙箱** | Docker + Python 数据分析镜像 |
 | **前端** | Vue 3.5 · Vite 7 · Pinia · Element Plus · `@a2a-js/sdk` · md-editor-v3 |
 | **数据集** | BIRD-SQL Dev (11 业务库 / 1534 QA 对) |
 
@@ -68,7 +66,7 @@
 ### 0. 前置条件
 
 - **Docker Desktop**（启动 PostgreSQL + pgvector）
-- **JDK 17+** & **Maven 3.9+**
+- **Python 3.11–3.13**
 - **Node.js 20.19+ / 22.12+** & **pnpm**
 - 一份 DashScope API Key（或任何 OpenAI 兼容服务）
 
@@ -102,43 +100,26 @@ docker pull continuumio/anaconda3:latest
 
 ### 4. 配置大模型 API Key
 
-编辑 [data-agent-backend/src/main/resources/application.yml](./data-agent-backend/src/main/resources/application.yml)：
-
-```yaml
-spring:
-  ai:
-    openai:
-      api-key: "sk-你自己的-DashScope-Key"
-      base-url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
-      chat:
-        options:
-          model: deepseek-v4-pro
-      embedding:
-        options:
-          model: text-embedding-v4
-          dimensions: 1024
-```
+复制 [data-agent-py/.env.example](./data-agent-py/.env.example) 为 `data-agent-py/.env`，
+并填写 `DASHSCOPE_API_KEY`。
 
 ### 5. 灌入示例数据集（可选，但强烈推荐）
 
 > 使用 BIRD-SQL Dev 数据集，自动生成 schema / glossary / question 三类知识 + 向量。
 
-依次运行后端 `src/test/java/com/libambu/dataagent/dataset/` 下的测试：
+在 `data-agent-py` 目录执行：
 
-| 步骤 | 测试方法 | 作用 |
-| --- | --- | --- |
-| 1 | `BirdSqlDatasetImportTest#createSchemeTest` | 灌入 `db_table` / `db_column` / `db_foreign_key` |
-| 2 | `BirdSqlDatasetImportTest#createKnowledgeTest` | 灌入 `glossary_knowledge` / `question_knowledge` |
-| 3 | `DatasetEmbeddingTest#embeddingTest` | 4 类记录批量向量化写入 `vector_store` |
-| 4 | `DatasetEmbeddingTest#retrieveTest` | 验证召回链路 |
+```bash
+python scripts/ingest_bird.py
+```
 
 > 数据来源、字段语义、向量元数据规则参见 [DATA.md](./DATA.md)。
 
 ### 6. 启动后端
 
 ```bash
-cd data-agent-backend
-./mvnw spring-boot:run
+cd data-agent-py
+python -m app.main
 # 服务端口：http://localhost:9933
 ```
 
@@ -207,13 +188,12 @@ pnpm dev
 
 ```
 data-agent/
-├── data-agent-backend/          # Spring Boot 后端（Agent 编排 / A2A / 知识库）
-│   └── src/main/java/com/libambu/dataagent/
-│       ├── agent/nodes/         # 13 个 Graph 节点实现
-│       ├── agent/edges/         # 条件路由边
+├── data-agent-py/               # Python 后端（LangGraph / A2A / 知识库）
+│   └── app/
+│       ├── graph/nodes/         # 13 个 Graph 节点实现
+│       ├── graph/edges.py       # 条件路由边
 │       ├── a2a/                 # A2A 协议适配
-│       ├── config/              # GraphConfiguration / ChatClient / MyBatis
-│       └── controller/          # A2A / Embedding / RAG 入口
+│       └── db/                  # 数据模型与 PostgreSQL 初始化 SQL
 ├── data-agent-frontend/         # Vue 3 前端（DAG 可视化 / Live Trace）
 ├── figures/
 │   ├── framework/               # 架构图（PDF + PNG）
@@ -230,8 +210,8 @@ data-agent/
 
 - 数据库容器与排错：[DOCKER.md](./DOCKER.md)
 - 数据集 / Schema / 向量化全流程：[DATA.md](./DATA.md)
-- Graph 节点编排入口：[`GraphConfiguration.java`](./data-agent-backend/src/main/java/com/libambu/dataagent/config/GraphConfiguration.java)
-- Supervisor 决策实现：[`SupervisorNode.java`](./data-agent-backend/src/main/java/com/libambu/dataagent/agent/nodes/SupervisorNode.java)
+- Graph 节点编排入口：[`builder.py`](./data-agent-py/app/graph/builder.py)
+- Supervisor 决策实现：[`supervisor.py`](./data-agent-py/app/graph/nodes/supervisor.py)
 
 ---
 

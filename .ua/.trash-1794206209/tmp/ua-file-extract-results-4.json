@@ -1,0 +1,337 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "data-agent-py/app/domain/python_result.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "PythonExecutionResult",
+          "startLine": 6,
+          "endLine": 11,
+          "methods": [],
+          "properties": [
+            "success",
+            "output",
+            "error"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "PythonExecutionResult",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/python_execute.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 62,
+      "functions": [
+        {
+          "name": "python_execute_node",
+          "startLine": 28,
+          "endLine": 79,
+          "params": [
+            "state"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "python_execute_node",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "python_execute_node",
+          "callee": "state.get",
+          "lineNumber": 29
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "(state.get(StateKey.PYTHON_GENERATION_RESULT) or \"\").strip",
+          "lineNumber": 30
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "state.get",
+          "lineNumber": 30
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "print",
+          "lineNumber": 34
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "state.get",
+          "lineNumber": 44
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "ValueError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "(sql_result.get(\"resultSet\") or {}).get",
+          "lineNumber": 48
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "sql_result.get",
+          "lineNumber": 48
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "json.dumps",
+          "lineNumber": 49
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "input_json.strip",
+          "lineNumber": 50
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "ValueError",
+          "lineNumber": 51
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "asyncio.to_thread",
+          "lineNumber": 53
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "print",
+          "lineNumber": 58
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "output.model_dump",
+          "lineNumber": 60
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "print",
+          "lineNumber": 66
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "(output.output or \"\").splitlines",
+          "lineNumber": 67
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "print",
+          "lineNumber": 68
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "output.model_dump",
+          "lineNumber": 70
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "logger.exception",
+          "lineNumber": 73
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "type",
+          "lineNumber": 74
+        },
+        {
+          "caller": "python_execute_node",
+          "callee": "print",
+          "lineNumber": 75
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/sandbox/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/sandbox/python_executor.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 122,
+      "nonEmptyLines": 105,
+      "functions": [
+        {
+          "name": "execute",
+          "startLine": 34,
+          "endLine": 107,
+          "params": [
+            "python_code",
+            "input_json",
+            "timeout_sec"
+          ]
+        },
+        {
+          "name": "_docker_available",
+          "startLine": 110,
+          "endLine": 122,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "execute",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "_docker_available",
+          "line": 110,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "execute",
+          "callee": "Path",
+          "lineNumber": 45
+        },
+        {
+          "caller": "execute",
+          "callee": "tempfile.mkdtemp",
+          "lineNumber": 45
+        },
+        {
+          "caller": "execute",
+          "callee": "script_file.write_text",
+          "lineNumber": 49
+        },
+        {
+          "caller": "execute",
+          "callee": "data_file.write_text",
+          "lineNumber": 50
+        },
+        {
+          "caller": "execute",
+          "callee": "_docker_available",
+          "lineNumber": 52
+        },
+        {
+          "caller": "execute",
+          "callee": "PythonExecutionResult",
+          "lineNumber": 53
+        },
+        {
+          "caller": "execute",
+          "callee": "open",
+          "lineNumber": 79
+        },
+        {
+          "caller": "execute",
+          "callee": "subprocess.run",
+          "lineNumber": 80
+        },
+        {
+          "caller": "execute",
+          "callee": "PythonExecutionResult",
+          "lineNumber": 89
+        },
+        {
+          "caller": "execute",
+          "callee": "logger.exception",
+          "lineNumber": 95
+        },
+        {
+          "caller": "execute",
+          "callee": "PythonExecutionResult",
+          "lineNumber": 96
+        },
+        {
+          "caller": "execute",
+          "callee": "str",
+          "lineNumber": 96
+        },
+        {
+          "caller": "execute",
+          "callee": "(proc.stdout or \"\").strip",
+          "lineNumber": 98
+        },
+        {
+          "caller": "execute",
+          "callee": "(proc.stderr or \"\").strip",
+          "lineNumber": 99
+        },
+        {
+          "caller": "execute",
+          "callee": "f\"{error}\\n\\nSandbox image: {image}\".strip",
+          "lineNumber": 102
+        },
+        {
+          "caller": "execute",
+          "callee": "PythonExecutionResult",
+          "lineNumber": 103
+        },
+        {
+          "caller": "execute",
+          "callee": "shutil.rmtree",
+          "lineNumber": 107
+        },
+        {
+          "caller": "_docker_available",
+          "callee": "subprocess.run",
+          "lineNumber": 113
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

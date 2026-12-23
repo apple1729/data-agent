@@ -1,0 +1,910 @@
+{
+  "nodes": [
+    {
+      "id": "file:data-agent-py/app/a2a/executor.py",
+      "type": "file",
+      "name": "executor.py",
+      "filePath": "data-agent-py/app/a2a/executor.py",
+      "summary": "Connects A2A request messages to the compiled LangGraph workflow, streams node results as artifacts, and resumes interrupted runs after human approval.",
+      "tags": [
+        "a2a",
+        "execution",
+        "streaming",
+        "human-in-the-loop",
+        "entry-point"
+      ],
+      "complexity": "complex",
+      "languageNotes": "The executor stores LangGraph checkpoints under each A2A task identifier so a later approval request can continue the same graph run."
+    },
+    {
+      "id": "class:data-agent-py/app/a2a/executor.py:GraphAgentExecutor",
+      "type": "class",
+      "name": "GraphAgentExecutor",
+      "filePath": "data-agent-py/app/a2a/executor.py",
+      "lineRange": [
+        38,
+        162
+      ],
+      "summary": "Implements A2A task execution by compiling the graph once and translating graph-node updates into streamed task artifacts.",
+      "tags": [
+        "a2a",
+        "task-executor",
+        "workflow",
+        "streaming"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/app/a2a/executor.py:_summarize",
+      "type": "function",
+      "name": "_summarize",
+      "filePath": "data-agent-py/app/a2a/executor.py",
+      "lineRange": [
+        165,
+        185
+      ],
+      "summary": "Serializes a graph state update into bounded display text for live workflow cards.",
+      "tags": [
+        "serialization",
+        "presentation",
+        "state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/a2a/executor.py:_node_output_text",
+      "type": "function",
+      "name": "_node_output_text",
+      "filePath": "data-agent-py/app/a2a/executor.py",
+      "lineRange": [
+        188,
+        194
+      ],
+      "summary": "Chooses the frontend text for a graph result and preserves the complete final report instead of truncating it.",
+      "tags": [
+        "presentation",
+        "reporting",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/a2a/executor.py:_metadata_to_dict",
+      "type": "function",
+      "name": "_metadata_to_dict",
+      "filePath": "data-agent-py/app/a2a/executor.py",
+      "lineRange": [
+        197,
+        214
+      ],
+      "summary": "Normalizes protobuf-backed A2A message metadata into a plain dictionary for database and approval fields.",
+      "tags": [
+        "a2a",
+        "metadata",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/graph/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/graph/__init__.py",
+      "summary": "Marks the graph package as an importable Python module.",
+      "tags": [
+        "package",
+        "barrel",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/graph/builder.py",
+      "type": "file",
+      "name": "builder.py",
+      "filePath": "data-agent-py/app/graph/builder.py",
+      "summary": "Assembles the 13-node LangGraph workflow, including recall, planning, human review, and supervisor-driven execution loops.",
+      "tags": [
+        "langgraph",
+        "orchestration",
+        "workflow",
+        "state-machine",
+        "entry-point"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "The compiled graph uses a shared MemorySaver checkpointer plus an interrupt before human feedback."
+    },
+    {
+      "id": "function:data-agent-py/app/graph/builder.py:build_graph",
+      "type": "function",
+      "name": "build_graph",
+      "filePath": "data-agent-py/app/graph/builder.py",
+      "lineRange": [
+        46,
+        117
+      ],
+      "summary": "Registers all graph nodes and connects the recall, review, and execution stages with fixed and conditional edges.",
+      "tags": [
+        "graph-construction",
+        "routing",
+        "orchestration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/builder.py:compile_graph",
+      "type": "function",
+      "name": "compile_graph",
+      "filePath": "data-agent-py/app/graph/builder.py",
+      "lineRange": [
+        124,
+        148
+      ],
+      "summary": "Compiles the workflow with shared in-memory checkpoints and pauses it before human feedback.",
+      "tags": [
+        "graph-compilation",
+        "checkpointing",
+        "interrupt"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/graph/edges.py",
+      "type": "file",
+      "name": "edges.py",
+      "filePath": "data-agent-py/app/graph/edges.py",
+      "summary": "Implements the three conditional routing functions that direct feasibility, human review, and supervisor decisions.",
+      "tags": [
+        "routing",
+        "workflow",
+        "state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/edges.py:feasibility_edge",
+      "type": "function",
+      "name": "feasibility_edge",
+      "filePath": "data-agent-py/app/graph/edges.py",
+      "lineRange": [
+        19,
+        28
+      ],
+      "summary": "Routes feasible data-analysis requests to planning and ends requests that cannot be answered analytically.",
+      "tags": [
+        "routing",
+        "feasibility",
+        "decision"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/edges.py:human_feedback_edge",
+      "type": "function",
+      "name": "human_feedback_edge",
+      "filePath": "data-agent-py/app/graph/edges.py",
+      "lineRange": [
+        31,
+        37
+      ],
+      "summary": "Reads the review decision from state and directs the workflow to execution, replanning, or completion.",
+      "tags": [
+        "routing",
+        "human-in-the-loop",
+        "decision"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/edges.py:supervisor_edge",
+      "type": "function",
+      "name": "supervisor_edge",
+      "filePath": "data-agent-py/app/graph/edges.py",
+      "lineRange": [
+        40,
+        45
+      ],
+      "summary": "Routes supervisor output to the selected SQL, Python, report, or termination branch.",
+      "tags": [
+        "routing",
+        "supervisor",
+        "multi-agent"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/graph/node_names.py",
+      "type": "file",
+      "name": "node_names.py",
+      "filePath": "data-agent-py/app/graph/node_names.py",
+      "summary": "Defines the shared graph-node identifiers used by the backend and frontend component mapping.",
+      "tags": [
+        "constants",
+        "workflow",
+        "frontend-contract"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:data-agent-py/app/graph/node_names.py:GraphNode",
+      "type": "class",
+      "name": "GraphNode",
+      "filePath": "data-agent-py/app/graph/node_names.py",
+      "lineRange": [
+        11,
+        39
+      ],
+      "summary": "Groups the canonical identifiers for the 13 workflow nodes and defines their display order.",
+      "tags": [
+        "constants",
+        "node-registry",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "type": "file",
+      "name": "human_feedback.py",
+      "filePath": "data-agent-py/app/graph/nodes/human_feedback.py",
+      "summary": "Handles the workflow's human-review checkpoint by approving plans, sending rejected plans back for revision, or stopping after repeated rejection.",
+      "tags": [
+        "human-in-the-loop",
+        "approval",
+        "circuit-breaker",
+        "workflow"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/human_feedback.py:human_feedback_node",
+      "type": "function",
+      "name": "human_feedback_node",
+      "filePath": "data-agent-py/app/graph/nodes/human_feedback.py",
+      "lineRange": [
+        27,
+        51
+      ],
+      "summary": "Translates user approval or rejection into the next graph node while enforcing a three-attempt replan limit.",
+      "tags": [
+        "approval",
+        "routing",
+        "circuit-breaker"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/graph/state.py",
+      "type": "file",
+      "name": "state.py",
+      "filePath": "data-agent-py/app/graph/state.py",
+      "summary": "Defines the shared typed state used by all workflow nodes and the reducer that accumulates execution outputs across supervisor iterations.",
+      "tags": [
+        "state",
+        "type-definition",
+        "workflow",
+        "reducer"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "An Annotated dictionary field attaches merge_dict as the LangGraph reducer for accumulating multi-step results."
+    },
+    {
+      "id": "class:data-agent-py/app/graph/state.py:StateKey",
+      "type": "class",
+      "name": "StateKey",
+      "filePath": "data-agent-py/app/graph/state.py",
+      "lineRange": [
+        20,
+        59
+      ],
+      "summary": "Centralizes the stable state-key strings shared by the Python nodes, executor, and frontend protocol.",
+      "tags": [
+        "constants",
+        "state",
+        "frontend-contract"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/state.py:merge_dict",
+      "type": "function",
+      "name": "merge_dict",
+      "filePath": "data-agent-py/app/graph/state.py",
+      "lineRange": [
+        62,
+        82
+      ],
+      "summary": "Merges previous and new execution-output dictionaries so results from earlier supervisor rounds are retained.",
+      "tags": [
+        "state",
+        "reducer",
+        "multi-agent"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:data-agent-py/app/graph/state.py:AgentState",
+      "type": "class",
+      "name": "AgentState",
+      "filePath": "data-agent-py/app/graph/state.py",
+      "lineRange": [
+        85,
+        126
+      ],
+      "summary": "Declares all optional workflow fields spanning request input, retrieval, planning, human review, and execution results.",
+      "tags": [
+        "type-definition",
+        "state",
+        "workflow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/scripts/dev.py",
+      "type": "file",
+      "name": "dev.py",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "summary": "Provides command-line diagnostics for testing models, prompts, database connectivity, retrieval, individual graph nodes, node chains, and complete graph runs.",
+      "tags": [
+        "cli",
+        "developer-tools",
+        "diagnostics",
+        "entry-point"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/scripts/dev.py:build_default_state",
+      "type": "function",
+      "name": "build_default_state",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "lineRange": [
+        26,
+        39
+      ],
+      "summary": "Creates a realistic starter state so any graph node can be tested in isolation.",
+      "tags": [
+        "test-fixture",
+        "state",
+        "developer-tools"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/scripts/dev.py:cmd_prompt",
+      "type": "function",
+      "name": "cmd_prompt",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "lineRange": [
+        51,
+        63
+      ],
+      "summary": "Renders a prompt template with command-line variables for inspection without calling a model.",
+      "tags": [
+        "prompting",
+        "cli",
+        "developer-tools"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/scripts/dev.py:cmd_doctor",
+      "type": "function",
+      "name": "cmd_doctor",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "lineRange": [
+        72,
+        109
+      ],
+      "summary": "Runs end-to-end health checks for configuration, PostgreSQL, vector counts, embeddings, and semantic retrieval.",
+      "tags": [
+        "diagnostics",
+        "database",
+        "retrieval",
+        "cli"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/dev.py:cmd_schema",
+      "type": "function",
+      "name": "cmd_schema",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "lineRange": [
+        112,
+        165
+      ],
+      "summary": "Builds and renders a database schema view from table and foreign-key repository queries for debugging.",
+      "tags": [
+        "schema",
+        "database",
+        "diagnostics"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/dev.py:cmd_node",
+      "type": "function",
+      "name": "cmd_node",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "lineRange": [
+        168,
+        190
+      ],
+      "summary": "Executes one named workflow node against the default state and prints its returned fields.",
+      "tags": [
+        "workflow",
+        "diagnostics",
+        "cli"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/scripts/dev.py:cmd_chain",
+      "type": "function",
+      "name": "cmd_chain",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "lineRange": [
+        193,
+        248
+      ],
+      "summary": "Runs selected nodes sequentially while carrying state forward and preserving accumulated execution results.",
+      "tags": [
+        "workflow",
+        "state",
+        "diagnostics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/scripts/dev.py:cmd_graph",
+      "type": "function",
+      "name": "cmd_graph",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "lineRange": [
+        251,
+        329
+      ],
+      "summary": "Executes the complete conditional LangGraph workflow and prints traversal order, final state, and report output.",
+      "tags": [
+        "workflow",
+        "integration-test",
+        "diagnostics",
+        "streaming"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/scripts/dev.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "data-agent-py/scripts/dev.py",
+      "lineRange": [
+        332,
+        373
+      ],
+      "summary": "Defines the developer CLI command tree and dispatches each subcommand to its diagnostic handler.",
+      "tags": [
+        "cli",
+        "command-dispatch",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "class:data-agent-py/app/a2a/executor.py:GraphAgentExecutor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "function:data-agent-py/app/a2a/executor.py:_summarize",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "function:data-agent-py/app/a2a/executor.py:_node_output_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "function:data-agent-py/app/a2a/executor.py:_metadata_to_dict",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "function:data-agent-py/app/graph/builder.py:build_graph",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "function:data-agent-py/app/graph/builder.py:compile_graph",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "function:data-agent-py/app/graph/edges.py:feasibility_edge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "function:data-agent-py/app/graph/edges.py:human_feedback_edge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "function:data-agent-py/app/graph/edges.py:supervisor_edge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/node_names.py",
+      "target": "class:data-agent-py/app/graph/node_names.py:GraphNode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "target": "function:data-agent-py/app/graph/nodes/human_feedback.py:human_feedback_node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/state.py",
+      "target": "class:data-agent-py/app/graph/state.py:StateKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/state.py",
+      "target": "function:data-agent-py/app/graph/state.py:merge_dict",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/state.py",
+      "target": "class:data-agent-py/app/graph/state.py:AgentState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:build_default_state",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_prompt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_doctor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_schema",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_chain",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_graph",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "class:data-agent-py/app/a2a/executor.py:GraphAgentExecutor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "function:data-agent-py/app/a2a/executor.py:_summarize",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "function:data-agent-py/app/a2a/executor.py:_node_output_text",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "function:data-agent-py/app/a2a/executor.py:_metadata_to_dict",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "function:data-agent-py/app/graph/builder.py:build_graph",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "function:data-agent-py/app/graph/builder.py:compile_graph",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "function:data-agent-py/app/graph/edges.py:feasibility_edge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "function:data-agent-py/app/graph/edges.py:human_feedback_edge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "function:data-agent-py/app/graph/edges.py:supervisor_edge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/node_names.py",
+      "target": "class:data-agent-py/app/graph/node_names.py:GraphNode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "target": "function:data-agent-py/app/graph/nodes/human_feedback.py:human_feedback_node",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/state.py",
+      "target": "class:data-agent-py/app/graph/state.py:StateKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/state.py",
+      "target": "function:data-agent-py/app/graph/state.py:merge_dict",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/state.py",
+      "target": "class:data-agent-py/app/graph/state.py:AgentState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:build_default_state",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_prompt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_doctor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_schema",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_node",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_chain",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:cmd_graph",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "function:data-agent-py/scripts/dev.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/builder.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/executor.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/edges.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/builder.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/edges.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "file:data-agent-py/app/graph/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/scripts/dev.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:data-agent-py/app/a2a/executor.py:GraphAgentExecutor",
+      "target": "function:data-agent-py/app/graph/builder.py:compile_graph",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/builder.py:compile_graph",
+      "target": "function:data-agent-py/app/graph/builder.py:build_graph",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "nodes": [
+    {
+      "id": "file:data-agent-py/app/db/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/db/__init__.py",
+      "summary": "Marks the database package boundary for connection helpers and table models used by the backend.",
+      "tags": ["entry-point", "package-barrel", "database"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/domain/result_set.py",
+      "type": "file",
+      "name": "result_set.py",
+      "filePath": "data-agent-py/app/domain/result_set.py",
+      "summary": "Defines SQL execution result models and helpers that normalize cursor rows into frontend-ready tables and display specifications.",
+      "tags": ["data-model", "result-set", "serialization", "display-config"],
+      "complexity": "moderate",
+      "languageNotes": "Pydantic models keep API-facing field names stable while helper functions normalize sqlite3 rows."
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "type": "file",
+      "name": "sql_execute.py",
+      "filePath": "data-agent-py/app/graph/nodes/sql_execute.py",
+      "summary": "Implements the LangGraph SQL execution node that runs generated queries against BIRD SQLite databases and records results in the shared agent state.",
+      "tags": ["graph-node", "sql-execution", "sqlite", "read-only-query", "async"],
+      "complexity": "moderate",
+      "languageNotes": "The async graph node delegates blocking SQLite work through asyncio.to_thread to avoid blocking the event loop."
+    },
+    {
+      "id": "function:data-agent-py/app/domain/result_set.py:build_result_set",
+      "type": "function",
+      "name": "build_result_set",
+      "filePath": "data-agent-py/app/domain/result_set.py",
+      "lineRange": [41, 64],
+      "summary": "Converts sqlite3 column metadata and rows into a SqlResultSet, stringifying every value, preserving NULLs as empty strings, cleaning quoted column names, and limiting output to 1000 rows.",
+      "tags": ["result-normalization", "pagination", "serialization"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/domain/result_set.py:build_display_spec",
+      "type": "function",
+      "name": "build_display_spec",
+      "filePath": "data-agent-py/app/domain/result_set.py",
+      "lineRange": [67, 76],
+      "summary": "Builds the frontend table display metadata, selecting the first column as the x-axis and the remaining columns as y-axis fields.",
+      "tags": ["display-config", "table-rendering", "result-transform"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/sql_execute.py:sql_execute_node",
+      "type": "function",
+      "name": "sql_execute_node",
+      "filePath": "data-agent-py/app/graph/nodes/sql_execute.py",
+      "lineRange": [34, 92],
+      "summary": "Executes the generated SQL for the current plan step, writes the executed query back into the plan, and records both successful results and recoverable execution errors in agent state.",
+      "tags": ["graph-node", "sql-execution", "state-management", "error-handling", "async"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/sql_execute.py:_run_sql",
+      "type": "function",
+      "name": "_run_sql",
+      "filePath": "data-agent-py/app/graph/nodes/sql_execute.py",
+      "lineRange": [95, 113],
+      "summary": "Opens the selected business SQLite database, permits only queries that return a result description, and fetches at most 1000 rows for result and display construction.",
+      "tags": ["database-access", "sqlite", "read-only-query", "result-transform"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:data-agent-py/app/domain/result_set.py",
+      "target": "function:data-agent-py/app/domain/result_set.py:build_result_set",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/domain/result_set.py",
+      "target": "function:data-agent-py/app/domain/result_set.py:build_display_spec",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "function:data-agent-py/app/graph/nodes/sql_execute.py:sql_execute_node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "function:data-agent-py/app/graph/nodes/sql_execute.py:_run_sql",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-py/app/domain/result_set.py",
+      "target": "function:data-agent-py/app/domain/result_set.py:build_result_set",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/domain/result_set.py",
+      "target": "function:data-agent-py/app/domain/result_set.py:build_display_spec",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "function:data-agent-py/app/graph/nodes/sql_execute.py:sql_execute_node",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "function:data-agent-py/app/graph/nodes/sql_execute.py:_run_sql",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/db/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/db/business_db.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/domain/result_set.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/sql_execute.py:sql_execute_node",
+      "target": "function:data-agent-py/app/graph/nodes/sql_execute.py:_run_sql",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/sql_execute.py:sql_execute_node",
+      "target": "class:data-agent-py/app/llm/dto.py:Plan",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/sql_execute.py:_run_sql",
+      "target": "function:data-agent-py/app/db/business_db.py:connect",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/sql_execute.py:_run_sql",
+      "target": "function:data-agent-py/app/domain/result_set.py:build_result_set",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/sql_execute.py:_run_sql",
+      "target": "function:data-agent-py/app/domain/result_set.py:build_display_spec",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

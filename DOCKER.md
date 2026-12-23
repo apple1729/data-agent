@@ -1,12 +1,12 @@
 # data-agent 本地数据库（Docker）启动说明
 
 本工程使用 Docker 启动一份带 [pgvector](https://github.com/pgvector/pgvector) 的 PostgreSQL，
-作为 `data-agent-backend` 的本地开发数据库（含业务表 + 向量存储）。
+作为 `data-agent-py` 的本地开发数据库（含业务表 + 向量存储）。
 
 编排文件：[docker-compose.yml](./docker-compose.yml)
 初始化 SQL：
-- [init-pgvector.sql](./data-agent-backend/src/main/resources/init-pgvector.sql) —— 启用 `vector` 扩展
-- [database.sql](./data-agent-backend/src/main/resources/database.sql) —— 业务表 DDL
+- [init-pgvector.sql](./data-agent-py/app/db/init-pgvector.sql) —— 启用 `vector` 扩展
+- [database.sql](./data-agent-py/app/db/database.sql) —— 业务表 DDL
 
 ## 0. 前置条件
 
@@ -64,7 +64,7 @@ docker exec -it data-agent-pg psql -U postgres -d data_agent -c "\dt"
 | Username | `postgres` |
 | Password | `postgres` |
 
-后端 [application.yml](./data-agent-backend/src/main/resources/application.yml) 已按此配置接入。
+Python 后端通过 [.env.example](./data-agent-py/.env.example) 中的 `PG_*` 配置连接。
 
 ## 5. 常用运维命令
 
@@ -96,7 +96,7 @@ docker compose up -d
 
 - **端口冲突 `port is already allocated`**
   本机已有 PostgreSQL 在跑。改 `docker-compose.yml` 的 `ports` 为 `"15432:5432"`，
-  同时把 [application.yml](./data-agent-backend/src/main/resources/application.yml) 里的端口改成 `15432`。
+  同时把 `data-agent-py/.env` 里的 `PG_PORT` 改成 `15432`。
 
 - **Windows 上路径或换行符报错**
   确保本仓库的 SQL 文件不被 `git` 自动转换成 CRLF。可在仓库根目录新增/确认 `.gitattributes`：

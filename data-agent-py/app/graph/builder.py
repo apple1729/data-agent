@@ -21,6 +21,7 @@
 """
 
 from langgraph.graph import END, START, StateGraph
+from langgraph.checkpoint.memory import MemorySaver
 
 from app.graph.edges import feasibility_edge, human_feedback_edge, supervisor_edge
 from app.graph.node_names import END_ARTIFACT_NAME, GraphNode
@@ -116,10 +117,32 @@ def build_graph() -> StateGraph:
     return graph
 
 
-def compile_graph():
-    """编译成可执行的图。
+# 跨请求共享的检查点存储（模块级，全局唯一）
+_checkpointer = MemorySaver()
 
-    阶段 5 会在这里加 checkpointer（断点存储）和 interrupt_before
-    （在人工审核节点前中断），现在先不加。
+
+def compile_graph():
+    """编译成可执行的图（带人工审核的中断能力）。
+
+    【checkpointer 是干什么的】
+      没有它的话，图跑到一半"停下"就没有下一步了——因为没有任何地方
+      记着"跑到哪了"。加上它之后，每次执行的状态都会被存下来，
+      下次拿同一个 thread_id 就能从断点继续。
+
+      这里用的是**内存版**（和 A2A 的 InMemoryTaskStore 一致）：
+      服务重启就丢。想持久化可以换成 SqliteSaver / PostgresSaver——
+      换法只是把这个对象换掉，其余代码不用动。
+
+    【interrupt_before 是干什么的】
+      在指定节点**执行之前**停下来。这里指定人工审核节点，
+      所以流程会停在"计划已经生成、但还没经过用户确认"这个位置。
+      用户的回话注入状态后，从这一步继续跑。
+
+    【为什么要用模块级变量】
+      检查点存储必须在多次请求之间共享——用户点"同意"是**另一个 HTTP 请求**，
+      如果每次 compile 都新建一个空的存储，那次请求就找不到断点了。
     """
-    return build_graph().compile()
+    return build_graph().compile(
+        checkpointer=_checkpointer,
+        interrupt_before=[GraphNode.HUMAN_FEEDBACK],
+    )

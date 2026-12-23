@@ -40,6 +40,14 @@ interface GraphStep {
   status: 'pending' | 'success'
 }
 
+interface ConversationTurn {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+const MAX_CONTEXT_TURNS = 8
+const MAX_CONTEXT_CHARS = 12000
+
 // SubAgent 类节点：多轮被 Supervisor 调度时，每轮要独立成卡，
 // 避免“同 name 合并”导致后一轮数据覆盖前一轮。
 const SUB_AGENT_NODES = new Set<string>([
@@ -108,6 +116,7 @@ const userInput = ref(DEFAULT_EXAMPLES[0] ?? '')
 const selectedDatabase = ref<(typeof DATABASE_OPTIONS)[number]>('california_schools')
 const currentTaskId = ref<string>()
 const currentContextId = ref<string>()
+const conversationTurns = ref<ConversationTurn[]>([])
 const awaitingConfirmation = ref(false)
 const confirmationApproved = ref(true)
 const confirmationFeedback = ref('用户确认继续执行')
@@ -258,10 +267,54 @@ const activeNode = computed(() => {
 const resetSteps = () => {
   steps.splice(0, steps.length)
   currentTaskId.value = undefined
-  currentContextId.value = undefined
   awaitingConfirmation.value = false
   confirmationApproved.value = true
   confirmationFeedback.value = '用户确认继续执行'
+}
+
+const resetConversation = () => {
+  resetSteps()
+  currentContextId.value = undefined
+  conversationTurns.value = []
+}
+
+const buildMultiTurnContext = () => {
+  const lines = conversationTurns.value
+    .slice(-MAX_CONTEXT_TURNS)
+    .map((turn) => `${turn.role === 'user' ? '用户' : 'AI'}: ${turn.content}`)
+
+  let context = lines.join('\n').trim()
+  if (context.length > MAX_CONTEXT_CHARS) {
+    context = context.slice(context.length - MAX_CONTEXT_CHARS)
+  }
+  return context
+}
+
+const trimConversation = () => {
+  const overflow = conversationTurns.value.length - MAX_CONTEXT_TURNS
+  if (overflow > 0) {
+    conversationTurns.value.splice(0, overflow)
+  }
+}
+
+const recordCompletedAnswer = () => {
+  const report = [...steps]
+    .reverse()
+    .find(
+      (step) =>
+        step.name === DATA_AGENT_GRAPH_NODE.REPORT_GENERATION &&
+        step.status === 'success' &&
+        step.content.trim(),
+    )
+
+  const content = report?.content.trim()
+  if (!content) return
+
+  const lastTurn = conversationTurns.value[conversationTurns.value.length - 1]
+  if (lastTurn?.role === 'assistant' && lastTurn.content === content) return
+
+  conversationTurns.value.push({ role: 'assistant', content })
+  trimConversation()
 }
 
 const markAllPendingStepAsSuccess = () => {
@@ -281,6 +334,9 @@ const streamMessage = async (
   if (!keepSteps) {
     resetSteps()
   }
+  const isNewConversationTurn = !keepSteps
+  const multiTurnContext = isNewConversationTurn ? buildMultiTurnContext() : ''
+
   isRunning.value = true
   try {
     const stream = client.value.sendMessageStream({
@@ -292,11 +348,20 @@ const streamMessage = async (
         contextId: currentContextId.value,
         metadata: {
           [DATA_AGENT_MESSAGE_METADATA.DATABASE_ID]: selectedDatabase.value,
+          ...(multiTurnContext
+            ? { [DATA_AGENT_MESSAGE_METADATA.MULTI_TURN_CONTEXT]: multiTurnContext }
+            : {}),
           ...(metadata ?? {}),
         },
         parts: [{ kind: 'text', text: input }],
       },
     })
+
+    const userTurnRecorded = isNewConversationTurn
+    if (userTurnRecorded) {
+      conversationTurns.value.push({ role: 'user', content: input })
+    }
+
     for await (const event of stream) {
       currentTaskId.value = 'taskId' in event ? event.taskId : currentTaskId.value
       currentContextId.value = 'contextId' in event ? event.contextId : currentContextId.value
@@ -330,6 +395,17 @@ const streamMessage = async (
         awaitingConfirmation.value = true
       }
     }
+    recordCompletedAnswer()
+  } catch (error) {
+    const lastTurn = conversationTurns.value[conversationTurns.value.length - 1]
+    if (
+      isNewConversationTurn &&
+      lastTurn?.role === 'user' &&
+      lastTurn.content === input
+    ) {
+      conversationTurns.value.pop()
+    }
+    throw error
   } finally {
     isRunning.value = false
   }
@@ -507,16 +583,26 @@ onMounted(async () => {
                 <span class="composer__sep"></span>
                 {{ isClientReady ? 'Agent connected' : 'Connecting...' }}
               </span>
-              <el-button
-                type="primary"
-                size="large"
-                :disabled="!canSubmit"
-                :loading="isRunning"
-                @click="handleSend"
-              >
-                <el-icon v-if="!isRunning"><Promotion /></el-icon>
-                <span>{{ isRunning ? 'Running' : 'Run Pipeline' }}</span>
-              </el-button>
+              <div class="composer__buttons">
+                <el-button
+                  plain
+                  size="large"
+                  :disabled="isRunning"
+                  @click="resetConversation"
+                >
+                  New conversation
+                </el-button>
+                <el-button
+                  type="primary"
+                  size="large"
+                  :disabled="!canSubmit"
+                  :loading="isRunning"
+                  @click="handleSend"
+                >
+                  <el-icon v-if="!isRunning"><Promotion /></el-icon>
+                  <span>{{ isRunning ? 'Running' : 'Run Pipeline' }}</span>
+                </el-button>
+              </div>
             </div>
           </div>
         </div>
@@ -1265,6 +1351,12 @@ onMounted(async () => {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+}
+
+.composer__buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .composer__hint {

@@ -21,7 +21,7 @@ from a2a.utils.errors import UnsupportedOperationError
 from google.protobuf import json_format
 
 from app.graph.builder import compile_graph
-from app.graph.node_names import END_ARTIFACT_NAME
+from app.graph.node_names import END_ARTIFACT_NAME, GraphNode
 from app.graph.state import StateKey
 
 logger = logging.getLogger(__name__)
@@ -43,11 +43,17 @@ class GraphAgentExecutor(AgentExecutor):
         self.graph = compile_graph()
 
     async def execute(self, context: RequestContext, event_queue: EventQueue) -> None:
-        # ---- 1 新任务：先建 Task 并塞进事件队列 ----
+        # ---- 0) 先判断这是"新任务"还是"人工审核后续跑" ----
+        # 判断依据：current_task 有没有值。
+        #   没有 → 新请求，从零开始跑图
+        #   有   → 用户点了同意/拒绝又发了一次，带着同一个 task_id 回来，
+        #          这时要从上次的断点接着跑
+        is_resume = context.current_task is not None
+
+        # ---- 1) 新任务：先建 Task 并塞进事件队列 ----
         # 这个版本的框架规定：执行器必须先把 Task 事件放进队列，
         # 之后才允许发状态更新和产物，否则队列直接报错拒绝。
-        # 人工审核后的续跑不会走这里（current_task 已经有值了）。
-        if context.current_task is None:
+        if not is_resume:
             await event_queue.enqueue_event(
                 Task(
                     id=context.task_id,
@@ -61,7 +67,7 @@ class GraphAgentExecutor(AgentExecutor):
         await updater.submit()      # 告诉客户端：收到了
         await updater.start_work()  # 告诉客户端：开始干了
 
-        # ---- 2) 组装图的初始状态 ----
+        # ---- 2) 取输入和元数据 ----
         user_input = context.get_user_input()
         # ★ 注意：要读 context.message.metadata（消息级），不是 context.metadata（请求级）。
         #   A2A 协议里 metadata 有两处：
@@ -72,24 +78,55 @@ class GraphAgentExecutor(AgentExecutor):
         metadata = _metadata_to_dict(message.metadata if message else None)
         database_id = metadata.get("databaseId", "")
         logger.info(
-            "收到请求 input=%r databaseId=%r task_id=%s",
+            "收到请求 input=%r databaseId=%r task_id=%s resume=%s",
             user_input,
             database_id,
             context.task_id,
+            is_resume,
         )
 
-        initial_state = {
-            StateKey.USER_INPUT: user_input,
-            StateKey.DATABASE_ID: database_id,
-        }
+        # 图的检查点用 task_id 当 thread_id——
+        # 这样"同一个任务"的多次请求都能找到同一份状态。
+        config = {"configurable": {"thread_id": context.task_id}}
 
-        # ---- 3) 跑图，每跑完一个节点就往外发一条产物 ----
-        # stream_mode="updates" 的返回形状：{节点名: 这个节点写入的字段}
         try:
-            async for chunk in self.graph.astream(initial_state, stream_mode="updates"):
+            if is_resume:
+                # ---- 续跑：先把用户的确认结果注入状态，再从断点继续 ----
+                approved = bool(metadata.get("confirmationApproved"))
+                feedback = str(metadata.get("confirmationFeedback") or "")
+                print(
+                    f"  [executor] 断点续跑：approved={approved} "
+                    f"feedback={feedback[:60]!r}"
+                )
+                await self.graph.aupdate_state(
+                    config,
+                    {
+                        StateKey.CONFIRMATION_APPROVED: approved,
+                        StateKey.CONFIRMATION_FEEDBACK: feedback,
+                    },
+                )
+                # 传给图的输入是 None —— 表示"不重新开始，从检查点接着跑"
+                stream_input = None
+            else:
+                stream_input = {
+                    StateKey.USER_INPUT: user_input,
+                    StateKey.DATABASE_ID: database_id,
+                }
+
+            # ---- 3) 跑图，每跑完一个节点就往外发一条产物 ----
+            # stream_mode="updates" 的返回形状：{节点名: 这个节点写入的字段}
+            # 图被 interrupt_before 拦住时，这个循环会正常结束（不是异常）。
+            async for chunk in self.graph.astream(
+                stream_input, config=config, stream_mode="updates"
+            ):
                 for node_name, update in chunk.items():
+                    # 图被中断时，流里会多出一个名叫 "__interrupt__" 的条目。
+                    # 它不是真节点，前端也不认识这个名字——发出去只会在
+                    # 卡片列表里塞一条垃圾。跳过它。
+                    if node_name == "__interrupt__":
+                        continue
                     await updater.add_artifact(
-                        parts=[Part(text=_summarize(update))],
+                        parts=[Part(text=_node_output_text(node_name, update))],
                         name=node_name,
                         metadata={"outputType": OUTPUT_FINISHED},
                     )
@@ -100,17 +137,24 @@ class GraphAgentExecutor(AgentExecutor):
             await updater.failed()
             return
 
-        # ---- 4) 发结束信号 ----
+        # ---- 4) 判断是"跑完了"还是"停下来等人" ----
+        # snapshot.next 里是"下一步要执行的节点"：
+        #   非空 → 图被中断了，正停在人工审核前面等人
+        #   空   → 图真的跑完了
+        snapshot = await self.graph.aget_state(config)
+        if snapshot.next:
+            print(f"  [executor] 图停在 {snapshot.next}，等待用户确认")
+            # 发 input-required —— 前端收到这个就会弹出确认框
+            await updater.requires_input()
+            return
+
+        # ---- 5) 真的跑完了：发结束信号 ----
         # 前端认这个约定：收到 name == "__END__" 的产物就把所有卡片收尾。
         await updater.add_artifact(
             parts=[Part(text="")],
             name=END_ARTIFACT_NAME,
         )
         await updater.complete()
-
-        # 阶段 4 要在这里加人工审核：
-        #   跑到 HUMAN_FEEDBACK 前停下 → await updater.requires_input()
-        #   用户回传后带着同一个 task_id 再进来 → 从检查点续跑
 
     async def cancel(self, context: RequestContext, event_queue: EventQueue) -> None:
         # Java 版这里也是空实现，阶段 0 先照旧
@@ -139,6 +183,15 @@ def _summarize(update: dict | None) -> str:
             text = text[:200] + "…"
         lines.append(f"{key}: {text}")
     return "\n".join(lines)
+
+
+def _node_output_text(node_name: str, update: dict | None) -> str:
+    """节点级 UI 文本；报告是最终交付物，不能截断。"""
+    if node_name == GraphNode.REPORT_GENERATION and update:
+        report = update.get(StateKey.REPORT_RESULT)
+        if report:
+            return str(report)
+    return _summarize(update)
 
 
 def _metadata_to_dict(metadata) -> dict:

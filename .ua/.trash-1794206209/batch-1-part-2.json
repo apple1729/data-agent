@@ -1,0 +1,1016 @@
+{
+  "nodes": [
+    {
+      "id": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "type": "file",
+      "name": "supervisor.py",
+      "filePath": "data-agent-py/app/graph/nodes/supervisor.py",
+      "summary": "Central dynamic dispatcher that reads execution history, chooses the next SQL, Python, report, or end node, and enforces a twelve-iteration circuit breaker.",
+      "tags": [
+        "langgraph-node",
+        "supervisor",
+        "orchestration",
+        "routing",
+        "circuit-breaker"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/supervisor.py:supervisor_node",
+      "type": "function",
+      "name": "supervisor_node",
+      "filePath": "data-agent-py/app/graph/nodes/supervisor.py",
+      "lineRange": [
+        62,
+        133
+      ],
+      "summary": "Clears the draft plan on first entry, invokes the LLM dispatcher, appends executable steps, and safely terminates on completion or iteration limits.",
+      "tags": [
+        "supervisor",
+        "orchestration",
+        "langgraph-node",
+        "async"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/supervisor.py:_build_agent_trace",
+      "type": "function",
+      "name": "_build_agent_trace",
+      "filePath": "data-agent-py/app/graph/nodes/supervisor.py",
+      "lineRange": [
+        141,
+        189
+      ],
+      "summary": "Converts execution history, recent SQL or Python artifacts, and stage failures into compact context for the next dispatch decision.",
+      "tags": [
+        "trace-formatting",
+        "execution-history",
+        "supervisor"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/supervisor.py:_format_errors",
+      "type": "function",
+      "name": "_format_errors",
+      "filePath": "data-agent-py/app/graph/nodes/supervisor.py",
+      "lineRange": [
+        192,
+        221
+      ],
+      "summary": "Prioritizes stage-specific failures over generic errors when presenting one execution step to the Supervisor.",
+      "tags": [
+        "error-handling",
+        "trace-formatting",
+        "supervisor"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/supervisor.py:_decide_next_step",
+      "type": "function",
+      "name": "_decide_next_step",
+      "filePath": "data-agent-py/app/graph/nodes/supervisor.py",
+      "lineRange": [
+        261,
+        278
+      ],
+      "summary": "Calls the model with the Supervisor decision prompt and falls back to a safe finished decision when parsing fails.",
+      "tags": [
+        "llm",
+        "routing",
+        "fallback",
+        "supervisor"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/supervisor.py:_normalize_node_name",
+      "type": "function",
+      "name": "_normalize_node_name",
+      "filePath": "data-agent-py/app/graph/nodes/supervisor.py",
+      "lineRange": [
+        281,
+        290
+      ],
+      "summary": "Canonicalizes model-proposed agent names into SQL generation, Python generation, report generation, or END.",
+      "tags": [
+        "routing",
+        "normalization",
+        "supervisor"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "type": "file",
+      "name": "table_relation.py",
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "summary": "Performs schema linking through adaptive score thresholds, foreign-key expansion, candidate rendering, and LLM-assisted final table selection.",
+      "tags": [
+        "langgraph-node",
+        "schema-linking",
+        "foreign-key",
+        "ranking"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "type": "function",
+      "name": "table_relation_node",
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "lineRange": [
+        45,
+        140
+      ],
+      "summary": "Combines recalled table and column scores, expands related tables through foreign keys, asks the model to trim candidates, and outputs the final schema JSON.",
+      "tags": [
+        "langgraph-node",
+        "schema-linking",
+        "foreign-key",
+        "async"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/table_relation.py:_to_table_view",
+      "type": "function",
+      "name": "_to_table_view",
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "lineRange": [
+        157,
+        169
+      ],
+      "summary": "Converts a database table entity into a prompt-facing view and optionally keeps only semantically selected or key columns.",
+      "tags": [
+        "schema",
+        "view-mapping",
+        "token-budgeting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/table_relation.py:_to_fk_view",
+      "type": "function",
+      "name": "_to_fk_view",
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "lineRange": [
+        172,
+        182
+      ],
+      "summary": "Converts database foreign-key entities into the nested source/target view used by schema prompts.",
+      "tags": [
+        "foreign-key",
+        "view-mapping",
+        "schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/table_relation.py:_build_selection",
+      "type": "function",
+      "name": "_build_selection",
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "lineRange": [
+        206,
+        233
+      ],
+      "summary": "Selects tables and columns for one similarity threshold while ensuring a non-empty fallback selection.",
+      "tags": [
+        "ranking",
+        "thresholding",
+        "schema-linking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/table_relation.py:_select_threshold",
+      "type": "function",
+      "name": "_select_threshold",
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "lineRange": [
+        236,
+        258
+      ],
+      "summary": "Searches upward from the base similarity threshold to find a candidate table set closest to the target count.",
+      "tags": [
+        "thresholding",
+        "ranking",
+        "schema-linking"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/table_relation.py:_parse_table_names",
+      "type": "function",
+      "name": "_parse_table_names",
+      "filePath": "data-agent-py/app/graph/nodes/table_relation.py",
+      "lineRange": [
+        266,
+        276
+      ],
+      "summary": "Extracts, validates, de-duplicates, and returns the final table-name array from an LLM response.",
+      "tags": [
+        "parsing",
+        "table-selection",
+        "robustness"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/llm/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/llm/__init__.py",
+      "summary": "Minimal package marker for the LLM integration layer.",
+      "tags": [
+        "barrel",
+        "package",
+        "llm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/llm/client.py",
+      "type": "file",
+      "name": "client.py",
+      "filePath": "data-agent-py/app/llm/client.py",
+      "summary": "Configures and calls the DashScope OpenAI-compatible chat model, supporting user, system, and combined messages with thinking disabled.",
+      "tags": [
+        "llm",
+        "api-client",
+        "singleton",
+        "dashscope"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/client.py:_get_client",
+      "type": "function",
+      "name": "_get_client",
+      "filePath": "data-agent-py/app/llm/client.py",
+      "lineRange": [
+        21,
+        32
+      ],
+      "summary": "Lazily creates and reuses the OpenAI-compatible client after validating the API key.",
+      "tags": [
+        "singleton",
+        "api-client",
+        "configuration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/client.py:chat",
+      "type": "function",
+      "name": "chat",
+      "filePath": "data-agent-py/app/llm/client.py",
+      "lineRange": [
+        35,
+        65
+      ],
+      "summary": "Sends role-aware chat messages to the configured model and returns plain text with thinking mode disabled.",
+      "tags": [
+        "llm",
+        "api-client",
+        "chat-completion"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/llm/dto.py",
+      "type": "file",
+      "name": "dto.py",
+      "filePath": "data-agent-py/app/llm/dto.py",
+      "summary": "Defines Pydantic contracts for rewritten queries, tool parameters, execution plans, and Supervisor dispatch decisions.",
+      "tags": [
+        "type-definition",
+        "pydantic",
+        "structured-output",
+        "planning"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/llm/dto.py:EvidenceQueryRewrite",
+      "type": "class",
+      "name": "EvidenceQueryRewrite",
+      "filePath": "data-agent-py/app/llm/dto.py",
+      "lineRange": [
+        17,
+        20
+      ],
+      "summary": "Defines the standalone-query field returned by evidence query rewriting.",
+      "tags": [
+        "type-definition",
+        "query-rewrite",
+        "pydantic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:data-agent-py/app/llm/dto.py:ToolParameters",
+      "type": "class",
+      "name": "ToolParameters",
+      "filePath": "data-agent-py/app/llm/dto.py",
+      "lineRange": [
+        23,
+        40
+      ],
+      "summary": "Describes instructions, report guidance, and SQL captured for a plan tool call.",
+      "tags": [
+        "type-definition",
+        "tool-call",
+        "pydantic"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:data-agent-py/app/llm/dto.py:ExecutionStep",
+      "type": "class",
+      "name": "ExecutionStep",
+      "filePath": "data-agent-py/app/llm/dto.py",
+      "lineRange": [
+        43,
+        65
+      ],
+      "summary": "Represents one planned tool invocation with its sequence number and parameters.",
+      "tags": [
+        "type-definition",
+        "execution-plan",
+        "pydantic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/llm/dto.py:Plan",
+      "type": "class",
+      "name": "Plan",
+      "filePath": "data-agent-py/app/llm/dto.py",
+      "lineRange": [
+        68,
+        102
+      ],
+      "summary": "Represents the execution plan and provides positional step lookup and append operations used by dynamic dispatch.",
+      "tags": [
+        "execution-plan",
+        "supervisor",
+        "pydantic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/llm/dto.py:SupervisorDecision",
+      "type": "class",
+      "name": "SupervisorDecision",
+      "filePath": "data-agent-py/app/llm/dto.py",
+      "lineRange": [
+        105,
+        123
+      ],
+      "summary": "Captures the Supervisor's reasoning, selected agent, task instruction, report summary, and completion flag.",
+      "tags": [
+        "supervisor",
+        "routing",
+        "structured-output"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/llm/markdown.py",
+      "type": "file",
+      "name": "markdown.py",
+      "filePath": "data-agent-py/app/llm/markdown.py",
+      "summary": "Extracts fenced code content from model responses so generated SQL and Python can be executed without Markdown delimiters.",
+      "tags": [
+        "utility",
+        "markdown",
+        "code-extraction",
+        "parsing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/markdown.py:extract_raw_text",
+      "type": "function",
+      "name": "extract_raw_text",
+      "filePath": "data-agent-py/app/llm/markdown.py",
+      "lineRange": [
+        13,
+        36
+      ],
+      "summary": "Finds the first fenced block, skips its language label, and returns the enclosed text or the original response when no fence exists.",
+      "tags": [
+        "utility",
+        "markdown",
+        "code-extraction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/llm/prompts.py",
+      "type": "file",
+      "name": "prompts.py",
+      "filePath": "data-agent-py/app/llm/prompts.py",
+      "summary": "Loads cached `.st` prompt templates and renders escaped braces and placeholders for LLM calls.",
+      "tags": [
+        "prompt-management",
+        "template",
+        "caching",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/prompts.py:load",
+      "type": "function",
+      "name": "load",
+      "filePath": "data-agent-py/app/llm/prompts.py",
+      "lineRange": [
+        35,
+        41
+      ],
+      "summary": "Reads a named prompt template from disk with caching and reports available templates when the name is missing.",
+      "tags": [
+        "prompt-management",
+        "filesystem",
+        "caching"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/prompts.py:render",
+      "type": "function",
+      "name": "render",
+      "filePath": "data-agent-py/app/llm/prompts.py",
+      "lineRange": [
+        44,
+        59
+      ],
+      "summary": "Restores escaped braces and substitutes named variables while preserving unknown placeholders for diagnosis.",
+      "tags": [
+        "prompt-management",
+        "template",
+        "variable-substitution"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/prompts.py:available",
+      "type": "function",
+      "name": "available",
+      "filePath": "data-agent-py/app/llm/prompts.py",
+      "lineRange": [
+        62,
+        64
+      ],
+      "summary": "Lists the stem names of all available prompt templates.",
+      "tags": [
+        "prompt-management",
+        "introspection",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/llm/structured.py",
+      "type": "file",
+      "name": "structured.py",
+      "filePath": "data-agent-py/app/llm/structured.py",
+      "summary": "Generates JSON-schema hints for prompts and robustly parses structured model output into Pydantic models.",
+      "tags": [
+        "structured-output",
+        "validation",
+        "parsing",
+        "pydantic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/structured.py:format_hint",
+      "type": "function",
+      "name": "format_hint",
+      "filePath": "data-agent-py/app/llm/structured.py",
+      "lineRange": [
+        24,
+        31
+      ],
+      "summary": "Produces prompt instructions and a JSON schema so the model returns the expected object shape.",
+      "tags": [
+        "structured-output",
+        "prompt-formatting",
+        "json-schema"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/structured.py:parse",
+      "type": "function",
+      "name": "parse",
+      "filePath": "data-agent-py/app/llm/structured.py",
+      "lineRange": [
+        34,
+        49
+      ],
+      "summary": "Extracts JSON from model text, validates it with a Pydantic model, and retries after removing trailing commas.",
+      "tags": [
+        "structured-output",
+        "validation",
+        "parsing",
+        "robustness"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/llm/structured.py:_extract_json",
+      "type": "function",
+      "name": "_extract_json",
+      "filePath": "data-agent-py/app/llm/structured.py",
+      "lineRange": [
+        52,
+        64
+      ],
+      "summary": "Removes Markdown wrappers and surrounding prose so only the JSON object remains.",
+      "tags": [
+        "parsing",
+        "json",
+        "robustness"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:supervisor_node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:_build_agent_trace",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:_format_errors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:_decide_next_step",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:_normalize_node_name",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_to_table_view",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_to_fk_view",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_build_selection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_select_threshold",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_parse_table_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "function:data-agent-py/app/llm/client.py:_get_client",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "function:data-agent-py/app/llm/client.py:chat",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:EvidenceQueryRewrite",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:ToolParameters",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:ExecutionStep",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:Plan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:SupervisorDecision",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/markdown.py",
+      "target": "function:data-agent-py/app/llm/markdown.py:extract_raw_text",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/prompts.py",
+      "target": "function:data-agent-py/app/llm/prompts.py:load",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/prompts.py",
+      "target": "function:data-agent-py/app/llm/prompts.py:render",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/prompts.py",
+      "target": "function:data-agent-py/app/llm/prompts.py:available",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/structured.py",
+      "target": "function:data-agent-py/app/llm/structured.py:format_hint",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/structured.py",
+      "target": "function:data-agent-py/app/llm/structured.py:parse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/llm/structured.py",
+      "target": "function:data-agent-py/app/llm/structured.py:_extract_json",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:supervisor_node",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "function:data-agent-py/app/llm/client.py:chat",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:EvidenceQueryRewrite",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:ToolParameters",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:ExecutionStep",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:Plan",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/dto.py",
+      "target": "class:data-agent-py/app/llm/dto.py:SupervisorDecision",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/markdown.py",
+      "target": "function:data-agent-py/app/llm/markdown.py:extract_raw_text",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/prompts.py",
+      "target": "function:data-agent-py/app/llm/prompts.py:load",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/prompts.py",
+      "target": "function:data-agent-py/app/llm/prompts.py:render",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/prompts.py",
+      "target": "function:data-agent-py/app/llm/prompts.py:available",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/structured.py",
+      "target": "function:data-agent-py/app/llm/structured.py:format_hint",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/llm/structured.py",
+      "target": "function:data-agent-py/app/llm/structured.py:parse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/graph/node_names.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/dto.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/db/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/db/schema_repo.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/domain/schema.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/client.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "target": "file:data-agent-py/app/llm/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/llm/client.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/supervisor.py:supervisor_node",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:_build_agent_trace",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/supervisor.py:supervisor_node",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:_decide_next_step",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/supervisor.py:supervisor_node",
+      "target": "function:data-agent-py/app/graph/nodes/supervisor.py:_normalize_node_name",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/supervisor.py:_decide_next_step",
+      "target": "function:data-agent-py/app/llm/client.py:chat",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/supervisor.py:_decide_next_step",
+      "target": "function:data-agent-py/app/llm/structured.py:format_hint",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/supervisor.py:_decide_next_step",
+      "target": "function:data-agent-py/app/llm/structured.py:parse",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_select_threshold",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_to_table_view",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_to_fk_view",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "target": "function:data-agent-py/app/graph/nodes/table_relation.py:_parse_table_names",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "target": "function:data-agent-py/app/llm/client.py:chat",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/table_relation.py:table_relation_node",
+      "target": "function:data-agent-py/app/llm/prompts.py:render",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:data-agent-py/app/llm/structured.py:parse",
+      "target": "function:data-agent-py/app/llm/structured.py:_extract_json",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

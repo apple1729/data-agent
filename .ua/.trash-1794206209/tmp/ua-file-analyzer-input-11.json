@@ -1,0 +1,35 @@
+{
+  "projectRoot": "D:/Pro work/data-agent",
+  "batchFiles": [
+    {
+      "path": "data-agent-py/data/bird/dev.json",
+      "language": "json",
+      "sizeLines": 12274,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_gold_dump.sql",
+      "language": "sql",
+      "sizeLines": 1534,
+      "fileCategory": "data"
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_tables.json",
+      "language": "json",
+      "sizeLines": 8119,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_tied_append.json",
+      "language": "json",
+      "sizeLines": 337,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "data-agent-py/data/bird/dev.json": [],
+    "data-agent-py/data/bird/dev_gold_dump.sql": [],
+    "data-agent-py/data/bird/dev_tables.json": [],
+    "data-agent-py/data/bird/dev_tied_append.json": []
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "projectRoot": "D:/Pro work/data-agent",
+  "batchFiles": [
+    {
+      "path": "A2A整体调用链.drawio",
+      "language": "drawio",
+      "sizeLines": 91,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/.gitattributes",
+      "language": "unknown",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/env.d.ts",
+      "language": "typescript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/eslint.config.ts",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/scripts/generate-api.js",
+      "language": "javascript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "language": "vue",
+      "sizeLines": 159,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "language": "vue",
+      "sizeLines": 109,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "language": "vue",
+      "sizeLines": 141,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/markdown-message.vue",
+      "language": "vue",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/planner-node-card.vue",
+      "language": "vue",
+      "sizeLines": 263,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "language": "vue",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/python-execution-node-card.vue",
+      "language": "vue",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/python-generation-node-card.vue",
+      "language": "vue",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/report-generation-node-card.vue",
+      "language": "vue",
+      "sizeLines": 147,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "language": "vue",
+      "sizeLines": 207,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "language": "vue",
+      "sizeLines": 214,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "language": "vue",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "language": "vue",
+      "sizeLines": 523,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/table-relation-node-card.vue",
+      "language": "vue",
+      "sizeLines": 249,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "language": "typescript",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/stores/counter.ts",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/utils/api-instance.ts",
+      "language": "typescript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/utils/request.ts",
+      "language": "typescript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/views/HomePage.vue",
+      "language": "vue",
+      "sizeLines": 1466,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "language": "vue",
+      "sizeLines": 2024,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "A2A整体调用链.drawio": [],
+    "data-agent-frontend/.gitattributes": [],
+    "data-agent-frontend/env.d.ts": [],
+    "data-agent-frontend/eslint.config.ts": [],
+    "data-agent-frontend/scripts/generate-api.js": [],
+    "data-agent-frontend/src/components/evidence-recall-node-card.vue": [],
+    "data-agent-frontend/src/components/feasibility-assessment-node-card.vue": [],
+    "data-agent-frontend/src/components/human-feedback-node-card.vue": [],
+    "data-agent-frontend/src/components/markdown-message.vue": [],
+    "data-agent-frontend/src/components/planner-node-card.vue": [],
+    "data-agent-frontend/src/components/python-analysis-node-card.vue": [],
+    "data-agent-frontend/src/components/python-execution-node-card.vue": [],
+    "data-agent-frontend/src/components/python-generation-node-card.vue": [],
+    "data-agent-frontend/src/components/report-generation-node-card.vue": [],
+    "data-agent-frontend/src/components/scheme-recall-node-card.vue": [],
+    "data-agent-frontend/src/components/sql-execution-node-card.vue": [],
+    "data-agent-frontend/src/components/sql-generation-node-card.vue": [],
+    "data-agent-frontend/src/components/supervisor-trace-card.vue": [],
+    "data-agent-frontend/src/components/table-relation-node-card.vue": [],
+    "data-agent-frontend/src/constants/data-agent-graph-spec.ts": [],
+    "data-agent-frontend/src/stores/counter.ts": [],
+    "data-agent-frontend/src/utils/api-instance.ts": [],
+    "data-agent-frontend/src/utils/request.ts": [],
+    "data-agent-frontend/src/views/HomePage.vue": [],
+    "data-agent-frontend/src/views/WorkspacePage.vue": []
+  }
+}

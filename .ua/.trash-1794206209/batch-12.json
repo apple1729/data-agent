@@ -1,0 +1,710 @@
+{
+  "nodes": [
+    {
+      "id": "file:A2A整体调用链.drawio",
+      "type": "file",
+      "name": "A2A整体调用链.drawio",
+      "filePath": "A2A整体调用链.drawio",
+      "summary": "Architecture diagram that traces an A2A request from the frontend client through the Graph Agent executor and state graph to streamed responses.",
+      "tags": ["architecture-diagram", "a2a", "request-flow", "documentation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/.gitattributes",
+      "type": "file",
+      "name": ".gitattributes",
+      "filePath": "data-agent-frontend/.gitattributes",
+      "summary": "Repository attribute override that enables automatic text normalization and LF line endings for the frontend subtree.",
+      "tags": ["repository-config", "line-endings", "version-control"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/env.d.ts",
+      "type": "file",
+      "name": "env.d.ts",
+      "filePath": "data-agent-frontend/env.d.ts",
+      "summary": "TypeScript declaration shim that exposes Vite client environment types to the frontend compiler.",
+      "tags": ["type-definition", "vite", "frontend"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/eslint.config.ts",
+      "type": "file",
+      "name": "eslint.config.ts",
+      "filePath": "data-agent-frontend/eslint.config.ts",
+      "summary": "Frontend lint configuration combining Vue TypeScript rules, Oxlint integration, and Prettier compatibility while ignoring generated build directories.",
+      "tags": ["configuration", "linting", "typescript", "vue"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/scripts/generate-api.js",
+      "type": "file",
+      "name": "generate-api.js",
+      "filePath": "data-agent-frontend/scripts/generate-api.js",
+      "summary": "Build helper that downloads generated TypeScript API sources, extracts the archive, and rewrites readonly wrappers for frontend consumption.",
+      "tags": ["build-script", "api-client", "code-generation", "utility"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-frontend/scripts/generate-api.js:traverseDirectory",
+      "type": "function",
+      "name": "traverseDirectory",
+      "filePath": "data-agent-frontend/scripts/generate-api.js",
+      "lineRange": [53, 66],
+      "summary": "Recursively traverses a generated API directory and applies the type rewrite to each TypeScript file.",
+      "tags": ["recursion", "file-system", "code-generation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-frontend/scripts/generate-api.js:replaceInFile",
+      "type": "function",
+      "name": "replaceInFile",
+      "filePath": "data-agent-frontend/scripts/generate-api.js",
+      "lineRange": [69, 78],
+      "summary": "Normalizes generated TypeScript declarations by removing readonly modifiers and replacing read-only collection aliases.",
+      "tags": ["text-transform", "typescript", "code-generation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "type": "file",
+      "name": "evidence-recall-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "summary": "Workflow card that presents rewritten queries, retrieved evidence, and run status for the evidence recall node.",
+      "tags": ["vue-component", "workflow-card", "evidence-retrieval", "ui"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "type": "file",
+      "name": "feasibility-assessment-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "summary": "Workflow card that renders the feasibility assessment result and completion state from shared graph data.",
+      "tags": ["vue-component", "workflow-card", "feasibility", "ui"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "type": "file",
+      "name": "human-feedback-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "summary": "Workflow card that displays human approval, reviewer feedback, and the selected next graph node.",
+      "tags": ["vue-component", "workflow-card", "human-in-the-loop", "ui"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/markdown-message.vue",
+      "type": "file",
+      "name": "markdown-message.vue",
+      "filePath": "data-agent-frontend/src/components/markdown-message.vue",
+      "summary": "Reusable Markdown renderer for streamed assistant messages and generated analytical reports.",
+      "tags": ["vue-component", "markdown", "rendering", "ui"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "type": "file",
+      "name": "planner-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/planner-node-card.vue",
+      "summary": "Workflow card that parses and presents the planner's reasoning and ordered execution plan.",
+      "tags": ["vue-component", "workflow-card", "planning", "ui"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-frontend/src/components/planner-node-card.vue:formattedPlan",
+      "type": "function",
+      "name": "formattedPlan",
+      "filePath": "data-agent-frontend/src/components/planner-node-card.vue",
+      "lineRange": [37, 46],
+      "summary": "Normalizes the raw planner value into display-friendly structured JSON text.",
+      "tags": ["computed-property", "planning", "serialization"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-frontend/src/components/planner-node-card.vue:parsedPlan",
+      "type": "function",
+      "name": "parsedPlan",
+      "filePath": "data-agent-frontend/src/components/planner-node-card.vue",
+      "lineRange": [47, 56],
+      "summary": "Safely parses planner output into a structured plan while retaining raw text when parsing is not possible.",
+      "tags": ["computed-property", "validation", "planning"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "type": "file",
+      "name": "python-analysis-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "summary": "Workflow card that extracts and renders Python analysis outputs from the execution payload.",
+      "tags": ["vue-component", "workflow-card", "python", "ui"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-frontend/src/components/python-analysis-node-card.vue:analysisText",
+      "type": "function",
+      "name": "analysisText",
+      "filePath": "data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "lineRange": [15, 31],
+      "summary": "Selects analysis-valued entries from execution output and formats them for readable presentation.",
+      "tags": ["computed-property", "data-transform", "python"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/python-execution-node-card.vue",
+      "type": "file",
+      "name": "python-execution-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/python-execution-node-card.vue",
+      "summary": "Workflow card that displays Python sandbox execution results and completion status.",
+      "tags": ["vue-component", "workflow-card", "python", "execution"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/python-generation-node-card.vue",
+      "type": "file",
+      "name": "python-generation-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/python-generation-node-card.vue",
+      "summary": "Workflow card that renders generated Python code from the graph execution state.",
+      "tags": ["vue-component", "workflow-card", "python", "code-generation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "type": "file",
+      "name": "report-generation-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/report-generation-node-card.vue",
+      "summary": "Workflow card that renders the final Markdown report and offers it as a downloadable file.",
+      "tags": ["vue-component", "workflow-card", "reporting", "markdown"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-frontend/src/components/report-generation-node-card.vue:downloadReport",
+      "type": "function",
+      "name": "downloadReport",
+      "filePath": "data-agent-frontend/src/components/report-generation-node-card.vue",
+      "lineRange": [29, 45],
+      "summary": "Creates a temporary Markdown blob and triggers a browser download of the completed report.",
+      "tags": ["event-handler", "download", "markdown"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "type": "file",
+      "name": "scheme-recall-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "summary": "Workflow card that summarizes retrieved table and column schema documents with relevance scores.",
+      "tags": ["vue-component", "workflow-card", "schema-retrieval", "ui"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "type": "file",
+      "name": "sql-execution-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "summary": "Workflow card that parses SQL execution responses and renders result columns, rows, and errors.",
+      "tags": ["vue-component", "workflow-card", "sql", "result-set"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-frontend/src/components/sql-execution-node-card.vue:parsedExecutionResult",
+      "type": "function",
+      "name": "parsedExecutionResult",
+      "filePath": "data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "lineRange": [28, 42],
+      "summary": "Normalizes object or JSON-string SQL execution payloads into a typed result structure.",
+      "tags": ["computed-property", "validation", "sql"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "type": "file",
+      "name": "sql-generation-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "summary": "Workflow card that presents SQL generated by the SQL sub-agent from current execution state.",
+      "tags": ["vue-component", "workflow-card", "sql", "code-generation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "type": "file",
+      "name": "supervisor-trace-card.vue",
+      "filePath": "data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "summary": "Detailed workflow card that visualizes supervisor routing rounds, sub-agent dispatches, and execution trace state.",
+      "tags": ["vue-component", "workflow-card", "supervisor", "trace"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-frontend/src/components/supervisor-trace-card.vue:plan",
+      "type": "function",
+      "name": "plan",
+      "filePath": "data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "lineRange": [41, 54],
+      "summary": "Parses the supervisor plan from either structured or serialized graph state.",
+      "tags": ["computed-property", "supervisor", "planning"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-frontend/src/components/supervisor-trace-card.vue:traceSteps",
+      "type": "function",
+      "name": "traceSteps",
+      "filePath": "data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "lineRange": [55, 65],
+      "summary": "Builds an ordered list of execution steps from the supervisor plan for trace visualization.",
+      "tags": ["computed-property", "trace", "execution"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/components/table-relation-node-card.vue",
+      "type": "file",
+      "name": "table-relation-node-card.vue",
+      "filePath": "data-agent-frontend/src/components/table-relation-node-card.vue",
+      "summary": "Workflow card that renders inferred database tables and foreign-key relationships returned by schema retrieval.",
+      "tags": ["vue-component", "workflow-card", "schema", "relationships"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-frontend/src/components/table-relation-node-card.vue:relationPayload",
+      "type": "function",
+      "name": "relationPayload",
+      "filePath": "data-agent-frontend/src/components/table-relation-node-card.vue",
+      "lineRange": [44, 58],
+      "summary": "Parses and normalizes table-relation metadata from object or JSON-string graph values.",
+      "tags": ["computed-property", "schema", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "file",
+      "name": "data-agent-graph-spec.ts",
+      "filePath": "data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "summary": "Shared frontend contract defining graph node names, display order, stream events, metadata keys, and state output fields.",
+      "tags": ["constants", "graph-contract", "a2a", "state-management"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-frontend/src/stores/counter.ts",
+      "type": "file",
+      "name": "counter.ts",
+      "filePath": "data-agent-frontend/src/stores/counter.ts",
+      "summary": "Minimal Pinia example store that demonstrates state, computed derived values, and an action.",
+      "tags": ["state-management", "pinia", "example"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/utils/api-instance.ts",
+      "type": "file",
+      "name": "api-instance.ts",
+      "filePath": "data-agent-frontend/src/utils/api-instance.ts",
+      "summary": "Small API utility that retrieves the backend's A2A agent card through the shared request client.",
+      "tags": ["api-client", "a2a", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-frontend/src/utils/api-instance.ts:getAgentCard",
+      "type": "function",
+      "name": "getAgentCard",
+      "filePath": "data-agent-frontend/src/utils/api-instance.ts",
+      "lineRange": [4, 6],
+      "summary": "Fetches A2A agent discovery metadata from the backend endpoint.",
+      "tags": ["api-client", "a2a", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/utils/request.ts",
+      "type": "file",
+      "name": "request.ts",
+      "filePath": "data-agent-frontend/src/utils/request.ts",
+      "summary": "Axios instance with request and response interceptors configured for frontend API calls.",
+      "tags": ["api-client", "interceptor", "utility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/src/views/HomePage.vue",
+      "type": "file",
+      "name": "HomePage.vue",
+      "filePath": "data-agent-frontend/src/views/HomePage.vue",
+      "summary": "Landing page that explains the four agent workflow stages and animates the system DAG before users enter the workspace.",
+      "tags": ["vue-view", "landing-page", "workflow-animation", "ui"],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "type": "file",
+      "name": "WorkspacePage.vue",
+      "filePath": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "summary": "Primary analysis workspace that streams A2A events, deduplicates graph steps, renders node-specific cards, and manages multi-turn human feedback.",
+      "tags": ["vue-view", "a2a-client", "streaming", "workspace", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-frontend/src/views/WorkspacePage.vue:upsertStep",
+      "type": "function",
+      "name": "upsertStep",
+      "filePath": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "lineRange": [124, 196],
+      "summary": "Normalizes and merges streamed graph events into unique pending or completed workspace steps.",
+      "tags": ["event-handler", "streaming", "state-management"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-frontend/src/views/WorkspacePage.vue:streamMessage",
+      "type": "function",
+      "name": "streamMessage",
+      "filePath": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "lineRange": [328, 413],
+      "summary": "Sends user questions through the A2A streaming client and routes node artifacts, messages, and completion events into the UI.",
+      "tags": ["async", "a2a-client", "streaming", "event-handler"],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:data-agent-frontend/src/views/WorkspacePage.vue:submitConfirmation",
+      "type": "function",
+      "name": "submitConfirmation",
+      "filePath": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "lineRange": [419, 429],
+      "summary": "Resumes a paused analysis workflow with the user's approval decision and reviewer feedback.",
+      "tags": ["async", "human-in-the-loop", "workflow-control"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-frontend/src/views/WorkspacePage.vue:scrollToNode",
+      "type": "function",
+      "name": "scrollToNode",
+      "filePath": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "lineRange": [435, 444],
+      "summary": "Scrolls the workspace timeline to the graph node selected from the workflow map.",
+      "tags": ["dom", "navigation", "workflow-ui"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:data-agent-frontend/scripts/generate-api.js",
+      "target": "function:data-agent-frontend/scripts/generate-api.js:traverseDirectory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/scripts/generate-api.js",
+      "target": "function:data-agent-frontend/scripts/generate-api.js:replaceInFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "target": "function:data-agent-frontend/src/components/planner-node-card.vue:formattedPlan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "target": "function:data-agent-frontend/src/components/planner-node-card.vue:parsedPlan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "target": "function:data-agent-frontend/src/components/python-analysis-node-card.vue:analysisText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "target": "function:data-agent-frontend/src/components/report-generation-node-card.vue:downloadReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "target": "function:data-agent-frontend/src/components/sql-execution-node-card.vue:parsedExecutionResult",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "target": "function:data-agent-frontend/src/components/supervisor-trace-card.vue:plan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "target": "function:data-agent-frontend/src/components/supervisor-trace-card.vue:traceSteps",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/table-relation-node-card.vue",
+      "target": "function:data-agent-frontend/src/components/table-relation-node-card.vue:relationPayload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/utils/api-instance.ts",
+      "target": "function:data-agent-frontend/src/utils/api-instance.ts:getAgentCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/utils/api-instance.ts",
+      "target": "function:data-agent-frontend/src/utils/api-instance.ts:getAgentCard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "function:data-agent-frontend/src/views/WorkspacePage.vue:upsertStep",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "function:data-agent-frontend/src/views/WorkspacePage.vue:streamMessage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "function:data-agent-frontend/src/views/WorkspacePage.vue:submitConfirmation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "function:data-agent-frontend/src/views/WorkspacePage.vue:scrollToNode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "function:data-agent-frontend/src/views/WorkspacePage.vue:streamMessage",
+      "target": "function:data-agent-frontend/src/views/WorkspacePage.vue:upsertStep",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/python-execution-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/python-generation-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/components/table-relation-node-card.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "target": "file:data-agent-frontend/src/utils/request.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "target": "file:data-agent-frontend/src/components/markdown-message.vue",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/python-execution-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/python-generation-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:data-agent-frontend/src/components/table-relation-node-card.vue",
+      "target": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:A2A整体调用链.drawio",
+      "target": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "batchFiles": [
+    {
+      "path": "data-agent-frontend/.oxlintrc.json",
+      "language": "json",
+      "sizeLines": 10,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/.prettierrc.json",
+      "language": "json",
+      "sizeLines": 6,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/README.md",
+      "language": "markdown",
+      "sizeLines": 48,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "data-agent-frontend/index.html",
+      "language": "html",
+      "sizeLines": 13,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "data-agent-frontend/package.json",
+      "language": "json",
+      "sizeLines": 53,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/tsconfig.app.json",
+      "language": "json",
+      "sizeLines": 18,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/tsconfig.json",
+      "language": "json",
+      "sizeLines": 11,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/tsconfig.node.json",
+      "language": "json",
+      "sizeLines": 27,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "data-agent-frontend/.oxlintrc.json": [],
+    "data-agent-frontend/.prettierrc.json": [],
+    "data-agent-frontend/README.md": [],
+    "data-agent-frontend/index.html": [],
+    "data-agent-frontend/package.json": [],
+    "data-agent-frontend/tsconfig.app.json": [],
+    "data-agent-frontend/tsconfig.json": [],
+    "data-agent-frontend/tsconfig.node.json": []
+  }
+}

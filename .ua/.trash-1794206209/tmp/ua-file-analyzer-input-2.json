@@ -1,0 +1,170 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "batchFiles": [
+    {
+      "path": "data-agent-py/app/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/a2a/agent_card.py",
+      "language": "python",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/business_db.py",
+      "language": "python",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/knowledge_repo.py",
+      "language": "python",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/models.py",
+      "language": "python",
+      "sizeLines": 114,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/schema_repo.py",
+      "language": "python",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/session.py",
+      "language": "python",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/scheme_recall.py",
+      "language": "python",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/main.py",
+      "language": "python",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/retrieval/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/retrieval/document_mapper.py",
+      "language": "python",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/retrieval/embeddings.py",
+      "language": "python",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/retrieval/vector_store.py",
+      "language": "python",
+      "sizeLines": 132,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/settings.py",
+      "language": "python",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/scripts/ingest_bird.py",
+      "language": "python",
+      "sizeLines": 330,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/scripts/search_demo.py",
+      "language": "python",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "data-agent-py/app/__init__.py": [],
+    "data-agent-py/app/a2a/agent_card.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/settings.py"
+    ],
+    "data-agent-py/app/db/business_db.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/settings.py"
+    ],
+    "data-agent-py/app/db/knowledge_repo.py": [
+      "data-agent-py/app/db/models.py",
+      "data-agent-py/app/db/session.py"
+    ],
+    "data-agent-py/app/db/models.py": [],
+    "data-agent-py/app/db/schema_repo.py": [
+      "data-agent-py/app/db/models.py",
+      "data-agent-py/app/db/session.py"
+    ],
+    "data-agent-py/app/db/session.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/settings.py"
+    ],
+    "data-agent-py/app/graph/nodes/scheme_recall.py": [
+      "data-agent-py/app/graph/state.py",
+      "data-agent-py/app/retrieval/__init__.py",
+      "data-agent-py/app/retrieval/document_mapper.py",
+      "data-agent-py/app/retrieval/vector_store.py"
+    ],
+    "data-agent-py/app/main.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/a2a/agent_card.py",
+      "data-agent-py/app/a2a/executor.py",
+      "data-agent-py/app/settings.py"
+    ],
+    "data-agent-py/app/retrieval/__init__.py": [],
+    "data-agent-py/app/retrieval/document_mapper.py": [
+      "data-agent-py/app/db/models.py"
+    ],
+    "data-agent-py/app/retrieval/embeddings.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/settings.py"
+    ],
+    "data-agent-py/app/retrieval/vector_store.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/db/session.py",
+      "data-agent-py/app/retrieval/document_mapper.py",
+      "data-agent-py/app/settings.py"
+    ],
+    "data-agent-py/app/settings.py": [],
+    "data-agent-py/scripts/ingest_bird.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/db/models.py",
+      "data-agent-py/app/db/session.py",
+      "data-agent-py/app/retrieval/__init__.py",
+      "data-agent-py/app/retrieval/document_mapper.py",
+      "data-agent-py/app/retrieval/embeddings.py",
+      "data-agent-py/app/retrieval/vector_store.py",
+      "data-agent-py/app/settings.py"
+    ],
+    "data-agent-py/scripts/search_demo.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/retrieval/__init__.py",
+      "data-agent-py/app/retrieval/document_mapper.py",
+      "data-agent-py/app/retrieval/embeddings.py",
+      "data-agent-py/app/retrieval/vector_store.py",
+      "data-agent-py/app/settings.py"
+    ]
+  }
+}

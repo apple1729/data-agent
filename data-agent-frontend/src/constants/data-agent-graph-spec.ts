@@ -39,6 +39,7 @@ export const DATA_AGENT_MESSAGE_METADATA = {
   DATABASE_ID: 'databaseId',
   CONFIRMATION_APPROVED: 'confirmationApproved',
   CONFIRMATION_FEEDBACK: 'confirmationFeedback',
+  MULTI_TURN_CONTEXT: 'multiTurnContext',
 } as const
 
 export const DATA_AGENT_STATE_KEY_RECALL = {

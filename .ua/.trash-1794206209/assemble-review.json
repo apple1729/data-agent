@@ -1,0 +1,14 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "The merge report contains no unhandled node, complexity, or edge corrections; no mechanical repair patterns dominated the run.",
+    "All 123 import-map source files have corresponding file nodes.",
+    "The assembled graph contains all 141 import-map relationships exactly once as imports edges, with no missing or extra import edges.",
+    "All 267 node IDs are unique, all 560 edges reference existing nodes, and required node fields are present."
+  ]
+}

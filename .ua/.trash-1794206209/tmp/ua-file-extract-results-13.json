@@ -1,0 +1,1643 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 9,
+  "filesSkipped": [
+    "data-agent-py/app/prompts/agent-knowledge.st",
+    "data-agent-py/app/prompts/business-knowledge.st",
+    "data-agent-py/app/prompts/data-view-analyze.st",
+    "data-agent-py/app/prompts/evidence-query-rewrite.st",
+    "data-agent-py/app/prompts/feasibility-assessment.st",
+    "data-agent-py/app/prompts/intent-recognition.st",
+    "data-agent-py/app/prompts/mix-selector.st",
+    "data-agent-py/app/prompts/new-sql-generate.st",
+    "data-agent-py/app/prompts/planner.st",
+    "data-agent-py/app/prompts/python-analyze.st",
+    "data-agent-py/app/prompts/python-generator.st",
+    "data-agent-py/app/prompts/query-enhancement.st",
+    "data-agent-py/app/prompts/report-generator-plain.st",
+    "data-agent-py/app/prompts/semantic-consistency.st",
+    "data-agent-py/app/prompts/semantic-model.st",
+    "data-agent-py/app/prompts/sql-error-fixer.st"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 9,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 7,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": "data-agent-frontend/vite.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 24,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/a2a/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/db/database.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 58,
+      "nonEmptyLines": 52,
+      "definitions": [
+        {
+          "name": "glossary_knowledge",
+          "kind": "table",
+          "fields": [
+            "id",
+            "database_id",
+            "term",
+            "description",
+            "synonyms"
+          ],
+          "startLine": 8,
+          "endLine": 15
+        },
+        {
+          "name": "question_knowledge",
+          "kind": "table",
+          "fields": [
+            "id",
+            "database_id",
+            "question",
+            "answer"
+          ],
+          "startLine": 18,
+          "endLine": 24
+        },
+        {
+          "name": "db_table",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "description",
+            "database_id"
+          ],
+          "startLine": 27,
+          "endLine": 34
+        },
+        {
+          "name": "db_column",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "type",
+            "description",
+            "is_primary_key",
+            "table_id"
+          ],
+          "startLine": 37,
+          "endLine": 47
+        },
+        {
+          "name": "db_foreign_key",
+          "kind": "table",
+          "fields": [
+            "id",
+            "source_column_id",
+            "target_column_id"
+          ],
+          "startLine": 50,
+          "endLine": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 5
+      }
+    },
+    {
+      "path": "data-agent-py/app/db/init-pgvector.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/domain/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/scripts/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/scripts/a2a_hitl_test.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 155,
+      "nonEmptyLines": 129,
+      "functions": [
+        {
+          "name": "send",
+          "startLine": 26,
+          "endLine": 85,
+          "params": [
+            "message",
+            "label"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 88,
+          "endLine": 151,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "send",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 88,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "send",
+          "callee": "print",
+          "lineNumber": 42
+        },
+        {
+          "caller": "send",
+          "callee": "print",
+          "lineNumber": 43
+        },
+        {
+          "caller": "send",
+          "callee": "print",
+          "lineNumber": 44
+        },
+        {
+          "caller": "send",
+          "callee": "httpx.stream",
+          "lineNumber": 50
+        },
+        {
+          "caller": "send",
+          "callee": "response.iter_lines",
+          "lineNumber": 51
+        },
+        {
+          "caller": "send",
+          "callee": "raw.startswith",
+          "lineNumber": 52
+        },
+        {
+          "caller": "send",
+          "callee": "raw[len(\"data:\") :].strip",
+          "lineNumber": 54
+        },
+        {
+          "caller": "send",
+          "callee": "len",
+          "lineNumber": 54
+        },
+        {
+          "caller": "send",
+          "callee": "json.loads",
+          "lineNumber": 58
+        },
+        {
+          "caller": "send",
+          "callee": "print",
+          "lineNumber": 62
+        },
+        {
+          "caller": "send",
+          "callee": "obj.get",
+          "lineNumber": 65
+        },
+        {
+          "caller": "send",
+          "callee": "result.get",
+          "lineNumber": 66
+        },
+        {
+          "caller": "send",
+          "callee": "isinstance",
+          "lineNumber": 69
+        },
+        {
+          "caller": "send",
+          "callee": "result.get",
+          "lineNumber": 69
+        },
+        {
+          "caller": "send",
+          "callee": "isinstance",
+          "lineNumber": 71
+        },
+        {
+          "caller": "send",
+          "callee": "result.get",
+          "lineNumber": 71
+        },
+        {
+          "caller": "send",
+          "callee": "isinstance",
+          "lineNumber": 73
+        },
+        {
+          "caller": "send",
+          "callee": "result.get",
+          "lineNumber": 73
+        },
+        {
+          "caller": "send",
+          "callee": "print",
+          "lineNumber": 77
+        },
+        {
+          "caller": "send",
+          "callee": "result['artifact'].get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "send",
+          "callee": "states.append",
+          "lineNumber": 80
+        },
+        {
+          "caller": "send",
+          "callee": "print",
+          "lineNumber": 81
+        },
+        {
+          "caller": "send",
+          "callee": "print",
+          "lineNumber": 83
+        },
+        {
+          "caller": "main",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 89
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 90
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 93
+        },
+        {
+          "caller": "main",
+          "callee": "parser.parse_args",
+          "lineNumber": 94
+        },
+        {
+          "caller": "main",
+          "callee": "send",
+          "lineNumber": 97
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 108
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 109
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 110
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 111
+        },
+        {
+          "caller": "main",
+          "callee": "SystemExit",
+          "lineNumber": 113
+        },
+        {
+          "caller": "main",
+          "callee": "range",
+          "lineNumber": 119
+        },
+        {
+          "caller": "main",
+          "callee": "send",
+          "lineNumber": 124
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 142
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 143
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 146
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 147
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 150
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 151
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/scripts/a2a_test.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 88,
+      "nonEmptyLines": 71,
+      "functions": [
+        {
+          "name": "main",
+          "startLine": 20,
+          "endLine": 84,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "main",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "main",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 21
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 22
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 23
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 24
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 25
+        },
+        {
+          "caller": "main",
+          "callee": "parser.parse_args",
+          "lineNumber": 26
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 43
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "httpx.stream",
+          "lineNumber": 47
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 48
+        },
+        {
+          "caller": "main",
+          "callee": "response.headers.get",
+          "lineNumber": 48
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "response.iter_lines",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "raw_line.startswith",
+          "lineNumber": 54
+        },
+        {
+          "caller": "main",
+          "callee": "raw_line.strip",
+          "lineNumber": 55
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "raw_line[len(\"data:\") :].strip",
+          "lineNumber": 59
+        },
+        {
+          "caller": "main",
+          "callee": "len",
+          "lineNumber": 59
+        },
+        {
+          "caller": "main",
+          "callee": "json.loads",
+          "lineNumber": 65
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 67
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 71
+        },
+        {
+          "caller": "main",
+          "callee": "obj.get",
+          "lineNumber": 74
+        },
+        {
+          "caller": "main",
+          "callee": "result.get",
+          "lineNumber": 75
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 77
+        },
+        {
+          "caller": "main",
+          "callee": "result['artifact'].get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 79
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 81
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 83
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 84
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "figures/framework/plot_agent_architecture.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 966,
+      "nonEmptyLines": 872,
+      "functions": [
+        {
+          "name": "_setup_publication_style",
+          "startLine": 44,
+          "endLine": 61,
+          "params": []
+        },
+        {
+          "name": "_draw_node",
+          "startLine": 128,
+          "endLine": 177,
+          "params": [
+            "ax",
+            "n"
+          ]
+        },
+        {
+          "name": "_anchor_point",
+          "startLine": 180,
+          "endLine": 201,
+          "params": [
+            "n",
+            "side",
+            "target"
+          ]
+        },
+        {
+          "name": "_draw_edge",
+          "startLine": 204,
+          "endLine": 283,
+          "params": [
+            "ax",
+            "nodes",
+            "e"
+          ]
+        },
+        {
+          "name": "build_figure_one",
+          "startLine": 290,
+          "endLine": 649,
+          "params": []
+        },
+        {
+          "name": "build_figure_two",
+          "startLine": 656,
+          "endLine": 935,
+          "params": []
+        },
+        {
+          "name": "main",
+          "startLine": 942,
+          "endLine": 962,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "Node",
+          "startLine": 89,
+          "endLine": 106,
+          "methods": [
+            "left",
+            "right",
+            "top",
+            "bottom"
+          ],
+          "properties": [
+            "key",
+            "label",
+            "sub",
+            "x",
+            "y",
+            "w",
+            "h",
+            "style"
+          ]
+        },
+        {
+          "name": "Edge",
+          "startLine": 110,
+          "endLine": 121,
+          "methods": [],
+          "properties": [
+            "src",
+            "dst",
+            "kind",
+            "color",
+            "label",
+            "label_pos",
+            "label_offset",
+            "waypoints",
+            "rad",
+            "src_anchor",
+            "dst_anchor"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_setup_publication_style",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "Node",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "Edge",
+          "line": 109,
+          "isDefault": false
+        },
+        {
+          "name": "_draw_node",
+          "line": 128,
+          "isDefault": false
+        },
+        {
+          "name": "_anchor_point",
+          "line": 180,
+          "isDefault": false
+        },
+        {
+          "name": "_draw_edge",
+          "line": 204,
+          "isDefault": false
+        },
+        {
+          "name": "build_figure_one",
+          "line": 290,
+          "isDefault": false
+        },
+        {
+          "name": "build_figure_two",
+          "line": 656,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 942,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_setup_publication_style",
+          "callee": "mpl.rcParams.update",
+          "lineNumber": 45
+        },
+        {
+          "caller": "_draw_node",
+          "callee": "FancyBboxPatch",
+          "lineNumber": 132
+        },
+        {
+          "caller": "_draw_node",
+          "callee": "ax.add_patch",
+          "lineNumber": 138
+        },
+        {
+          "caller": "_draw_node",
+          "callee": "FancyBboxPatch",
+          "lineNumber": 141
+        },
+        {
+          "caller": "_draw_node",
+          "callee": "ax.add_patch",
+          "lineNumber": 150
+        },
+        {
+          "caller": "_draw_node",
+          "callee": "ax.text",
+          "lineNumber": 154
+        },
+        {
+          "caller": "_draw_node",
+          "callee": "ax.text",
+          "lineNumber": 162
+        },
+        {
+          "caller": "_draw_node",
+          "callee": "ax.text",
+          "lineNumber": 171
+        },
+        {
+          "caller": "_anchor_point",
+          "callee": "abs",
+          "lineNumber": 198
+        },
+        {
+          "caller": "_anchor_point",
+          "callee": "abs",
+          "lineNumber": 198
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "_anchor_point",
+          "lineNumber": 213
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "_anchor_point",
+          "lineNumber": 214
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "_anchor_point",
+          "lineNumber": 216
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "_anchor_point",
+          "lineNumber": 217
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "list",
+          "lineNumber": 223
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "zip",
+          "lineNumber": 225
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "ax.plot",
+          "lineNumber": 226
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "FancyArrowPatch",
+          "lineNumber": 232
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "ax.add_patch",
+          "lineNumber": 241
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "FancyArrowPatch",
+          "lineNumber": 243
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "ax.add_patch",
+          "lineNumber": 254
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "ax.text",
+          "lineNumber": 271
+        },
+        {
+          "caller": "_draw_edge",
+          "callee": "dict",
+          "lineNumber": 276
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "plt.subplots",
+          "lineNumber": 302
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.set_xlim",
+          "lineNumber": 303
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.set_ylim",
+          "lineNumber": 304
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.set_aspect",
+          "lineNumber": 305
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.axis",
+          "lineNumber": 306
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "FancyBboxPatch",
+          "lineNumber": 321
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.add_patch",
+          "lineNumber": 328
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 330
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 347
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 350
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 351
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 352
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 355
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 358
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 359
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 362
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 365
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 366
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 368
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 369
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 370
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 372
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Node",
+          "lineNumber": 375
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_node",
+          "lineNumber": 380
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 390
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 390
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 396
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 396
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 401
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "dict",
+          "lineNumber": 407
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 412
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 412
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 418
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "dict",
+          "lineNumber": 424
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 430
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 430
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 436
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "dict",
+          "lineNumber": 442
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 448
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 448
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 454
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "dict",
+          "lineNumber": 460
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 465
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 465
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.plot",
+          "lineNumber": 480
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.plot",
+          "lineNumber": 493
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "FancyArrowPatch",
+          "lineNumber": 499
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.add_patch",
+          "lineNumber": 506
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 515
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "dict",
+          "lineNumber": 520
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 527
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "dict",
+          "lineNumber": 533
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 545
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 545
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 554
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 554
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 562
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "dict",
+          "lineNumber": 568
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 573
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 573
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 580
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "dict",
+          "lineNumber": 586
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "_draw_edge",
+          "lineNumber": 592
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Edge",
+          "lineNumber": 592
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.text",
+          "lineNumber": 599
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Line2D",
+          "lineNumber": 608
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Line2D",
+          "lineNumber": 610
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "Line2D",
+          "lineNumber": 613
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "mpatches.Patch",
+          "lineNumber": 615
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "mpatches.Patch",
+          "lineNumber": 618
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "mpatches.Patch",
+          "lineNumber": 621
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "mpatches.Patch",
+          "lineNumber": 624
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "mpatches.Patch",
+          "lineNumber": 627
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "mpatches.Patch",
+          "lineNumber": 630
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "mpatches.Patch",
+          "lineNumber": 633
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "ax.legend",
+          "lineNumber": 637
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "leg.get_frame().set_linewidth",
+          "lineNumber": 647
+        },
+        {
+          "caller": "build_figure_one",
+          "callee": "leg.get_frame",
+          "lineNumber": 647
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "plt.subplots",
+          "lineNumber": 667
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.set_xlim",
+          "lineNumber": 668
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.set_ylim",
+          "lineNumber": 669
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.set_aspect",
+          "lineNumber": 670
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.axis",
+          "lineNumber": 671
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "FancyBboxPatch",
+          "lineNumber": 682
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.add_patch",
+          "lineNumber": 689
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.text",
+          "lineNumber": 690
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 704
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 705
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 708
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 712
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 713
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 715
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 716
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 717
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 719
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Node",
+          "lineNumber": 722
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "FancyBboxPatch",
+          "lineNumber": 735
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.add_patch",
+          "lineNumber": 746
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.text",
+          "lineNumber": 750
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "dict",
+          "lineNumber": 755
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "_draw_node",
+          "lineNumber": 763
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "_draw_edge",
+          "lineNumber": 766
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Edge",
+          "lineNumber": 766
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "_draw_edge",
+          "lineNumber": 772
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Edge",
+          "lineNumber": 772
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.plot",
+          "lineNumber": 781
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.text",
+          "lineNumber": 786
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "dict",
+          "lineNumber": 792
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.plot",
+          "lineNumber": 797
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "FancyArrowPatch",
+          "lineNumber": 810
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.add_patch",
+          "lineNumber": 817
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.text",
+          "lineNumber": 818
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "dict",
+          "lineNumber": 824
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "_draw_edge",
+          "lineNumber": 832
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Edge",
+          "lineNumber": 832
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.plot",
+          "lineNumber": 837
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.text",
+          "lineNumber": 841
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "dict",
+          "lineNumber": 847
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.plot",
+          "lineNumber": 854
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.plot",
+          "lineNumber": 860
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.plot",
+          "lineNumber": 864
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "FancyArrowPatch",
+          "lineNumber": 868
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.add_patch",
+          "lineNumber": 874
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "_draw_edge",
+          "lineNumber": 878
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Edge",
+          "lineNumber": 878
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.text",
+          "lineNumber": 896
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "dict",
+          "lineNumber": 900
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.text",
+          "lineNumber": 908
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Line2D",
+          "lineNumber": 916
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Line2D",
+          "lineNumber": 918
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "Line2D",
+          "lineNumber": 921
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "ax.legend",
+          "lineNumber": 924
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "leg.get_frame().set_linewidth",
+          "lineNumber": 933
+        },
+        {
+          "caller": "build_figure_two",
+          "callee": "leg.get_frame",
+          "lineNumber": 933
+        },
+        {
+          "caller": "main",
+          "callee": "_setup_publication_style",
+          "lineNumber": 943
+        },
+        {
+          "caller": "main",
+          "callee": "os.path.dirname",
+          "lineNumber": 945
+        },
+        {
+          "caller": "main",
+          "callee": "os.path.abspath",
+          "lineNumber": 945
+        },
+        {
+          "caller": "main",
+          "callee": "os.makedirs",
+          "lineNumber": 946
+        },
+        {
+          "caller": "main",
+          "callee": "build_figure_one",
+          "lineNumber": 948
+        },
+        {
+          "caller": "main",
+          "callee": "os.path.join",
+          "lineNumber": 949
+        },
+        {
+          "caller": "main",
+          "callee": "os.path.join",
+          "lineNumber": 950
+        },
+        {
+          "caller": "main",
+          "callee": "fig1.savefig",
+          "lineNumber": 951
+        },
+        {
+          "caller": "main",
+          "callee": "fig1.savefig",
+          "lineNumber": 952
+        },
+        {
+          "caller": "main",
+          "callee": "plt.close",
+          "lineNumber": 953
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 954
+        },
+        {
+          "caller": "main",
+          "callee": "build_figure_two",
+          "lineNumber": 956
+        },
+        {
+          "caller": "main",
+          "callee": "os.path.join",
+          "lineNumber": 957
+        },
+        {
+          "caller": "main",
+          "callee": "os.path.join",
+          "lineNumber": 958
+        },
+        {
+          "caller": "main",
+          "callee": "fig2.savefig",
+          "lineNumber": 959
+        },
+        {
+          "caller": "main",
+          "callee": "fig2.savefig",
+          "lineNumber": 960
+        },
+        {
+          "caller": "main",
+          "callee": "plt.close",
+          "lineNumber": 961
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 962
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 9,
+        "functionCount": 7,
+        "classCount": 2
+      }
+    }
+  ]
+}

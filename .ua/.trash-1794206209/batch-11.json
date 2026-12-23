@@ -1,0 +1,89 @@
+{
+  "nodes": [
+    {
+      "id": "config:data-agent-py/data/bird/dev.json",
+      "type": "config",
+      "name": "dev.json",
+      "filePath": "data-agent-py/data/bird/dev.json",
+      "summary": "BIRD-SQL development benchmark containing 1,534 natural-language questions, evidence hints, gold SQL, database identifiers, and simple, moderate, or challenging difficulty labels across 11 databases.",
+      "tags": [
+        "benchmark-data",
+        "bird-sql",
+        "questions",
+        "gold-sql",
+        "evaluation"
+      ],
+      "complexity": "complex",
+      "languageNotes": "The file is a JSON array whose records form the question-and-answer evaluation corpus used by the ingestion workflow."
+    },
+    {
+      "id": "table:data-agent-py/data/bird/dev_gold_dump.sql:bird_dev_gold_queries",
+      "type": "table",
+      "name": "BIRD dev gold queries",
+      "filePath": "data-agent-py/data/bird/dev_gold_dump.sql",
+      "summary": "Tab-separated gold SQL dump with 1,534 non-empty query records distributed across the 11 BIRD development databases, used as the reference SQL corpus for benchmark ingestion.",
+      "tags": [
+        "benchmark-data",
+        "gold-sql",
+        "sql-corpus",
+        "evaluation",
+        "bird-sql"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:data-agent-py/data/bird/dev_tables.json",
+      "type": "config",
+      "name": "dev_tables.json",
+      "filePath": "data-agent-py/data/bird/dev_tables.json",
+      "summary": "Schema inventory for the 11 BIRD development databases, including original and human-readable table and column names, data types, primary keys, and foreign-key relationships.",
+      "tags": [
+        "schema-metadata",
+        "bird-sql",
+        "database-schema",
+        "foreign-keys",
+        "benchmark-data"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Column index -1 represents the table-name pseudo-column in BIRD's compact schema metadata format."
+    },
+    {
+      "id": "config:data-agent-py/data/bird/dev_tied_append.json",
+      "type": "config",
+      "name": "dev_tied_append.json",
+      "filePath": "data-agent-py/data/bird/dev_tied_append.json",
+      "summary": "Supplemental BIRD development questions selected to disambiguate tied benchmark cases across all 11 databases.",
+      "tags": [
+        "benchmark-data",
+        "bird-sql",
+        "tie-breaking",
+        "questions",
+        "evaluation"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:data-agent-py/data/bird/dev.json",
+      "target": "table:data-agent-py/data/bird/dev_gold_dump.sql:bird_dev_gold_queries",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:data-agent-py/data/bird/dev.json",
+      "target": "config:data-agent-py/data/bird/dev_tables.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:data-agent-py/data/bird/dev_tied_append.json",
+      "target": "config:data-agent-py/data/bird/dev.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

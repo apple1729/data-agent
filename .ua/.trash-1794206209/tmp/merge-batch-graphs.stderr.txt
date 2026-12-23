@@ -1,0 +1,25 @@
+Found 15 batch files (13 logical batches, 2 multi-part):
+  batch-1-part-1.json: 24 nodes, 108 edges
+  batch-1-part-2.json: 33 nodes, 67 edges
+  batch-2-part-1.json: 24 nodes, 47 edges
+  batch-2-part-2.json: 33 nodes, 88 edges
+  batch-3.json: 30 nodes, 59 edges
+  batch-4.json: 8 nodes, 17 edges
+  batch-5.json: 3 nodes, 3 edges
+  batch-6.json: 7 nodes, 18 edges
+  batch-7.json: 1 nodes, 1 edges
+  batch-8.json: 7 nodes, 30 edges
+  batch-9.json: 8 nodes, 11 edges
+  batch-10.json: 3 nodes, 5 edges
+  batch-11.json: 4 nodes, 3 edges
+  batch-12.json: 40 nodes, 47 edges
+  batch-13.json: 42 nodes, 56 edges
+
+Input: 267 nodes, 560 edges
+
+Output: 267 nodes, 560 edges
+
+Imports edge recovery:
+  Recovered 0 `imports` edges from importMap (123 entries scanned)
+
+Written to D:\Pro work\data-agent\.ua\intermediate\assembled-graph.json (263 KB)

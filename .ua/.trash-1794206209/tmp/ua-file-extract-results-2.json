@@ -1,0 +1,2113 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 16,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 16,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 16,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "data-agent-py/app/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/a2a/agent_card.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "build_agent_card",
+          "startLine": 15,
+          "endLine": 45,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "build_agent_card",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "build_agent_card",
+          "callee": "AgentCard",
+          "lineNumber": 16
+        },
+        {
+          "caller": "build_agent_card",
+          "callee": "AgentInterface",
+          "lineNumber": 22
+        },
+        {
+          "caller": "build_agent_card",
+          "callee": "AgentCapabilities",
+          "lineNumber": 30
+        },
+        {
+          "caller": "build_agent_card",
+          "callee": "AgentSkill",
+          "lineNumber": 38
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/db/business_db.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 42,
+      "nonEmptyLines": 30,
+      "functions": [
+        {
+          "name": "get_database_path",
+          "startLine": 18,
+          "endLine": 24,
+          "params": [
+            "database_id"
+          ]
+        },
+        {
+          "name": "connect",
+          "startLine": 27,
+          "endLine": 35,
+          "params": [
+            "database_id"
+          ]
+        },
+        {
+          "name": "available_databases",
+          "startLine": 38,
+          "endLine": 42,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "get_database_path",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "connect",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "available_databases",
+          "line": 38,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "connect",
+          "callee": "get_database_path",
+          "lineNumber": 29
+        },
+        {
+          "caller": "connect",
+          "callee": "path.exists",
+          "lineNumber": 30
+        },
+        {
+          "caller": "connect",
+          "callee": "FileNotFoundError",
+          "lineNumber": 31
+        },
+        {
+          "caller": "connect",
+          "callee": "sqlite3.connect",
+          "lineNumber": 35
+        },
+        {
+          "caller": "available_databases",
+          "callee": "settings.BIRD_DB_DIR.exists",
+          "lineNumber": 40
+        },
+        {
+          "caller": "available_databases",
+          "callee": "sorted",
+          "lineNumber": 42
+        },
+        {
+          "caller": "available_databases",
+          "callee": "settings.BIRD_DB_DIR.iterdir",
+          "lineNumber": 42
+        },
+        {
+          "caller": "available_databases",
+          "callee": "p.is_dir",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/db/knowledge_repo.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "find_questions_by_ids",
+          "startLine": 17,
+          "endLine": 26,
+          "params": [
+            "ids"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "find_questions_by_ids",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "find_questions_by_ids",
+          "callee": "SessionLocal",
+          "lineNumber": 21
+        },
+        {
+          "caller": "find_questions_by_ids",
+          "callee": "session.query(QuestionKnowledge)\n            .filter(QuestionKnowledge.id.in_(ids))\n            .all",
+          "lineNumber": 23
+        },
+        {
+          "caller": "find_questions_by_ids",
+          "callee": "session.query(QuestionKnowledge)\n            .filter",
+          "lineNumber": 23
+        },
+        {
+          "caller": "find_questions_by_ids",
+          "callee": "session.query",
+          "lineNumber": 23
+        },
+        {
+          "caller": "find_questions_by_ids",
+          "callee": "QuestionKnowledge.id.in_",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/db/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 85,
+      "classes": [
+        {
+          "name": "Base",
+          "startLine": 14,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "DbTable",
+          "startLine": 18,
+          "endLine": 37,
+          "methods": [],
+          "properties": [
+            "id",
+            "name",
+            "description",
+            "database_id",
+            "columns"
+          ]
+        },
+        {
+          "name": "DbColumn",
+          "startLine": 40,
+          "endLine": 59,
+          "methods": [],
+          "properties": [
+            "id",
+            "name",
+            "type",
+            "description",
+            "is_primary_key",
+            "table_id",
+            "table"
+          ]
+        },
+        {
+          "name": "DbForeignKey",
+          "startLine": 62,
+          "endLine": 83,
+          "methods": [],
+          "properties": [
+            "id",
+            "source_column_id",
+            "target_column_id",
+            "source_column",
+            "target_column"
+          ]
+        },
+        {
+          "name": "GlossaryKnowledge",
+          "startLine": 86,
+          "endLine": 101,
+          "methods": [],
+          "properties": [
+            "id",
+            "database_id",
+            "term",
+            "description",
+            "synonyms"
+          ]
+        },
+        {
+          "name": "QuestionKnowledge",
+          "startLine": 104,
+          "endLine": 114,
+          "methods": [],
+          "properties": [
+            "id",
+            "database_id",
+            "question",
+            "answer"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Base",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "DbTable",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "DbColumn",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "DbForeignKey",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "GlossaryKnowledge",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "QuestionKnowledge",
+          "line": 104,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 0,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "data-agent-py/app/db/schema_repo.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 75,
+      "nonEmptyLines": 61,
+      "functions": [
+        {
+          "name": "find_foreign_keys_by_database",
+          "startLine": 18,
+          "endLine": 37,
+          "params": [
+            "database_id"
+          ]
+        },
+        {
+          "name": "find_tables_with_columns",
+          "startLine": 40,
+          "endLine": 50,
+          "params": [
+            "table_ids"
+          ]
+        },
+        {
+          "name": "find_all_tables_with_columns",
+          "startLine": 53,
+          "endLine": 62,
+          "params": [
+            "database_id"
+          ]
+        },
+        {
+          "name": "find_tables_by_database_and_names",
+          "startLine": 65,
+          "endLine": 75,
+          "params": [
+            "database_id",
+            "names"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "find_foreign_keys_by_database",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "find_tables_with_columns",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "find_all_tables_with_columns",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "find_tables_by_database_and_names",
+          "line": 65,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "SessionLocal",
+          "lineNumber": 26
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "session.query(DbForeignKey)\n            .join(DbColumn, DbForeignKey.source_column_id == DbColumn.id)\n            .join(DbTable, DbColumn.table_id == DbTable.id)\n            .filter(DbTable.database_id == database_id)\n            .options(\n                joinedload(DbForeignKey.source_column).joinedload(DbColumn.table),\n                joinedload(DbForeignKey.target_column).joinedload(DbColumn.table),\n            )\n            .all",
+          "lineNumber": 28
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "session.query(DbForeignKey)\n            .join(DbColumn, DbForeignKey.source_column_id == DbColumn.id)\n            .join(DbTable, DbColumn.table_id == DbTable.id)\n            .filter(DbTable.database_id == database_id)\n            .options",
+          "lineNumber": 28
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "session.query(DbForeignKey)\n            .join(DbColumn, DbForeignKey.source_column_id == DbColumn.id)\n            .join(DbTable, DbColumn.table_id == DbTable.id)\n            .filter",
+          "lineNumber": 28
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "session.query(DbForeignKey)\n            .join(DbColumn, DbForeignKey.source_column_id == DbColumn.id)\n            .join",
+          "lineNumber": 28
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "session.query(DbForeignKey)\n            .join",
+          "lineNumber": 28
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "session.query",
+          "lineNumber": 28
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "joinedload(DbForeignKey.source_column).joinedload",
+          "lineNumber": 33
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "joinedload",
+          "lineNumber": 33
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "joinedload(DbForeignKey.target_column).joinedload",
+          "lineNumber": 34
+        },
+        {
+          "caller": "find_foreign_keys_by_database",
+          "callee": "joinedload",
+          "lineNumber": 34
+        },
+        {
+          "caller": "find_tables_with_columns",
+          "callee": "SessionLocal",
+          "lineNumber": 44
+        },
+        {
+          "caller": "find_tables_with_columns",
+          "callee": "session.query(DbTable)\n            .options(selectinload(DbTable.columns))\n            .filter(DbTable.id.in_(table_ids))\n            .all",
+          "lineNumber": 46
+        },
+        {
+          "caller": "find_tables_with_columns",
+          "callee": "session.query(DbTable)\n            .options(selectinload(DbTable.columns))\n            .filter",
+          "lineNumber": 46
+        },
+        {
+          "caller": "find_tables_with_columns",
+          "callee": "session.query(DbTable)\n            .options",
+          "lineNumber": 46
+        },
+        {
+          "caller": "find_tables_with_columns",
+          "callee": "session.query",
+          "lineNumber": 46
+        },
+        {
+          "caller": "find_tables_with_columns",
+          "callee": "selectinload",
+          "lineNumber": 47
+        },
+        {
+          "caller": "find_tables_with_columns",
+          "callee": "DbTable.id.in_",
+          "lineNumber": 48
+        },
+        {
+          "caller": "find_all_tables_with_columns",
+          "callee": "SessionLocal",
+          "lineNumber": 55
+        },
+        {
+          "caller": "find_all_tables_with_columns",
+          "callee": "session.query(DbTable)\n            .options(selectinload(DbTable.columns))\n            .filter(DbTable.database_id == database_id)\n            .order_by(DbTable.name)\n            .all",
+          "lineNumber": 57
+        },
+        {
+          "caller": "find_all_tables_with_columns",
+          "callee": "session.query(DbTable)\n            .options(selectinload(DbTable.columns))\n            .filter(DbTable.database_id == database_id)\n            .order_by",
+          "lineNumber": 57
+        },
+        {
+          "caller": "find_all_tables_with_columns",
+          "callee": "session.query(DbTable)\n            .options(selectinload(DbTable.columns))\n            .filter",
+          "lineNumber": 57
+        },
+        {
+          "caller": "find_all_tables_with_columns",
+          "callee": "session.query(DbTable)\n            .options",
+          "lineNumber": 57
+        },
+        {
+          "caller": "find_all_tables_with_columns",
+          "callee": "session.query",
+          "lineNumber": 57
+        },
+        {
+          "caller": "find_all_tables_with_columns",
+          "callee": "selectinload",
+          "lineNumber": 58
+        },
+        {
+          "caller": "find_tables_by_database_and_names",
+          "callee": "SessionLocal",
+          "lineNumber": 69
+        },
+        {
+          "caller": "find_tables_by_database_and_names",
+          "callee": "session.query(DbTable)\n            .options(selectinload(DbTable.columns))\n            .filter(DbTable.database_id == database_id, DbTable.name.in_(names))\n            .all",
+          "lineNumber": 71
+        },
+        {
+          "caller": "find_tables_by_database_and_names",
+          "callee": "session.query(DbTable)\n            .options(selectinload(DbTable.columns))\n            .filter",
+          "lineNumber": 71
+        },
+        {
+          "caller": "find_tables_by_database_and_names",
+          "callee": "session.query(DbTable)\n            .options",
+          "lineNumber": 71
+        },
+        {
+          "caller": "find_tables_by_database_and_names",
+          "callee": "session.query",
+          "lineNumber": 71
+        },
+        {
+          "caller": "find_tables_by_database_and_names",
+          "callee": "selectinload",
+          "lineNumber": 72
+        },
+        {
+          "caller": "find_tables_by_database_and_names",
+          "callee": "DbTable.name.in_",
+          "lineNumber": 73
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/db/session.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 18,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/scheme_recall.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 54,
+      "nonEmptyLines": 42,
+      "functions": [
+        {
+          "name": "scheme_recall_node",
+          "startLine": 24,
+          "endLine": 54,
+          "params": [
+            "state"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "scheme_recall_node",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "scheme_recall_node",
+          "callee": "state.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "scheme_recall_node",
+          "callee": "state.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "scheme_recall_node",
+          "callee": "print",
+          "lineNumber": 29
+        },
+        {
+          "caller": "scheme_recall_node",
+          "callee": "asyncio.to_thread",
+          "lineNumber": 34
+        },
+        {
+          "caller": "scheme_recall_node",
+          "callee": "asyncio.to_thread",
+          "lineNumber": 41
+        },
+        {
+          "caller": "scheme_recall_node",
+          "callee": "print",
+          "lineNumber": 49
+        },
+        {
+          "caller": "scheme_recall_node",
+          "callee": "len",
+          "lineNumber": 49
+        },
+        {
+          "caller": "scheme_recall_node",
+          "callee": "len",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/main.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 49,
+      "functions": [
+        {
+          "name": "build_app",
+          "startLine": 33,
+          "endLine": 56,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "build_app",
+          "line": 33,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "build_app",
+          "callee": "build_agent_card",
+          "lineNumber": 34
+        },
+        {
+          "caller": "build_app",
+          "callee": "DefaultRequestHandler",
+          "lineNumber": 36
+        },
+        {
+          "caller": "build_app",
+          "callee": "GraphAgentExecutor",
+          "lineNumber": 37
+        },
+        {
+          "caller": "build_app",
+          "callee": "InMemoryTaskStore",
+          "lineNumber": 40
+        },
+        {
+          "caller": "build_app",
+          "callee": "FastAPI",
+          "lineNumber": 44
+        },
+        {
+          "caller": "build_app",
+          "callee": "add_a2a_routes_to_fastapi",
+          "lineNumber": 45
+        },
+        {
+          "caller": "build_app",
+          "callee": "create_agent_card_routes",
+          "lineNumber": 47
+        },
+        {
+          "caller": "build_app",
+          "callee": "create_jsonrpc_routes",
+          "lineNumber": 48
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/retrieval/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/retrieval/document_mapper.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 63,
+      "functions": [
+        {
+          "name": "from_table",
+          "startLine": 29,
+          "endLine": 38,
+          "params": [
+            "table"
+          ]
+        },
+        {
+          "name": "from_column",
+          "startLine": 41,
+          "endLine": 51,
+          "params": [
+            "column",
+            "table"
+          ]
+        },
+        {
+          "name": "from_glossary",
+          "startLine": 54,
+          "endLine": 64,
+          "params": [
+            "item"
+          ]
+        },
+        {
+          "name": "from_question",
+          "startLine": 67,
+          "endLine": 80,
+          "params": [
+            "item"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "VectorDocument",
+          "startLine": 22,
+          "endLine": 26,
+          "methods": [],
+          "properties": [
+            "text",
+            "metadata"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "VectorDocument",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "from_table",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "from_column",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "from_glossary",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "from_question",
+          "line": 67,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "from_table",
+          "callee": "VectorDocument",
+          "lineNumber": 31
+        },
+        {
+          "caller": "from_table",
+          "callee": "str",
+          "lineNumber": 36
+        },
+        {
+          "caller": "from_column",
+          "callee": "VectorDocument",
+          "lineNumber": 43
+        },
+        {
+          "caller": "from_column",
+          "callee": "str",
+          "lineNumber": 48
+        },
+        {
+          "caller": "from_column",
+          "callee": "str",
+          "lineNumber": 49
+        },
+        {
+          "caller": "from_glossary",
+          "callee": "VectorDocument",
+          "lineNumber": 57
+        },
+        {
+          "caller": "from_glossary",
+          "callee": "str",
+          "lineNumber": 62
+        },
+        {
+          "caller": "from_question",
+          "callee": "VectorDocument",
+          "lineNumber": 73
+        },
+        {
+          "caller": "from_question",
+          "callee": "str",
+          "lineNumber": 78
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "data-agent-py/app/retrieval/embeddings.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 34,
+      "functions": [
+        {
+          "name": "_get_client",
+          "startLine": 17,
+          "endLine": 28,
+          "params": []
+        },
+        {
+          "name": "embed_texts",
+          "startLine": 31,
+          "endLine": 40,
+          "params": [
+            "texts"
+          ]
+        },
+        {
+          "name": "embed_one",
+          "startLine": 43,
+          "endLine": 45,
+          "params": [
+            "text"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_get_client",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "embed_texts",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "embed_one",
+          "line": 43,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_get_client",
+          "callee": "RuntimeError",
+          "lineNumber": 21
+        },
+        {
+          "caller": "_get_client",
+          "callee": "OpenAI",
+          "lineNumber": 24
+        },
+        {
+          "caller": "embed_texts",
+          "callee": "_get_client().embeddings.create",
+          "lineNumber": 33
+        },
+        {
+          "caller": "embed_texts",
+          "callee": "_get_client",
+          "lineNumber": 33
+        },
+        {
+          "caller": "embed_texts",
+          "callee": "sorted",
+          "lineNumber": 39
+        },
+        {
+          "caller": "embed_one",
+          "callee": "embed_texts",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/retrieval/vector_store.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 132,
+      "nonEmptyLines": 109,
+      "functions": [
+        {
+          "name": "init_schema",
+          "startLine": 33,
+          "endLine": 39,
+          "params": []
+        },
+        {
+          "name": "add_documents",
+          "startLine": 42,
+          "endLine": 65,
+          "params": [
+            "docs",
+            "embeddings"
+          ]
+        },
+        {
+          "name": "search",
+          "startLine": 68,
+          "endLine": 105,
+          "params": [
+            "query_embedding",
+            "database_id",
+            "vector_type",
+            "top_k"
+          ]
+        },
+        {
+          "name": "count",
+          "startLine": 108,
+          "endLine": 111,
+          "params": []
+        },
+        {
+          "name": "search_by_text",
+          "startLine": 114,
+          "endLine": 127,
+          "params": [
+            "query",
+            "database_id",
+            "vector_type",
+            "top_k"
+          ]
+        },
+        {
+          "name": "_to_vector_literal",
+          "startLine": 130,
+          "endLine": 132,
+          "params": [
+            "values"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "init_schema",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "add_documents",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "search",
+          "line": 68,
+          "isDefault": false
+        },
+        {
+          "name": "count",
+          "line": 108,
+          "isDefault": false
+        },
+        {
+          "name": "search_by_text",
+          "line": 114,
+          "isDefault": false
+        },
+        {
+          "name": "_to_vector_literal",
+          "line": 130,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "init_schema",
+          "callee": "engine.begin",
+          "lineNumber": 35
+        },
+        {
+          "caller": "init_schema",
+          "callee": "_DDL.split",
+          "lineNumber": 37
+        },
+        {
+          "caller": "init_schema",
+          "callee": "statement.strip",
+          "lineNumber": 38
+        },
+        {
+          "caller": "init_schema",
+          "callee": "conn.execute",
+          "lineNumber": 39
+        },
+        {
+          "caller": "init_schema",
+          "callee": "text",
+          "lineNumber": 39
+        },
+        {
+          "caller": "add_documents",
+          "callee": "len",
+          "lineNumber": 46
+        },
+        {
+          "caller": "add_documents",
+          "callee": "len",
+          "lineNumber": 46
+        },
+        {
+          "caller": "add_documents",
+          "callee": "ValueError",
+          "lineNumber": 47
+        },
+        {
+          "caller": "add_documents",
+          "callee": "len",
+          "lineNumber": 47
+        },
+        {
+          "caller": "add_documents",
+          "callee": "len",
+          "lineNumber": 47
+        },
+        {
+          "caller": "add_documents",
+          "callee": "str",
+          "lineNumber": 51
+        },
+        {
+          "caller": "add_documents",
+          "callee": "uuid.uuid4",
+          "lineNumber": 51
+        },
+        {
+          "caller": "add_documents",
+          "callee": "json.dumps",
+          "lineNumber": 53
+        },
+        {
+          "caller": "add_documents",
+          "callee": "_to_vector_literal",
+          "lineNumber": 54
+        },
+        {
+          "caller": "add_documents",
+          "callee": "zip",
+          "lineNumber": 56
+        },
+        {
+          "caller": "add_documents",
+          "callee": "engine.begin",
+          "lineNumber": 58
+        },
+        {
+          "caller": "add_documents",
+          "callee": "conn.execute",
+          "lineNumber": 59
+        },
+        {
+          "caller": "add_documents",
+          "callee": "text",
+          "lineNumber": 60
+        },
+        {
+          "caller": "search",
+          "callee": "text",
+          "lineNumber": 82
+        },
+        {
+          "caller": "search",
+          "callee": "engine.begin",
+          "lineNumber": 95
+        },
+        {
+          "caller": "search",
+          "callee": "conn.execute(\n            sql,\n            {\n                \"vec\": _to_vector_literal(query_embedding),\n                \"vtype\": vector_type,\n                \"dbid\": database_id,\n                \"topk\": top_k,\n            },\n        ).mappings().all",
+          "lineNumber": 96
+        },
+        {
+          "caller": "search",
+          "callee": "conn.execute(\n            sql,\n            {\n                \"vec\": _to_vector_literal(query_embedding),\n                \"vtype\": vector_type,\n                \"dbid\": database_id,\n                \"topk\": top_k,\n            },\n        ).mappings",
+          "lineNumber": 96
+        },
+        {
+          "caller": "search",
+          "callee": "conn.execute",
+          "lineNumber": 96
+        },
+        {
+          "caller": "search",
+          "callee": "_to_vector_literal",
+          "lineNumber": 99
+        },
+        {
+          "caller": "search",
+          "callee": "dict",
+          "lineNumber": 105
+        },
+        {
+          "caller": "count",
+          "callee": "engine.begin",
+          "lineNumber": 110
+        },
+        {
+          "caller": "count",
+          "callee": "conn.execute(text(\"SELECT count(*) FROM vector_store\")).scalar_one",
+          "lineNumber": 111
+        },
+        {
+          "caller": "count",
+          "callee": "conn.execute",
+          "lineNumber": 111
+        },
+        {
+          "caller": "count",
+          "callee": "text",
+          "lineNumber": 111
+        },
+        {
+          "caller": "search_by_text",
+          "callee": "embeddings.embed_one",
+          "lineNumber": 126
+        },
+        {
+          "caller": "search_by_text",
+          "callee": "search",
+          "lineNumber": 127
+        },
+        {
+          "caller": "_to_vector_literal",
+          "callee": "\",\".join",
+          "lineNumber": 132
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/settings.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 68,
+      "nonEmptyLines": 52,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/scripts/ingest_bird.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 330,
+      "nonEmptyLines": 271,
+      "functions": [
+        {
+          "name": "load_json",
+          "startLine": 45,
+          "endLine": 51,
+          "params": [
+            "filename"
+          ]
+        },
+        {
+          "name": "reset_tables",
+          "startLine": 59,
+          "endLine": 69,
+          "params": [
+            "session"
+          ]
+        },
+        {
+          "name": "_primary_key_indexes",
+          "startLine": 72,
+          "endLine": 81,
+          "params": [
+            "bird_db"
+          ]
+        },
+        {
+          "name": "ingest_schema",
+          "startLine": 84,
+          "endLine": 197,
+          "params": [
+            "session"
+          ]
+        },
+        {
+          "name": "ingest_knowledge",
+          "startLine": 200,
+          "endLine": 240,
+          "params": [
+            "session"
+          ]
+        },
+        {
+          "name": "build_vector_documents",
+          "startLine": 248,
+          "endLine": 274,
+          "params": [
+            "session"
+          ]
+        },
+        {
+          "name": "ingest_vectors",
+          "startLine": 277,
+          "endLine": 300,
+          "params": [
+            "session"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 306,
+          "endLine": 326,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "load_json",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "reset_tables",
+          "line": 59,
+          "isDefault": false
+        },
+        {
+          "name": "_primary_key_indexes",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "ingest_schema",
+          "line": 84,
+          "isDefault": false
+        },
+        {
+          "name": "ingest_knowledge",
+          "line": 200,
+          "isDefault": false
+        },
+        {
+          "name": "build_vector_documents",
+          "line": 248,
+          "isDefault": false
+        },
+        {
+          "name": "ingest_vectors",
+          "line": 277,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 306,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "load_json",
+          "callee": "path.exists",
+          "lineNumber": 48
+        },
+        {
+          "caller": "load_json",
+          "callee": "FileNotFoundError",
+          "lineNumber": 49
+        },
+        {
+          "caller": "load_json",
+          "callee": "open",
+          "lineNumber": 50
+        },
+        {
+          "caller": "load_json",
+          "callee": "json.load",
+          "lineNumber": 51
+        },
+        {
+          "caller": "reset_tables",
+          "callee": "session.execute",
+          "lineNumber": 61
+        },
+        {
+          "caller": "reset_tables",
+          "callee": "text",
+          "lineNumber": 62
+        },
+        {
+          "caller": "reset_tables",
+          "callee": "\", \".join",
+          "lineNumber": 64
+        },
+        {
+          "caller": "reset_tables",
+          "callee": "session.commit",
+          "lineNumber": 68
+        },
+        {
+          "caller": "reset_tables",
+          "callee": "logger.info",
+          "lineNumber": 69
+        },
+        {
+          "caller": "_primary_key_indexes",
+          "callee": "set",
+          "lineNumber": 75
+        },
+        {
+          "caller": "_primary_key_indexes",
+          "callee": "bird_db.get",
+          "lineNumber": 76
+        },
+        {
+          "caller": "_primary_key_indexes",
+          "callee": "isinstance",
+          "lineNumber": 77
+        },
+        {
+          "caller": "_primary_key_indexes",
+          "callee": "indexes.update",
+          "lineNumber": 78
+        },
+        {
+          "caller": "_primary_key_indexes",
+          "callee": "int",
+          "lineNumber": 78
+        },
+        {
+          "caller": "_primary_key_indexes",
+          "callee": "indexes.add",
+          "lineNumber": 80
+        },
+        {
+          "caller": "_primary_key_indexes",
+          "callee": "int",
+          "lineNumber": 80
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "load_json",
+          "lineNumber": 86
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "logger.info",
+          "lineNumber": 87
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 87
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "bird_db.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "bird_db.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "bird_db.get",
+          "lineNumber": 99
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "_primary_key_indexes",
+          "lineNumber": 100
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "enumerate",
+          "lineNumber": 104
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 108
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "DbTable",
+          "lineNumber": 111
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "uuid.uuid4",
+          "lineNumber": 112
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "session.add",
+          "lineNumber": 117
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "table_objects.append",
+          "lineNumber": 118
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "enumerate",
+          "lineNumber": 121
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "isinstance",
+          "lineNumber": 122
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 122
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "isinstance",
+          "lineNumber": 127
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 132
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "isinstance",
+          "lineNumber": 133
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 134
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "DbColumn",
+          "lineNumber": 137
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "uuid.uuid4",
+          "lineNumber": 138
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 141
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "session.add",
+          "lineNumber": 147
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 151
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "session.flush",
+          "lineNumber": 152
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "logger.info",
+          "lineNumber": 153
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 153
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "bird_db.get",
+          "lineNumber": 162
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "isinstance",
+          "lineNumber": 163
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 163
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "int",
+          "lineNumber": 165
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "int",
+          "lineNumber": 165
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 167
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "len",
+          "lineNumber": 168
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "column_index.get",
+          "lineNumber": 177
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "column_index.get",
+          "lineNumber": 178
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "session.add",
+          "lineNumber": 182
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "DbForeignKey",
+          "lineNumber": 183
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "uuid.uuid4",
+          "lineNumber": 184
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "session.commit",
+          "lineNumber": 191
+        },
+        {
+          "caller": "ingest_schema",
+          "callee": "logger.info",
+          "lineNumber": 192
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "load_json",
+          "lineNumber": 202
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "logger.info",
+          "lineNumber": 203
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "len",
+          "lineNumber": 203
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "set",
+          "lineNumber": 206
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "(item.get(\"evidence\") or \"\").strip",
+          "lineNumber": 209
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "item.get",
+          "lineNumber": 209
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "seen_evidence.add",
+          "lineNumber": 212
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "session.add",
+          "lineNumber": 213
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "GlossaryKnowledge",
+          "lineNumber": 214
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "uuid.uuid4",
+          "lineNumber": 215
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "session.add",
+          "lineNumber": 226
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "QuestionKnowledge",
+          "lineNumber": 227
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "uuid.uuid4",
+          "lineNumber": 228
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "session.commit",
+          "lineNumber": 235
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "logger.info",
+          "lineNumber": 236
+        },
+        {
+          "caller": "ingest_knowledge",
+          "callee": "len",
+          "lineNumber": 239
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "session.query(DbTable).all",
+          "lineNumber": 252
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "session.query",
+          "lineNumber": 252
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "docs.extend",
+          "lineNumber": 253
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "document_mapper.from_table",
+          "lineNumber": 253
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "logger.info",
+          "lineNumber": 254
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "len",
+          "lineNumber": 254
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "session.query(DbColumn).all",
+          "lineNumber": 256
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "session.query",
+          "lineNumber": 256
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "document_mapper.from_column",
+          "lineNumber": 259
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "docs.extend",
+          "lineNumber": 263
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "logger.info",
+          "lineNumber": 264
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "len",
+          "lineNumber": 264
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "session.query(GlossaryKnowledge).all",
+          "lineNumber": 266
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "session.query",
+          "lineNumber": 266
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "docs.extend",
+          "lineNumber": 267
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "document_mapper.from_glossary",
+          "lineNumber": 267
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "logger.info",
+          "lineNumber": 268
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "len",
+          "lineNumber": 268
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "session.query(QuestionKnowledge).all",
+          "lineNumber": 270
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "session.query",
+          "lineNumber": 270
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "docs.extend",
+          "lineNumber": 271
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "document_mapper.from_question",
+          "lineNumber": 271
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "logger.info",
+          "lineNumber": 272
+        },
+        {
+          "caller": "build_vector_documents",
+          "callee": "len",
+          "lineNumber": 272
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "vector_store.init_schema",
+          "lineNumber": 279
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "logger.info",
+          "lineNumber": 280
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "build_vector_documents",
+          "lineNumber": 282
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "logger.warning",
+          "lineNumber": 284
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "len",
+          "lineNumber": 288
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "logger.info",
+          "lineNumber": 289
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "range",
+          "lineNumber": 292
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "embeddings.embed_texts",
+          "lineNumber": 294
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "vector_store.add_documents",
+          "lineNumber": 295
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "min",
+          "lineNumber": 296
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "logger.info",
+          "lineNumber": 298
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "logger.info",
+          "lineNumber": 300
+        },
+        {
+          "caller": "ingest_vectors",
+          "callee": "vector_store.count",
+          "lineNumber": 300
+        },
+        {
+          "caller": "main",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 307
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 308
+        },
+        {
+          "caller": "main",
+          "callee": "parser.parse_args",
+          "lineNumber": 313
+        },
+        {
+          "caller": "main",
+          "callee": "SessionLocal",
+          "lineNumber": 315
+        },
+        {
+          "caller": "main",
+          "callee": "reset_tables",
+          "lineNumber": 317
+        },
+        {
+          "caller": "main",
+          "callee": "ingest_schema",
+          "lineNumber": 318
+        },
+        {
+          "caller": "main",
+          "callee": "ingest_knowledge",
+          "lineNumber": 319
+        },
+        {
+          "caller": "main",
+          "callee": "logger.info",
+          "lineNumber": 322
+        },
+        {
+          "caller": "main",
+          "callee": "ingest_vectors",
+          "lineNumber": 324
+        },
+        {
+          "caller": "main",
+          "callee": "session.close",
+          "lineNumber": 326
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 8,
+        "functionCount": 8,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/scripts/search_demo.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 50,
+      "functions": [
+        {
+          "name": "search_all",
+          "startLine": 23,
+          "endLine": 45,
+          "params": [
+            "query",
+            "database_id"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 48,
+          "endLine": 61,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "search_all",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 48,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "search_all",
+          "callee": "print",
+          "lineNumber": 24
+        },
+        {
+          "caller": "search_all",
+          "callee": "print",
+          "lineNumber": 25
+        },
+        {
+          "caller": "search_all",
+          "callee": "print",
+          "lineNumber": 26
+        },
+        {
+          "caller": "search_all",
+          "callee": "print",
+          "lineNumber": 28
+        },
+        {
+          "caller": "search_all",
+          "callee": "embeddings.embed_one",
+          "lineNumber": 29
+        },
+        {
+          "caller": "search_all",
+          "callee": "vector_store.search",
+          "lineNumber": 39
+        },
+        {
+          "caller": "search_all",
+          "callee": "print",
+          "lineNumber": 40
+        },
+        {
+          "caller": "search_all",
+          "callee": "len",
+          "lineNumber": 40
+        },
+        {
+          "caller": "search_all",
+          "callee": "\" \".join",
+          "lineNumber": 42
+        },
+        {
+          "caller": "search_all",
+          "callee": "str(row[\"content\"]).split",
+          "lineNumber": 42
+        },
+        {
+          "caller": "search_all",
+          "callee": "str",
+          "lineNumber": 42
+        },
+        {
+          "caller": "search_all",
+          "callee": "len",
+          "lineNumber": 43
+        },
+        {
+          "caller": "search_all",
+          "callee": "print",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 49
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_argument",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "parser.parse_args",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "SystemExit",
+          "lineNumber": 59
+        },
+        {
+          "caller": "main",
+          "callee": "search_all",
+          "lineNumber": 61
+        }
+      ],
+      "metrics": {
+        "importCount": 6,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

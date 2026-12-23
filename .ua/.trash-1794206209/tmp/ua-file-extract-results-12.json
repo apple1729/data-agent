@@ -1,0 +1,302 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 7,
+  "filesSkipped": [
+    "A2A整体调用链.drawio",
+    "data-agent-frontend/.gitattributes",
+    "data-agent-frontend/src/components/evidence-recall-node-card.vue",
+    "data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+    "data-agent-frontend/src/components/human-feedback-node-card.vue",
+    "data-agent-frontend/src/components/markdown-message.vue",
+    "data-agent-frontend/src/components/planner-node-card.vue",
+    "data-agent-frontend/src/components/python-analysis-node-card.vue",
+    "data-agent-frontend/src/components/python-execution-node-card.vue",
+    "data-agent-frontend/src/components/python-generation-node-card.vue",
+    "data-agent-frontend/src/components/report-generation-node-card.vue",
+    "data-agent-frontend/src/components/scheme-recall-node-card.vue",
+    "data-agent-frontend/src/components/sql-execution-node-card.vue",
+    "data-agent-frontend/src/components/sql-generation-node-card.vue",
+    "data-agent-frontend/src/components/supervisor-trace-card.vue",
+    "data-agent-frontend/src/components/table-relation-node-card.vue",
+    "data-agent-frontend/src/views/HomePage.vue",
+    "data-agent-frontend/src/views/WorkspacePage.vue"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 7,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "data-agent-frontend/env.d.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-frontend/eslint.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 20,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-frontend/scripts/generate-api.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 78,
+      "nonEmptyLines": 69,
+      "functions": [
+        {
+          "name": "traverseDirectory",
+          "startLine": 53,
+          "endLine": 66,
+          "params": [
+            "directoryPath"
+          ]
+        },
+        {
+          "name": "replaceInFile",
+          "startLine": 69,
+          "endLine": 78,
+          "params": [
+            "filePath"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "traverseDirectory",
+          "callee": "fs.readdirSync",
+          "lineNumber": 54
+        },
+        {
+          "caller": "traverseDirectory",
+          "callee": "files.forEach",
+          "lineNumber": 56
+        },
+        {
+          "caller": "traverseDirectory",
+          "callee": "path.join",
+          "lineNumber": 57
+        },
+        {
+          "caller": "traverseDirectory",
+          "callee": "fs.statSync",
+          "lineNumber": 58
+        },
+        {
+          "caller": "traverseDirectory",
+          "callee": "stats.isDirectory",
+          "lineNumber": 60
+        },
+        {
+          "caller": "traverseDirectory",
+          "callee": "traverseDirectory",
+          "lineNumber": 61
+        },
+        {
+          "caller": "traverseDirectory",
+          "callee": "stats.isFile",
+          "lineNumber": 62
+        },
+        {
+          "caller": "traverseDirectory",
+          "callee": "path.extname",
+          "lineNumber": 62
+        },
+        {
+          "caller": "traverseDirectory",
+          "callee": "replaceInFile",
+          "lineNumber": 63
+        },
+        {
+          "caller": "replaceInFile",
+          "callee": "fs.readFileSync",
+          "lineNumber": 70
+        },
+        {
+          "caller": "replaceInFile",
+          "callee": "fileContent\n    .replaceAll('readonly ', '')\n    .replace(/ReadonlyArray/g, 'Array')\n    .replaceAll('ReadonlyMap', 'Map')\n    .replace",
+          "lineNumber": 71
+        },
+        {
+          "caller": "replaceInFile",
+          "callee": "fileContent\n    .replaceAll('readonly ', '')\n    .replace(/ReadonlyArray/g, 'Array')\n    .replaceAll",
+          "lineNumber": 71
+        },
+        {
+          "caller": "replaceInFile",
+          "callee": "fileContent\n    .replaceAll('readonly ', '')\n    .replace",
+          "lineNumber": 71
+        },
+        {
+          "caller": "replaceInFile",
+          "callee": "fileContent\n    .replaceAll",
+          "lineNumber": 71
+        },
+        {
+          "caller": "replaceInFile",
+          "callee": "fs.writeFileSync",
+          "lineNumber": 77
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 74,
+      "nonEmptyLines": 67,
+      "exports": [
+        {
+          "name": "DATA_AGENT_GRAPH_NODE",
+          "line": 1,
+          "isDefault": false
+        },
+        {
+          "name": "DATA_AGENT_NODE_ORDER",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "DATA_AGENT_ARTIFACT_OUTPUT",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "DATA_AGENT_MESSAGE_METADATA",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "DATA_AGENT_STATE_KEY_RECALL",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "DATA_AGENT_STATE_KEY_EXECUTION",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "DATA_AGENT_STATE_KEY_PLANNING",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "DATA_AGENT_STATE_KEY_HUMAN_REVIEW",
+          "line": 70,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-frontend/src/stores/counter.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "exports": [
+        {
+          "name": "useCounterStore",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-frontend/src/utils/api-instance.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "functions": [
+        {
+          "name": "getAgentCard",
+          "startLine": 4,
+          "endLine": 6,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getAgentCard",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getAgentCard",
+          "callee": "await request.get",
+          "lineNumber": 5
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-frontend/src/utils/request.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 15,
+      "nonEmptyLines": 14,
+      "exports": [
+        {
+          "name": "request",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

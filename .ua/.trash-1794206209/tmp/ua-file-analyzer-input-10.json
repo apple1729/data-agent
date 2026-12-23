@@ -1,0 +1,28 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "batchFiles": [
+    {
+      "path": "data-agent-py/.env.example",
+      "language": "config",
+      "sizeLines": 37,
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-py/README.md",
+      "language": "markdown",
+      "sizeLines": 64,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "data-agent-py/pyproject.toml",
+      "language": "toml",
+      "sizeLines": 29,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "data-agent-py/.env.example": [],
+    "data-agent-py/README.md": [],
+    "data-agent-py/pyproject.toml": []
+  }
+}

@@ -48,9 +48,8 @@ curl -N -X POST http://localhost:9933/a2a/jsonrpc \
 
 ## 注意
 
-- **端口 9933 和 Java 版冲突**：跑这个就别同时开 Java 版后端。
 - **前端一行都不用改**：名片里的 URL 指向 Vite 代理（3500），
-  和 Java 版名片写法一致，代理会自动转发到 9933。
+  代理会自动转发到 Python 后端的 9933 端口。
 - 如果 `pip install -e .` 之后启动报 ImportError，试试
   `pip install "a2a-sdk[http-server]"`。
 - A2A SDK 的导入路径各版本偶有微调，报 ImportError 就把报错贴出来对一下。
@@ -63,5 +62,3 @@ curl -N -X POST http://localhost:9933/a2a/jsonrpc \
 | 2 | 图骨架：LangGraph，13 个节点先填空壳 |
 | 3 | 逐个节点填业务逻辑（先 SQL 主链路，后 Python 分析链路） |
 | 4 | 人工审核闭环（中断 / 恢复） |
-
-对照的 Java 源码在隔壁 `../data-agent-backend/`。

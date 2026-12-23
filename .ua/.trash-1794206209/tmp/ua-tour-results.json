@@ -1,0 +1,1150 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "score": 9,
+      "name": "README.md",
+      "summary": "Introduces the multi-agent analytics platform, its LangGraph and A2A architecture, technology stack, setup workflow, runtime experience, and repository layout."
+    },
+    {
+      "id": "document:INTERVIEW.md",
+      "score": 4,
+      "name": "INTERVIEW.md",
+      "summary": "Presents an architectural walkthrough of the project's orchestration, state management, fault handling, structured output, and sandbox execution decisions, together with a source-file index."
+    },
+    {
+      "id": "document:DATA.md",
+      "score": 3,
+      "name": "DATA.md",
+      "summary": "Explains the BIRD-SQL source data, relational knowledge tables, pgvector storage, ingestion path, and metadata conventions used for retrieval."
+    },
+    {
+      "id": "file:data-agent-frontend/src/main.ts",
+      "score": 3,
+      "name": "main.ts",
+      "summary": "Bootstraps the Vue application, installs Element Plus, Pinia, and the router, and registers the complete Element Plus icon set before mounting the root component."
+    },
+    {
+      "id": "file:data-agent-frontend/src/router/index.ts",
+      "score": 3,
+      "name": "index.ts",
+      "summary": "Configures browser-history routing between the landing page and the interactive workspace where agent workflow traces are displayed."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:data-agent-py/app/llm/prompts.py",
+      "name": "prompts.py",
+      "fanIn": 24
+    },
+    {
+      "id": "file:data-agent-py/app/graph/state.py",
+      "name": "state.py",
+      "fanIn": 18
+    },
+    {
+      "id": "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "name": "data-agent-graph-spec.ts",
+      "fanIn": 14
+    },
+    {
+      "id": "file:data-agent-py/app/settings.py",
+      "name": "settings.py",
+      "fanIn": 12
+    },
+    {
+      "id": "file:data-agent-py/app/__init__.py",
+      "name": "__init__.py",
+      "fanIn": 11
+    },
+    {
+      "id": "file:data-agent-py/app/llm/__init__.py",
+      "name": "__init__.py",
+      "fanIn": 9
+    },
+    {
+      "id": "file:data-agent-py/app/llm/client.py",
+      "name": "client.py",
+      "fanIn": 9
+    },
+    {
+      "id": "file:data-agent-py/app/llm/dto.py",
+      "name": "dto.py",
+      "fanIn": 7
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "name": "document_mapper.py",
+      "fanIn": 6
+    },
+    {
+      "id": "file:data-agent-frontend/src/App.vue",
+      "name": "App.vue",
+      "fanIn": 5
+    },
+    {
+      "id": "file:data-agent-py/app/a2a/executor.py",
+      "name": "executor.py",
+      "fanIn": 5
+    },
+    {
+      "id": "file:data-agent-py/app/db/models.py",
+      "name": "models.py",
+      "fanIn": 5
+    },
+    {
+      "id": "file:data-agent-py/app/domain/schema.py",
+      "name": "schema.py",
+      "fanIn": 5
+    },
+    {
+      "id": "file:data-agent-py/app/graph/node_names.py",
+      "name": "node_names.py",
+      "fanIn": 5
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/vector_store.py",
+      "name": "vector_store.py",
+      "fanIn": 5
+    },
+    {
+      "id": "file:data-agent-py/app/db/session.py",
+      "name": "session.py",
+      "fanIn": 4
+    },
+    {
+      "id": "file:data-agent-py/app/llm/structured.py",
+      "name": "structured.py",
+      "fanIn": 4
+    },
+    {
+      "id": "file:data-agent-py/app/main.py",
+      "name": "main.py",
+      "fanIn": 4
+    },
+    {
+      "id": "file:data-agent-py/app/retrieval/__init__.py",
+      "name": "__init__.py",
+      "fanIn": 4
+    },
+    {
+      "id": "file:data-agent-py/app/sandbox/python_executor.py",
+      "name": "python_executor.py",
+      "fanIn": 4
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "name": "WorkspacePage.vue",
+      "fanOut": 15
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/__init__.py",
+      "name": "__init__.py",
+      "fanOut": 13
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "name": "evidence_recall.py",
+      "fanOut": 11
+    },
+    {
+      "id": "table:data-agent-py/app/db/database.sql:schema",
+      "name": "database.sql",
+      "fanOut": 11
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "name": "python_generator.py",
+      "fanOut": 9
+    },
+    {
+      "id": "document:DATA.md",
+      "name": "DATA.md",
+      "fanOut": 8
+    },
+    {
+      "id": "document:INTERVIEW.md",
+      "name": "INTERVIEW.md",
+      "fanOut": 8
+    },
+    {
+      "id": "file:data-agent-py/scripts/ingest_bird.py",
+      "name": "ingest_bird.py",
+      "fanOut": 8
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/planner.py",
+      "name": "planner.py",
+      "fanOut": 7
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "name": "sql_generator.py",
+      "fanOut": 7
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "name": "table_relation.py",
+      "fanOut": 7
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "name": "supervisor.py",
+      "fanOut": 6
+    },
+    {
+      "id": "file:data-agent-py/scripts/search_demo.py",
+      "name": "search_demo.py",
+      "fanOut": 6
+    },
+    {
+      "id": "document:README.md",
+      "name": "README.md",
+      "fanOut": 5
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "name": "feasibility.py",
+      "fanOut": 5
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "name": "report_generator.py",
+      "fanOut": 5
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "name": "sql_execute.py",
+      "fanOut": 5
+    },
+    {
+      "id": "service:docker-compose.yml:postgres",
+      "name": "postgres",
+      "fanOut": 5
+    },
+    {
+      "id": "file:data-agent-py/app/graph/builder.py",
+      "name": "builder.py",
+      "fanOut": 4
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "name": "python_analyze.py",
+      "fanOut": 4
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:data-agent-frontend/src/main.ts",
+    "order": [
+      "file:data-agent-frontend/src/main.ts",
+      "file:data-agent-frontend/src/App.vue",
+      "file:data-agent-frontend/src/router/index.ts"
+    ],
+    "depthMap": {
+      "file:data-agent-frontend/src/main.ts": 0,
+      "file:data-agent-frontend/src/App.vue": 1,
+      "file:data-agent-frontend/src/router/index.ts": 1
+    },
+    "byDepth": {
+      "0": [
+        "file:data-agent-frontend/src/main.ts"
+      ],
+      "1": [
+        "file:data-agent-frontend/src/App.vue",
+        "file:data-agent-frontend/src/router/index.ts"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:DATA.md",
+        "name": "DATA.md",
+        "type": "document",
+        "summary": "Explains the BIRD-SQL source data, relational knowledge tables, pgvector storage, ingestion path, and metadata conventions used for retrieval."
+      },
+      {
+        "id": "document:DOCKER.md",
+        "name": "DOCKER.md",
+        "type": "document",
+        "summary": "Documents local PostgreSQL and pgvector startup, initialization, verification, connection details, and container troubleshooting."
+      },
+      {
+        "id": "document:INTERVIEW.md",
+        "name": "INTERVIEW.md",
+        "type": "document",
+        "summary": "Presents an architectural walkthrough of the project's orchestration, state management, fault handling, structured output, and sandbox execution decisions, together with a source-file index."
+      },
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Introduces the multi-agent analytics platform, its LangGraph and A2A architecture, technology stack, setup workflow, runtime experience, and repository layout."
+      },
+      {
+        "id": "document:data-agent-frontend/README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Documents the Vue/Vite setup, IDE support, development commands, type checking, linting, and production build workflow."
+      },
+      {
+        "id": "document:data-agent-py/README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Explains how to install, run, and validate the Python A2A skeleton, including agent-card discovery, JSON-RPC streaming, and the transition toward the full LangGraph implementation."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "service:data-agent-py/docker/python-sandbox/Dockerfile",
+        "name": "Dockerfile",
+        "type": "service",
+        "summary": "Builds the network-isolated Python analysis sandbox image with a slim Python 3.12 runtime and preinstalled pandas 2.x, NumPy, and SciPy."
+      },
+      {
+        "id": "service:docker-compose.yml",
+        "name": "docker-compose.yml",
+        "type": "service",
+        "summary": "Defines the local PostgreSQL container with pgvector, persistent storage, health checks, and first-start SQL initialization mounts."
+      },
+      {
+        "id": "service:docker-compose.yml:postgres",
+        "name": "postgres",
+        "type": "service",
+        "summary": "Runs the pgvector-enabled PostgreSQL 16 database on port 5432 and loads the vector and application schemas when its data volume is first initialized."
+      }
+    ],
+    "data": [
+      {
+        "id": "table:data-agent-py/data/bird/dev_gold_dump.sql:bird_dev_gold_queries",
+        "name": "BIRD dev gold queries",
+        "type": "table",
+        "summary": "Tab-separated gold SQL dump with 1,534 non-empty query records distributed across the 11 BIRD development databases, used as the reference SQL corpus for benchmark ingestion."
+      },
+      {
+        "id": "table:data-agent-py/app/db/database.sql:schema",
+        "name": "database.sql",
+        "type": "table",
+        "summary": "Defines the PostgreSQL schema and pgvector extension used for database metadata, glossary terms, historical questions, columns, and foreign-key relationships."
+      },
+      {
+        "id": "table:data-agent-py/app/db/init-pgvector.sql:vector-extension",
+        "name": "init-pgvector.sql",
+        "type": "table",
+        "summary": "Enables the PostgreSQL vector extension required by the project's embedding and semantic-retrieval storage."
+      },
+      {
+        "id": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+        "name": "glossary_knowledge",
+        "type": "table",
+        "summary": "Stores business terms, descriptions, synonyms, and their database scope for semantic recall."
+      },
+      {
+        "id": "table:data-agent-py/app/db/database.sql:question_knowledge",
+        "name": "question_knowledge",
+        "type": "table",
+        "summary": "Stores historical question-answer examples used as retrieval evidence for new analytical requests."
+      },
+      {
+        "id": "table:data-agent-py/app/db/database.sql:db_table",
+        "name": "db_table",
+        "type": "table",
+        "summary": "Stores metadata for business database tables, including names, descriptions, and database identifiers."
+      },
+      {
+        "id": "table:data-agent-py/app/db/database.sql:db_column",
+        "name": "db_column",
+        "type": "table",
+        "summary": "Stores column metadata and primary-key flags, linked to their owning table with a cascading foreign key."
+      },
+      {
+        "id": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+        "name": "db_foreign_key",
+        "type": "table",
+        "summary": "Records source-to-target relationships between columns to support cross-table relation inference."
+      }
+    ],
+    "config": [
+      {
+        "id": "config:test.json",
+        "name": "test.json",
+        "type": "config",
+        "summary": "Captures an example A2A JSON-RPC event stream, including task creation, graph-node artifacts, and an input-required status update."
+      },
+      {
+        "id": "config:data-agent-frontend/.oxlintrc.json",
+        "name": ".oxlintrc.json",
+        "type": "config",
+        "summary": "Configures Oxlint rules for Vue and TypeScript source files, including frontend-specific lint corrections."
+      },
+      {
+        "id": "config:data-agent-frontend/.prettierrc.json",
+        "name": ".prettierrc.json",
+        "type": "config",
+        "summary": "Defines Prettier formatting conventions for the Vue frontend and its TypeScript sources."
+      },
+      {
+        "id": "config:data-agent-frontend/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Defines frontend dependencies, Vite and type-check scripts, and the Node runtime range for the Vue analytics console."
+      },
+      {
+        "id": "config:data-agent-frontend/tsconfig.app.json",
+        "name": "tsconfig.app.json",
+        "type": "config",
+        "summary": "Configures TypeScript compilation for browser-facing Vue application sources."
+      },
+      {
+        "id": "config:data-agent-frontend/tsconfig.json",
+        "name": "tsconfig.json",
+        "type": "config",
+        "summary": "Coordinates the frontend application and Node-side TypeScript project references."
+      },
+      {
+        "id": "config:data-agent-frontend/tsconfig.node.json",
+        "name": "tsconfig.node.json",
+        "type": "config",
+        "summary": "Configures TypeScript for Vite and other Node-side frontend tooling."
+      },
+      {
+        "id": "config:data-agent-py/.env.example",
+        "name": ".env.example",
+        "type": "config",
+        "summary": "Documents the backend environment contract for the A2A service, PostgreSQL, DashScope models, embeddings, and the Dockerized Python execution sandbox."
+      },
+      {
+        "id": "config:data-agent-py/pyproject.toml",
+        "name": "pyproject.toml",
+        "type": "config",
+        "summary": "Defines the Python package metadata and runtime dependencies for the FastAPI, A2A, SQLAlchemy, PostgreSQL, DashScope, and LangGraph backend."
+      },
+      {
+        "id": "config:data-agent-py/data/bird/dev.json",
+        "name": "dev.json",
+        "type": "config",
+        "summary": "BIRD-SQL development benchmark containing 1,534 natural-language questions, evidence hints, gold SQL, database identifiers, and simple, moderate, or challenging difficulty labels across 11 databases."
+      },
+      {
+        "id": "config:data-agent-py/data/bird/dev_tables.json",
+        "name": "dev_tables.json",
+        "type": "config",
+        "summary": "Schema inventory for the 11 BIRD development databases, including original and human-readable table and column names, data types, primary keys, and foreign-key relationships."
+      },
+      {
+        "id": "config:data-agent-py/data/bird/dev_tied_append.json",
+        "name": "dev_tied_append.json",
+        "type": "config",
+        "summary": "Supplemental BIRD development questions selected to disambiguate tied benchmark cases across all 11 databases."
+      }
+    ]
+  },
+  "clusters": [],
+  "layers": {
+    "count": 10,
+    "list": [
+      {
+        "id": "layer:ui",
+        "name": "Vue Workflow Console",
+        "description": "Browser-facing pages, reusable workflow cards, graph visualization, state, routing, and client helpers for tracing the analytics pipeline."
+      },
+      {
+        "id": "layer:api",
+        "name": "API & A2A Interface",
+        "description": "FastAPI application entry points, A2A agent-card discovery, JSON-RPC transport, and streaming task execution."
+      },
+      {
+        "id": "layer:orchestration",
+        "name": "Agent Orchestration",
+        "description": "LangGraph state, conditional routing, supervisor dispatch, and the bounded execution loop that coordinates analysis work."
+      },
+      {
+        "id": "layer:workers",
+        "name": "Analysis Worker Nodes",
+        "description": "Specialized graph nodes for recall, feasibility, planning, human feedback, SQL, Python, and report generation."
+      },
+      {
+        "id": "layer:knowledge",
+        "name": "Knowledge & Language Services",
+        "description": "LLM clients, structured prompt orchestration, schema/domain models, embeddings, and pgvector-backed retrieval."
+      },
+      {
+        "id": "layer:data",
+        "name": "Data & Persistence",
+        "description": "PostgreSQL schema, pgvector initialization, repository and session code, business-database access, and BIRD dataset assets."
+      },
+      {
+        "id": "layer:prompts",
+        "name": "Prompt Templates",
+        "description": "Versioned prompt assets for intent recognition, evidence and schema recall, planning, SQL/Python generation, analysis, and reporting."
+      },
+      {
+        "id": "layer:runtime",
+        "name": "Execution & Ingestion",
+        "description": "Python sandbox execution, result models, dataset ingestion, protocol smoke tests, and architecture plotting utilities."
+      },
+      {
+        "id": "layer:config",
+        "name": "Configuration & Build",
+        "description": "Python and frontend manifests, TypeScript compiler projects, linting/formatting rules, environment examples, and shared fixtures."
+      },
+      {
+        "id": "layer:project-support",
+        "name": "Infrastructure & Documentation",
+        "description": "Container orchestration, the isolated sandbox image, architecture diagrams, setup guides, data documentation, and interview notes."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "file:data-agent-py/app/domain/schema.py": {
+      "name": "schema.py",
+      "type": "file",
+      "summary": "Defines the Pydantic schema snapshot shared by graph nodes and renders table, column, and foreign-key metadata into prompt text."
+    },
+    "file:data-agent-py/app/graph/nodes/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Package barrel that exposes all thirteen LangGraph node functions from one import surface."
+    },
+    "file:data-agent-py/app/graph/nodes/evidence_recall.py": {
+      "name": "evidence_recall.py",
+      "type": "file",
+      "summary": "Rewrites the latest user question, retrieves glossary and historical-question evidence from pgvector, and builds the evidence context for later planning."
+    },
+    "file:data-agent-py/app/graph/nodes/feasibility.py": {
+      "name": "feasibility.py",
+      "type": "file",
+      "summary": "Uses the rewritten question, recalled schema, and evidence to decide whether a request is a feasible data-analysis task."
+    },
+    "file:data-agent-py/app/graph/nodes/planner.py": {
+      "name": "planner.py",
+      "type": "file",
+      "summary": "Produces a structured draft execution plan that is presented for human review before the Supervisor dynamically dispatches work."
+    },
+    "file:data-agent-py/app/graph/nodes/python_analyze.py": {
+      "name": "python_analyze.py",
+      "type": "file",
+      "summary": "Turns successful Python execution output into a natural-language analysis and records the result for the final report."
+    },
+    "file:data-agent-py/app/graph/nodes/python_generator.py": {
+      "name": "python_generator.py",
+      "type": "file",
+      "summary": "Generates sandboxed Python analysis code from the current plan step, SQL result sample, schema, and sandbox limits."
+    },
+    "file:data-agent-py/app/graph/nodes/report_generator.py": {
+      "name": "report_generator.py",
+      "type": "file",
+      "summary": "Aggregates plan and execution data into the final Markdown report while filtering internal error and analysis keys."
+    },
+    "file:data-agent-py/app/graph/nodes/sql_generator.py": {
+      "name": "sql_generator.py",
+      "type": "file",
+      "summary": "Generates SQL for the current Supervisor step from natural-language instructions, schema context, and retrieved evidence."
+    },
+    "file:data-agent-py/app/graph/nodes/supervisor.py": {
+      "name": "supervisor.py",
+      "type": "file",
+      "summary": "Central dynamic dispatcher that reads execution history, chooses the next SQL, Python, report, or end node, and enforces a twelve-iteration circuit breaker."
+    },
+    "file:data-agent-py/app/graph/nodes/table_relation.py": {
+      "name": "table_relation.py",
+      "type": "file",
+      "summary": "Performs schema linking through adaptive score thresholds, foreign-key expansion, candidate rendering, and LLM-assisted final table selection."
+    },
+    "file:data-agent-py/app/llm/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Minimal package marker for the LLM integration layer."
+    },
+    "file:data-agent-py/app/llm/client.py": {
+      "name": "client.py",
+      "type": "file",
+      "summary": "Configures and calls the DashScope OpenAI-compatible chat model, supporting user, system, and combined messages with thinking disabled."
+    },
+    "file:data-agent-py/app/llm/dto.py": {
+      "name": "dto.py",
+      "type": "file",
+      "summary": "Defines Pydantic contracts for rewritten queries, tool parameters, execution plans, and Supervisor dispatch decisions."
+    },
+    "file:data-agent-py/app/llm/markdown.py": {
+      "name": "markdown.py",
+      "type": "file",
+      "summary": "Extracts fenced code content from model responses so generated SQL and Python can be executed without Markdown delimiters."
+    },
+    "file:data-agent-py/app/llm/prompts.py": {
+      "name": "prompts.py",
+      "type": "file",
+      "summary": "Loads cached `.st` prompt templates and renders escaped braces and placeholders for LLM calls."
+    },
+    "file:data-agent-py/app/llm/structured.py": {
+      "name": "structured.py",
+      "type": "file",
+      "summary": "Generates JSON-schema hints for prompts and robustly parses structured model output into Pydantic models."
+    },
+    "file:data-agent-py/app/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the Python application as an importable package."
+    },
+    "file:data-agent-py/app/a2a/agent_card.py": {
+      "name": "agent_card.py",
+      "type": "file",
+      "summary": "Builds the A2A agent card that advertises the service name, JSON-RPC interface, streaming capability, and SQL skill to clients."
+    },
+    "file:data-agent-py/app/db/business_db.py": {
+      "name": "business_db.py",
+      "type": "file",
+      "summary": "Resolves and opens BIRD SQLite business databases, separating queryable source data from PostgreSQL metadata."
+    },
+    "file:data-agent-py/app/db/knowledge_repo.py": {
+      "name": "knowledge_repo.py",
+      "type": "file",
+      "summary": "Retrieves complete historical question-answer records by vector metadata identifiers."
+    },
+    "file:data-agent-py/app/db/models.py": {
+      "name": "models.py",
+      "type": "file",
+      "summary": "Defines the SQLAlchemy models for tables, columns, foreign keys, glossaries, and historical questions used by the retrieval system."
+    },
+    "file:data-agent-py/app/db/schema_repo.py": {
+      "name": "schema_repo.py",
+      "type": "file",
+      "summary": "Queries database schemas with eager-loaded columns and foreign-key endpoints for table-relation reasoning and prompt construction."
+    },
+    "file:data-agent-py/app/db/session.py": {
+      "name": "session.py",
+      "type": "file",
+      "summary": "Creates the PostgreSQL engine, connection health settings, and shared SQLAlchemy session factory for metadata storage."
+    },
+    "file:data-agent-py/app/graph/nodes/scheme_recall.py": {
+      "name": "scheme_recall.py",
+      "type": "file",
+      "summary": "Provides the asynchronous schema-recall graph node that searches table and column knowledge by the rewritten query."
+    },
+    "file:data-agent-py/app/main.py": {
+      "name": "main.py",
+      "type": "file",
+      "summary": "Assembles the FastAPI application from the A2A agent card, graph executor, task store, and SDK-provided streaming routes."
+    },
+    "file:data-agent-py/app/retrieval/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the retrieval subsystem as an importable package."
+    },
+    "file:data-agent-py/app/retrieval/document_mapper.py": {
+      "name": "document_mapper.py",
+      "type": "file",
+      "summary": "Converts tables, columns, glossaries, and historical questions into vector documents with database and type metadata."
+    },
+    "file:data-agent-py/app/retrieval/embeddings.py": {
+      "name": "embeddings.py",
+      "type": "file",
+      "summary": "Wraps DashScope's OpenAI-compatible embedding API, lazily creates the client, and preserves embedding response order."
+    },
+    "file:data-agent-py/app/retrieval/vector_store.py": {
+      "name": "vector_store.py",
+      "type": "file",
+      "summary": "Creates and queries the PostgreSQL pgvector store, writing document embeddings and filtering similarity searches by database and vector type."
+    },
+    "file:data-agent-py/app/settings.py": {
+      "name": "settings.py",
+      "type": "file",
+      "summary": "Loads environment-driven application, PostgreSQL, model, sandbox, and BIRD dataset settings with runtime defaults."
+    },
+    "file:data-agent-py/scripts/ingest_bird.py": {
+      "name": "ingest_bird.py",
+      "type": "file",
+      "summary": "Idempotently imports BIRD schemas and historical knowledge into PostgreSQL, then batches and stores their embeddings in pgvector."
+    },
+    "file:data-agent-py/scripts/search_demo.py": {
+      "name": "search_demo.py",
+      "type": "file",
+      "summary": "Provides a command-line demonstration that searches tables, columns, glossaries, and historical questions for a natural-language query."
+    },
+    "file:data-agent-py/app/a2a/executor.py": {
+      "name": "executor.py",
+      "type": "file",
+      "summary": "Connects A2A request messages to the compiled LangGraph workflow, streams node results as artifacts, and resumes interrupted runs after human approval."
+    },
+    "file:data-agent-py/app/graph/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the graph package as an importable Python module."
+    },
+    "file:data-agent-py/app/graph/builder.py": {
+      "name": "builder.py",
+      "type": "file",
+      "summary": "Assembles the 13-node LangGraph workflow, including recall, planning, human review, and supervisor-driven execution loops."
+    },
+    "file:data-agent-py/app/graph/edges.py": {
+      "name": "edges.py",
+      "type": "file",
+      "summary": "Implements the three conditional routing functions that direct feasibility, human review, and supervisor decisions."
+    },
+    "file:data-agent-py/app/graph/node_names.py": {
+      "name": "node_names.py",
+      "type": "file",
+      "summary": "Defines the shared graph-node identifiers used by the backend and frontend component mapping."
+    },
+    "file:data-agent-py/app/graph/nodes/human_feedback.py": {
+      "name": "human_feedback.py",
+      "type": "file",
+      "summary": "Handles the workflow's human-review checkpoint by approving plans, sending rejected plans back for revision, or stopping after repeated rejection."
+    },
+    "file:data-agent-py/app/graph/state.py": {
+      "name": "state.py",
+      "type": "file",
+      "summary": "Defines the shared typed state used by all workflow nodes and the reducer that accumulates execution outputs across supervisor iterations."
+    },
+    "file:data-agent-py/scripts/dev.py": {
+      "name": "dev.py",
+      "type": "file",
+      "summary": "Provides command-line diagnostics for testing models, prompts, database connectivity, retrieval, individual graph nodes, node chains, and complete graph runs."
+    },
+    "file:data-agent-py/app/domain/python_result.py": {
+      "name": "python_result.py",
+      "type": "file",
+      "summary": "Defines the Pydantic result contract returned by the Python sandbox executor, carrying success state, standard output, and failure details."
+    },
+    "file:data-agent-py/app/graph/nodes/python_execute.py": {
+      "name": "python_execute.py",
+      "type": "file",
+      "summary": "Implements the graph node that passes generated Python and prior SQL rows to the sandbox, then records success or a structured execution error in agent state."
+    },
+    "file:data-agent-py/app/sandbox/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the sandbox package that isolates execution of model-generated Python code."
+    },
+    "file:data-agent-py/app/sandbox/python_executor.py": {
+      "name": "python_executor.py",
+      "type": "file",
+      "summary": "Runs generated Python in a restricted Docker container with network, CPU, memory, process, privilege, and filesystem limits, returning structured output without raising execution errors."
+    },
+    "file:data-agent-frontend/src/App.vue": {
+      "name": "App.vue",
+      "type": "file",
+      "summary": "Defines the frontend application shell and global visual system, rendering routed pages through a transition while applying the Material-derived theme for workflow cards and controls."
+    },
+    "file:data-agent-frontend/src/main.ts": {
+      "name": "main.ts",
+      "type": "file",
+      "summary": "Bootstraps the Vue application, installs Element Plus, Pinia, and the router, and registers the complete Element Plus icon set before mounting the root component."
+    },
+    "file:data-agent-frontend/src/router/index.ts": {
+      "name": "index.ts",
+      "type": "file",
+      "summary": "Configures browser-history routing between the landing page and the interactive workspace where agent workflow traces are displayed."
+    },
+    "file:data-agent-py/app/db/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the database package boundary for connection helpers and table models used by the backend."
+    },
+    "file:data-agent-py/app/domain/result_set.py": {
+      "name": "result_set.py",
+      "type": "file",
+      "summary": "Defines SQL execution result models and helpers that normalize cursor rows into frontend-ready tables and display specifications."
+    },
+    "file:data-agent-py/app/graph/nodes/sql_execute.py": {
+      "name": "sql_execute.py",
+      "type": "file",
+      "summary": "Implements the LangGraph SQL execution node that runs generated queries against BIRD SQLite databases and records results in the shared agent state."
+    },
+    "service:data-agent-py/docker/python-sandbox/Dockerfile": {
+      "name": "Dockerfile",
+      "type": "service",
+      "summary": "Builds the network-isolated Python analysis sandbox image with a slim Python 3.12 runtime and preinstalled pandas 2.x, NumPy, and SciPy."
+    },
+    "document:DATA.md": {
+      "name": "DATA.md",
+      "type": "document",
+      "summary": "Explains the BIRD-SQL source data, relational knowledge tables, pgvector storage, ingestion path, and metadata conventions used for retrieval."
+    },
+    "document:DOCKER.md": {
+      "name": "DOCKER.md",
+      "type": "document",
+      "summary": "Documents local PostgreSQL and pgvector startup, initialization, verification, connection details, and container troubleshooting."
+    },
+    "document:INTERVIEW.md": {
+      "name": "INTERVIEW.md",
+      "type": "document",
+      "summary": "Presents an architectural walkthrough of the project's orchestration, state management, fault handling, structured output, and sandbox execution decisions, together with a source-file index."
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Introduces the multi-agent analytics platform, its LangGraph and A2A architecture, technology stack, setup workflow, runtime experience, and repository layout."
+    },
+    "service:docker-compose.yml": {
+      "name": "docker-compose.yml",
+      "type": "service",
+      "summary": "Defines the local PostgreSQL container with pgvector, persistent storage, health checks, and first-start SQL initialization mounts."
+    },
+    "service:docker-compose.yml:postgres": {
+      "name": "postgres",
+      "type": "service",
+      "summary": "Runs the pgvector-enabled PostgreSQL 16 database on port 5432 and loads the vector and application schemas when its data volume is first initialized."
+    },
+    "config:test.json": {
+      "name": "test.json",
+      "type": "config",
+      "summary": "Captures an example A2A JSON-RPC event stream, including task creation, graph-node artifacts, and an input-required status update."
+    },
+    "config:data-agent-frontend/.oxlintrc.json": {
+      "name": ".oxlintrc.json",
+      "type": "config",
+      "summary": "Configures Oxlint rules for Vue and TypeScript source files, including frontend-specific lint corrections."
+    },
+    "config:data-agent-frontend/.prettierrc.json": {
+      "name": ".prettierrc.json",
+      "type": "config",
+      "summary": "Defines Prettier formatting conventions for the Vue frontend and its TypeScript sources."
+    },
+    "document:data-agent-frontend/README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Documents the Vue/Vite setup, IDE support, development commands, type checking, linting, and production build workflow."
+    },
+    "file:data-agent-frontend/index.html": {
+      "name": "index.html",
+      "type": "file",
+      "summary": "Provides the Vite HTML shell that loads the Vue application entry module."
+    },
+    "config:data-agent-frontend/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Defines frontend dependencies, Vite and type-check scripts, and the Node runtime range for the Vue analytics console."
+    },
+    "config:data-agent-frontend/tsconfig.app.json": {
+      "name": "tsconfig.app.json",
+      "type": "config",
+      "summary": "Configures TypeScript compilation for browser-facing Vue application sources."
+    },
+    "config:data-agent-frontend/tsconfig.json": {
+      "name": "tsconfig.json",
+      "type": "config",
+      "summary": "Coordinates the frontend application and Node-side TypeScript project references."
+    },
+    "config:data-agent-frontend/tsconfig.node.json": {
+      "name": "tsconfig.node.json",
+      "type": "config",
+      "summary": "Configures TypeScript for Vite and other Node-side frontend tooling."
+    },
+    "config:data-agent-py/.env.example": {
+      "name": ".env.example",
+      "type": "config",
+      "summary": "Documents the backend environment contract for the A2A service, PostgreSQL, DashScope models, embeddings, and the Dockerized Python execution sandbox."
+    },
+    "document:data-agent-py/README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Explains how to install, run, and validate the Python A2A skeleton, including agent-card discovery, JSON-RPC streaming, and the transition toward the full LangGraph implementation."
+    },
+    "config:data-agent-py/pyproject.toml": {
+      "name": "pyproject.toml",
+      "type": "config",
+      "summary": "Defines the Python package metadata and runtime dependencies for the FastAPI, A2A, SQLAlchemy, PostgreSQL, DashScope, and LangGraph backend."
+    },
+    "config:data-agent-py/data/bird/dev.json": {
+      "name": "dev.json",
+      "type": "config",
+      "summary": "BIRD-SQL development benchmark containing 1,534 natural-language questions, evidence hints, gold SQL, database identifiers, and simple, moderate, or challenging difficulty labels across 11 databases."
+    },
+    "table:data-agent-py/data/bird/dev_gold_dump.sql:bird_dev_gold_queries": {
+      "name": "BIRD dev gold queries",
+      "type": "table",
+      "summary": "Tab-separated gold SQL dump with 1,534 non-empty query records distributed across the 11 BIRD development databases, used as the reference SQL corpus for benchmark ingestion."
+    },
+    "config:data-agent-py/data/bird/dev_tables.json": {
+      "name": "dev_tables.json",
+      "type": "config",
+      "summary": "Schema inventory for the 11 BIRD development databases, including original and human-readable table and column names, data types, primary keys, and foreign-key relationships."
+    },
+    "config:data-agent-py/data/bird/dev_tied_append.json": {
+      "name": "dev_tied_append.json",
+      "type": "config",
+      "summary": "Supplemental BIRD development questions selected to disambiguate tied benchmark cases across all 11 databases."
+    },
+    "file:A2A整体调用链.drawio": {
+      "name": "A2A整体调用链.drawio",
+      "type": "file",
+      "summary": "Architecture diagram that traces an A2A request from the frontend client through the Graph Agent executor and state graph to streamed responses."
+    },
+    "file:data-agent-frontend/.gitattributes": {
+      "name": ".gitattributes",
+      "type": "file",
+      "summary": "Repository attribute override that enables automatic text normalization and LF line endings for the frontend subtree."
+    },
+    "file:data-agent-frontend/env.d.ts": {
+      "name": "env.d.ts",
+      "type": "file",
+      "summary": "TypeScript declaration shim that exposes Vite client environment types to the frontend compiler."
+    },
+    "file:data-agent-frontend/eslint.config.ts": {
+      "name": "eslint.config.ts",
+      "type": "file",
+      "summary": "Frontend lint configuration combining Vue TypeScript rules, Oxlint integration, and Prettier compatibility while ignoring generated build directories."
+    },
+    "file:data-agent-frontend/scripts/generate-api.js": {
+      "name": "generate-api.js",
+      "type": "file",
+      "summary": "Build helper that downloads generated TypeScript API sources, extracts the archive, and rewrites readonly wrappers for frontend consumption."
+    },
+    "file:data-agent-frontend/src/components/evidence-recall-node-card.vue": {
+      "name": "evidence-recall-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that presents rewritten queries, retrieved evidence, and run status for the evidence recall node."
+    },
+    "file:data-agent-frontend/src/components/feasibility-assessment-node-card.vue": {
+      "name": "feasibility-assessment-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that renders the feasibility assessment result and completion state from shared graph data."
+    },
+    "file:data-agent-frontend/src/components/human-feedback-node-card.vue": {
+      "name": "human-feedback-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that displays human approval, reviewer feedback, and the selected next graph node."
+    },
+    "file:data-agent-frontend/src/components/markdown-message.vue": {
+      "name": "markdown-message.vue",
+      "type": "file",
+      "summary": "Reusable Markdown renderer for streamed assistant messages and generated analytical reports."
+    },
+    "file:data-agent-frontend/src/components/planner-node-card.vue": {
+      "name": "planner-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that parses and presents the planner's reasoning and ordered execution plan."
+    },
+    "file:data-agent-frontend/src/components/python-analysis-node-card.vue": {
+      "name": "python-analysis-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that extracts and renders Python analysis outputs from the execution payload."
+    },
+    "file:data-agent-frontend/src/components/python-execution-node-card.vue": {
+      "name": "python-execution-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that displays Python sandbox execution results and completion status."
+    },
+    "file:data-agent-frontend/src/components/python-generation-node-card.vue": {
+      "name": "python-generation-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that renders generated Python code from the graph execution state."
+    },
+    "file:data-agent-frontend/src/components/report-generation-node-card.vue": {
+      "name": "report-generation-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that renders the final Markdown report and offers it as a downloadable file."
+    },
+    "file:data-agent-frontend/src/components/scheme-recall-node-card.vue": {
+      "name": "scheme-recall-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that summarizes retrieved table and column schema documents with relevance scores."
+    },
+    "file:data-agent-frontend/src/components/sql-execution-node-card.vue": {
+      "name": "sql-execution-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that parses SQL execution responses and renders result columns, rows, and errors."
+    },
+    "file:data-agent-frontend/src/components/sql-generation-node-card.vue": {
+      "name": "sql-generation-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that presents SQL generated by the SQL sub-agent from current execution state."
+    },
+    "file:data-agent-frontend/src/components/supervisor-trace-card.vue": {
+      "name": "supervisor-trace-card.vue",
+      "type": "file",
+      "summary": "Detailed workflow card that visualizes supervisor routing rounds, sub-agent dispatches, and execution trace state."
+    },
+    "file:data-agent-frontend/src/components/table-relation-node-card.vue": {
+      "name": "table-relation-node-card.vue",
+      "type": "file",
+      "summary": "Workflow card that renders inferred database tables and foreign-key relationships returned by schema retrieval."
+    },
+    "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts": {
+      "name": "data-agent-graph-spec.ts",
+      "type": "file",
+      "summary": "Shared frontend contract defining graph node names, display order, stream events, metadata keys, and state output fields."
+    },
+    "file:data-agent-frontend/src/stores/counter.ts": {
+      "name": "counter.ts",
+      "type": "file",
+      "summary": "Minimal Pinia example store that demonstrates state, computed derived values, and an action."
+    },
+    "file:data-agent-frontend/src/utils/api-instance.ts": {
+      "name": "api-instance.ts",
+      "type": "file",
+      "summary": "Small API utility that retrieves the backend's A2A agent card through the shared request client."
+    },
+    "file:data-agent-frontend/src/utils/request.ts": {
+      "name": "request.ts",
+      "type": "file",
+      "summary": "Axios instance with request and response interceptors configured for frontend API calls."
+    },
+    "file:data-agent-frontend/src/views/HomePage.vue": {
+      "name": "HomePage.vue",
+      "type": "file",
+      "summary": "Landing page that explains the four agent workflow stages and animates the system DAG before users enter the workspace."
+    },
+    "file:data-agent-frontend/src/views/WorkspacePage.vue": {
+      "name": "WorkspacePage.vue",
+      "type": "file",
+      "summary": "Primary analysis workspace that streams A2A events, deduplicates graph steps, renders node-specific cards, and manages multi-turn human feedback."
+    },
+    "file:data-agent-frontend/vite.config.ts": {
+      "name": "vite.config.ts",
+      "type": "file",
+      "summary": "Configures the Vue application build, local development server, source alias, and API proxy to the Python backend on port 9933."
+    },
+    "file:data-agent-py/app/a2a/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the A2A package boundary for the agent card and protocol executor modules."
+    },
+    "table:data-agent-py/app/db/database.sql:schema": {
+      "name": "database.sql",
+      "type": "table",
+      "summary": "Defines the PostgreSQL schema and pgvector extension used for database metadata, glossary terms, historical questions, columns, and foreign-key relationships."
+    },
+    "table:data-agent-py/app/db/init-pgvector.sql:vector-extension": {
+      "name": "init-pgvector.sql",
+      "type": "table",
+      "summary": "Enables the PostgreSQL vector extension required by the project's embedding and semantic-retrieval storage."
+    },
+    "file:data-agent-py/app/domain/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Documents the domain-model package and distinguishes business concepts from persistence models and LLM DTOs."
+    },
+    "file:data-agent-py/app/prompts/agent-knowledge.st": {
+      "name": "agent-knowledge.st",
+      "type": "file",
+      "summary": "Prompt fragment that supplies retrieved domain facts and business rules as grounding evidence for agent decisions."
+    },
+    "file:data-agent-py/app/prompts/business-knowledge.st": {
+      "name": "business-knowledge.st",
+      "type": "file",
+      "summary": "Prompt fragment that supplies glossary definitions for mapping user language to standardized business terms."
+    },
+    "file:data-agent-py/app/prompts/data-view-analyze.st": {
+      "name": "data-view-analyze.st",
+      "type": "file",
+      "summary": "Prompt instructions for selecting an appropriate visualization type and producing a structured chart specification from sample data."
+    },
+    "file:data-agent-py/app/prompts/evidence-query-rewrite.st": {
+      "name": "evidence-query-rewrite.st",
+      "type": "file",
+      "summary": "Prompt for resolving conversational references and rewriting a user question into a self-contained semantic-search query."
+    },
+    "file:data-agent-py/app/prompts/feasibility-assessment.st": {
+      "name": "feasibility-assessment.st",
+      "type": "file",
+      "summary": "Prompt for deciding whether a normalized question can be answered with recalled schema and evidence or requires clarification."
+    },
+    "file:data-agent-py/app/prompts/intent-recognition.st": {
+      "name": "intent-recognition.st",
+      "type": "file",
+      "summary": "Prompt for conservatively classifying input as small talk or a potentially valid data-analysis request."
+    },
+    "file:data-agent-py/app/prompts/mix-selector.st": {
+      "name": "mix-selector.st",
+      "type": "file",
+      "summary": "Prompt for identifying database tables that are relevant to a user question while excluding unrelated tables."
+    },
+    "file:data-agent-py/app/prompts/new-sql-generate.st": {
+      "name": "new-sql-generate.st",
+      "type": "file",
+      "summary": "Prompt for generating one SQL statement for the current plan step from the authoritative schema, evidence, and original question."
+    },
+    "file:data-agent-py/app/prompts/planner.st": {
+      "name": "planner.st",
+      "type": "file",
+      "summary": "Prompt for producing a strict JSON execution plan, honoring user feedback and selecting SQL or Python tools for each step."
+    },
+    "file:data-agent-py/app/prompts/python-analyze.st": {
+      "name": "python-analyze.st",
+      "type": "file",
+      "summary": "Prompt for converting a Python execution result into a concise, evidence-based narrative analysis for the original question."
+    },
+    "file:data-agent-py/app/prompts/python-generator.st": {
+      "name": "python-generator.st",
+      "type": "file",
+      "summary": "Prompt for generating a runnable stateless Python analysis script that reads JSON from stdin and emits JSON to stdout."
+    },
+    "file:data-agent-py/app/prompts/query-enhancement.st": {
+      "name": "query-enhancement.st",
+      "type": "file",
+      "summary": "Prompt for clarifying, normalizing, and expanding a user query with resolved time references and business terminology."
+    },
+    "file:data-agent-py/app/prompts/report-generator-plain.st": {
+      "name": "report-generator-plain.st",
+      "type": "file",
+      "summary": "Prompt for producing a structured Markdown report, including embedded ECharts JSON blocks for visualizations."
+    },
+    "file:data-agent-py/app/prompts/semantic-consistency.st": {
+      "name": "semantic-consistency.st",
+      "type": "file",
+      "summary": "Prompt for auditing generated SQL against the current execution instruction and database schema."
+    },
+    "file:data-agent-py/app/prompts/semantic-model.st": {
+      "name": "semantic-model.st",
+      "type": "file",
+      "summary": "Prompt fragment that defines how business fields, synonyms, descriptions, and physical database columns are mapped."
+    },
+    "file:data-agent-py/app/prompts/sql-error-fixer.st": {
+      "name": "sql-error-fixer.st",
+      "type": "file",
+      "summary": "Prompt for diagnosing a failed SQL query and repairing syntax, identifiers, or dialect usage without changing the task."
+    },
+    "file:data-agent-py/scripts/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Marks the one-off database, data-ingestion, and protocol testing scripts as a Python package."
+    },
+    "file:data-agent-py/scripts/a2a_hitl_test.py": {
+      "name": "a2a_hitl_test.py",
+      "type": "file",
+      "summary": "End-to-end A2A test that verifies human-in-the-loop interruption, task resumption, rejection feedback, and final completion."
+    },
+    "file:data-agent-py/scripts/a2a_test.py": {
+      "name": "a2a_test.py",
+      "type": "file",
+      "summary": "Command-line end-to-end test that sends a natural-language request through the JSON-RPC and server-sent-events A2A transport."
+    },
+    "file:figures/framework/plot_agent_architecture.py": {
+      "name": "plot_agent_architecture.py",
+      "type": "file",
+      "summary": "Generates publication-quality diagrams of the LangGraph workflow and the Supervisor-led multi-agent architecture."
+    },
+    "table:data-agent-py/app/db/database.sql:glossary_knowledge": {
+      "name": "glossary_knowledge",
+      "type": "table",
+      "summary": "Stores business terms, descriptions, synonyms, and their database scope for semantic recall."
+    },
+    "table:data-agent-py/app/db/database.sql:question_knowledge": {
+      "name": "question_knowledge",
+      "type": "table",
+      "summary": "Stores historical question-answer examples used as retrieval evidence for new analytical requests."
+    },
+    "table:data-agent-py/app/db/database.sql:db_table": {
+      "name": "db_table",
+      "type": "table",
+      "summary": "Stores metadata for business database tables, including names, descriptions, and database identifiers."
+    },
+    "table:data-agent-py/app/db/database.sql:db_column": {
+      "name": "db_column",
+      "type": "table",
+      "summary": "Stores column metadata and primary-key flags, linked to their owning table with a cascading foreign key."
+    },
+    "table:data-agent-py/app/db/database.sql:db_foreign_key": {
+      "name": "db_foreign_key",
+      "type": "table",
+      "summary": "Records source-to-target relationships between columns to support cross-table relation inference."
+    }
+  },
+  "totalNodes": 129,
+  "totalEdges": 254
+}

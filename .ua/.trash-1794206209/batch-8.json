@@ -1,0 +1,281 @@
+{
+  "nodes": [
+    {
+      "id": "document:DATA.md",
+      "type": "document",
+      "name": "DATA.md",
+      "filePath": "DATA.md",
+      "summary": "Explains the BIRD-SQL source data, relational knowledge tables, pgvector storage, ingestion path, and metadata conventions used for retrieval.",
+      "tags": ["documentation", "database", "data-pipeline", "vector-search"],
+      "complexity": "complex",
+      "languageNotes": "The guide connects raw benchmark records to normalized schema, glossary, question, and embedding records."
+    },
+    {
+      "id": "document:DOCKER.md",
+      "type": "document",
+      "name": "DOCKER.md",
+      "filePath": "DOCKER.md",
+      "summary": "Documents local PostgreSQL and pgvector startup, initialization, verification, connection details, and container troubleshooting.",
+      "tags": ["documentation", "docker", "database", "operations"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:INTERVIEW.md",
+      "type": "document",
+      "name": "INTERVIEW.md",
+      "filePath": "INTERVIEW.md",
+      "summary": "Presents an architectural walkthrough of the project's orchestration, state management, fault handling, structured output, and sandbox execution decisions, together with a source-file index.",
+      "tags": ["documentation", "architecture", "interview-guide", "design-rationale"],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Introduces the multi-agent analytics platform, its LangGraph and A2A architecture, technology stack, setup workflow, runtime experience, and repository layout.",
+      "tags": ["documentation", "entry-point", "overview", "setup"],
+      "complexity": "complex"
+    },
+    {
+      "id": "service:docker-compose.yml",
+      "type": "service",
+      "name": "docker-compose.yml",
+      "filePath": "docker-compose.yml",
+      "summary": "Defines the local PostgreSQL container with pgvector, persistent storage, health checks, and first-start SQL initialization mounts.",
+      "tags": ["containerization", "orchestration", "database", "infrastructure"],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:docker-compose.yml:postgres",
+      "type": "service",
+      "name": "postgres",
+      "filePath": "docker-compose.yml",
+      "summary": "Runs the pgvector-enabled PostgreSQL 16 database on port 5432 and loads the vector and application schemas when its data volume is first initialized.",
+      "tags": ["database", "pgvector", "containerization", "health-check"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:test.json",
+      "type": "config",
+      "name": "test.json",
+      "filePath": "test.json",
+      "summary": "Captures an example A2A JSON-RPC event stream, including task creation, graph-node artifacts, and an input-required status update.",
+      "tags": ["a2a", "streaming", "test-fixture", "json-rpc"],
+      "complexity": "moderate",
+      "languageNotes": "The file contains multiple server-sent-event style data blocks and is intentionally not a single valid JSON document."
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:README.md",
+      "target": "document:DATA.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "document:DOCKER.md",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:data-agent-py/app/graph/builder.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "service:docker-compose.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "file:data-agent-py/scripts/ingest_bird.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DATA.md",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DOCKER.md",
+      "target": "service:docker-compose.yml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:DOCKER.md",
+      "target": "config:data-agent-py/.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/builder.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/nodes/planner.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/edges.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/llm/structured.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:INTERVIEW.md",
+      "target": "file:data-agent-py/app/sandbox/python_executor.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "service:docker-compose.yml:postgres",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:db_table",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:db_column",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml:postgres",
+      "target": "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:test.json",
+      "target": "file:data-agent-py/app/a2a/executor.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

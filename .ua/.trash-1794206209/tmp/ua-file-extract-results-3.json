@@ -1,0 +1,1777 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "data-agent-py/app/a2a/executor.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 214,
+      "nonEmptyLines": 184,
+      "functions": [
+        {
+          "name": "_summarize",
+          "startLine": 165,
+          "endLine": 185,
+          "params": [
+            "update"
+          ]
+        },
+        {
+          "name": "_node_output_text",
+          "startLine": 188,
+          "endLine": 194,
+          "params": [
+            "node_name",
+            "update"
+          ]
+        },
+        {
+          "name": "_metadata_to_dict",
+          "startLine": 197,
+          "endLine": 214,
+          "params": [
+            "metadata"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "GraphAgentExecutor",
+          "startLine": 38,
+          "endLine": 162,
+          "methods": [
+            "__init__",
+            "execute",
+            "cancel"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GraphAgentExecutor",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "_summarize",
+          "line": 165,
+          "isDefault": false
+        },
+        {
+          "name": "_node_output_text",
+          "line": 188,
+          "isDefault": false
+        },
+        {
+          "name": "_metadata_to_dict",
+          "line": 197,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "compile_graph",
+          "lineNumber": 43
+        },
+        {
+          "caller": "execute",
+          "callee": "event_queue.enqueue_event",
+          "lineNumber": 57
+        },
+        {
+          "caller": "execute",
+          "callee": "Task",
+          "lineNumber": 58
+        },
+        {
+          "caller": "execute",
+          "callee": "TaskStatus",
+          "lineNumber": 61
+        },
+        {
+          "caller": "execute",
+          "callee": "TaskUpdater",
+          "lineNumber": 66
+        },
+        {
+          "caller": "execute",
+          "callee": "updater.submit",
+          "lineNumber": 67
+        },
+        {
+          "caller": "execute",
+          "callee": "updater.start_work",
+          "lineNumber": 68
+        },
+        {
+          "caller": "execute",
+          "callee": "context.get_user_input",
+          "lineNumber": 71
+        },
+        {
+          "caller": "execute",
+          "callee": "_metadata_to_dict",
+          "lineNumber": 78
+        },
+        {
+          "caller": "execute",
+          "callee": "metadata.get",
+          "lineNumber": 79
+        },
+        {
+          "caller": "execute",
+          "callee": "logger.info",
+          "lineNumber": 80
+        },
+        {
+          "caller": "execute",
+          "callee": "bool",
+          "lineNumber": 95
+        },
+        {
+          "caller": "execute",
+          "callee": "metadata.get",
+          "lineNumber": 95
+        },
+        {
+          "caller": "execute",
+          "callee": "str",
+          "lineNumber": 96
+        },
+        {
+          "caller": "execute",
+          "callee": "metadata.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "execute",
+          "callee": "print",
+          "lineNumber": 97
+        },
+        {
+          "caller": "execute",
+          "callee": "self.graph.aupdate_state",
+          "lineNumber": 101
+        },
+        {
+          "caller": "execute",
+          "callee": "self.graph.astream",
+          "lineNumber": 119
+        },
+        {
+          "caller": "execute",
+          "callee": "chunk.items",
+          "lineNumber": 122
+        },
+        {
+          "caller": "execute",
+          "callee": "updater.add_artifact",
+          "lineNumber": 128
+        },
+        {
+          "caller": "execute",
+          "callee": "Part",
+          "lineNumber": 129
+        },
+        {
+          "caller": "execute",
+          "callee": "_node_output_text",
+          "lineNumber": 129
+        },
+        {
+          "caller": "execute",
+          "callee": "logger.exception",
+          "lineNumber": 135
+        },
+        {
+          "caller": "execute",
+          "callee": "updater.failed",
+          "lineNumber": 137
+        },
+        {
+          "caller": "execute",
+          "callee": "self.graph.aget_state",
+          "lineNumber": 144
+        },
+        {
+          "caller": "execute",
+          "callee": "print",
+          "lineNumber": 146
+        },
+        {
+          "caller": "execute",
+          "callee": "updater.requires_input",
+          "lineNumber": 148
+        },
+        {
+          "caller": "execute",
+          "callee": "updater.add_artifact",
+          "lineNumber": 153
+        },
+        {
+          "caller": "execute",
+          "callee": "Part",
+          "lineNumber": 154
+        },
+        {
+          "caller": "execute",
+          "callee": "updater.complete",
+          "lineNumber": 157
+        },
+        {
+          "caller": "cancel",
+          "callee": "logger.warning",
+          "lineNumber": 161
+        },
+        {
+          "caller": "cancel",
+          "callee": "UnsupportedOperationError",
+          "lineNumber": 162
+        },
+        {
+          "caller": "_summarize",
+          "callee": "update.items",
+          "lineNumber": 173
+        },
+        {
+          "caller": "_summarize",
+          "callee": "isinstance",
+          "lineNumber": 179
+        },
+        {
+          "caller": "_summarize",
+          "callee": "json.dumps",
+          "lineNumber": 180
+        },
+        {
+          "caller": "_summarize",
+          "callee": "len",
+          "lineNumber": 182
+        },
+        {
+          "caller": "_summarize",
+          "callee": "lines.append",
+          "lineNumber": 184
+        },
+        {
+          "caller": "_summarize",
+          "callee": "\"\\n\".join",
+          "lineNumber": 185
+        },
+        {
+          "caller": "_node_output_text",
+          "callee": "update.get",
+          "lineNumber": 191
+        },
+        {
+          "caller": "_node_output_text",
+          "callee": "str",
+          "lineNumber": 193
+        },
+        {
+          "caller": "_node_output_text",
+          "callee": "_summarize",
+          "lineNumber": 194
+        },
+        {
+          "caller": "_metadata_to_dict",
+          "callee": "isinstance",
+          "lineNumber": 208
+        },
+        {
+          "caller": "_metadata_to_dict",
+          "callee": "json_format.MessageToDict",
+          "lineNumber": 211
+        },
+        {
+          "caller": "_metadata_to_dict",
+          "callee": "logger.warning",
+          "lineNumber": 213
+        },
+        {
+          "caller": "_metadata_to_dict",
+          "callee": "type",
+          "lineNumber": 213
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/builder.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 148,
+      "nonEmptyLines": 123,
+      "functions": [
+        {
+          "name": "build_graph",
+          "startLine": 46,
+          "endLine": 117,
+          "params": []
+        },
+        {
+          "name": "compile_graph",
+          "startLine": 124,
+          "endLine": 148,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "build_graph",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "compile_graph",
+          "line": 124,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "build_graph",
+          "callee": "StateGraph",
+          "lineNumber": 48
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 51
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 52
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 53
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 54
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 55
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 57
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 58
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 59
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 60
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 61
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 63
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 64
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_node",
+          "lineNumber": 65
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 68
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 69
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 70
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 71
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_conditional_edges",
+          "lineNumber": 74
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 84
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_conditional_edges",
+          "lineNumber": 87
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_conditional_edges",
+          "lineNumber": 98
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 110
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 111
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 112
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 113
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 114
+        },
+        {
+          "caller": "build_graph",
+          "callee": "graph.add_edge",
+          "lineNumber": 115
+        },
+        {
+          "caller": "compile_graph",
+          "callee": "build_graph().compile",
+          "lineNumber": 145
+        },
+        {
+          "caller": "compile_graph",
+          "callee": "build_graph",
+          "lineNumber": 145
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/edges.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 32,
+      "functions": [
+        {
+          "name": "feasibility_edge",
+          "startLine": 19,
+          "endLine": 28,
+          "params": [
+            "state"
+          ]
+        },
+        {
+          "name": "human_feedback_edge",
+          "startLine": 31,
+          "endLine": 37,
+          "params": [
+            "state"
+          ]
+        },
+        {
+          "name": "supervisor_edge",
+          "startLine": 40,
+          "endLine": 45,
+          "params": [
+            "state"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "feasibility_edge",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "human_feedback_edge",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "supervisor_edge",
+          "line": 40,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "feasibility_edge",
+          "callee": "state.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "human_feedback_edge",
+          "callee": "state.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "supervisor_edge",
+          "callee": "state.get",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/node_names.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 48,
+      "classes": [
+        {
+          "name": "GraphNode",
+          "startLine": 11,
+          "endLine": 39,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "GraphNode",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/human_feedback.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 39,
+      "functions": [
+        {
+          "name": "human_feedback_node",
+          "startLine": 27,
+          "endLine": 51,
+          "params": [
+            "state"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "human_feedback_node",
+          "line": 27,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "human_feedback_node",
+          "callee": "state.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "human_feedback_node",
+          "callee": "print",
+          "lineNumber": 32
+        },
+        {
+          "caller": "human_feedback_node",
+          "callee": "state.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "human_feedback_node",
+          "callee": "print",
+          "lineNumber": 39
+        },
+        {
+          "caller": "human_feedback_node",
+          "callee": "state.get",
+          "lineNumber": 43
+        },
+        {
+          "caller": "human_feedback_node",
+          "callee": "print",
+          "lineNumber": 44
+        },
+        {
+          "caller": "human_feedback_node",
+          "callee": "print",
+          "lineNumber": 46
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/state.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 126,
+      "nonEmptyLines": 99,
+      "functions": [
+        {
+          "name": "merge_dict",
+          "startLine": 62,
+          "endLine": 82,
+          "params": [
+            "old",
+            "new"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "StateKey",
+          "startLine": 20,
+          "endLine": 59,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AgentState",
+          "startLine": 85,
+          "endLine": 126,
+          "methods": [],
+          "properties": [
+            "input",
+            "databaseId",
+            "MULTI_TURN_CONTEXT",
+            "REWRITE_QUERY",
+            "EVIDENCE",
+            "TABLE_SCHEME",
+            "COLUMN_SCHEME",
+            "TABLE_RELATION_OUTPUT",
+            "PLANNER_NODE_OUTPUT",
+            "PLAN_VALIDATION_ERROR",
+            "PLAN_VALIDATION_STATUS",
+            "PLAN_REPAIR_COUNT",
+            "PLAN_NEXT_NODE",
+            "PLAN_CURRENT_STEP",
+            "SUPERVISOR_ITERATION",
+            "PLAN_EXECUTE_NODE_OUTPUT",
+            "confirmationApproved",
+            "confirmationFeedback",
+            "HUMAN_NEXT_NODE",
+            "FEASIBILITY_ASSESSMENT_NODE_OUTPUT",
+            "SQL_GENERATE_OUTPUT",
+            "SQL_EXECUTE_OUTPUT",
+            "PYTHON_GENERATE_NODE_OUTPUT",
+            "PYTHON_EXECUTE_NODE_OUTPUT",
+            "REPORT_GENERATOR_NODE_OUTPUT"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "StateKey",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "merge_dict",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "AgentState",
+          "line": 85,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "data-agent-py/scripts/dev.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 377,
+      "nonEmptyLines": 307,
+      "functions": [
+        {
+          "name": "build_default_state",
+          "startLine": 26,
+          "endLine": 39,
+          "params": []
+        },
+        {
+          "name": "cmd_chat",
+          "startLine": 42,
+          "endLine": 48,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "cmd_prompt",
+          "startLine": 51,
+          "endLine": 63,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "cmd_nodes",
+          "startLine": 66,
+          "endLine": 69,
+          "params": [
+            "_args"
+          ]
+        },
+        {
+          "name": "cmd_doctor",
+          "startLine": 72,
+          "endLine": 109,
+          "params": [
+            "_args"
+          ]
+        },
+        {
+          "name": "cmd_schema",
+          "startLine": 112,
+          "endLine": 165,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "cmd_node",
+          "startLine": 168,
+          "endLine": 190,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "cmd_chain",
+          "startLine": 193,
+          "endLine": 248,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "cmd_graph",
+          "startLine": 251,
+          "endLine": 329,
+          "params": [
+            "args"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 332,
+          "endLine": 373,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "build_default_state",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "cmd_chat",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "cmd_prompt",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "cmd_nodes",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "cmd_doctor",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "cmd_schema",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "cmd_node",
+          "line": 168,
+          "isDefault": false
+        },
+        {
+          "name": "cmd_chain",
+          "line": 193,
+          "isDefault": false
+        },
+        {
+          "name": "cmd_graph",
+          "line": 251,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 332,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "cmd_chat",
+          "callee": "print",
+          "lineNumber": 46
+        },
+        {
+          "caller": "cmd_chat",
+          "callee": "client.chat",
+          "lineNumber": 47
+        },
+        {
+          "caller": "cmd_chat",
+          "callee": "print",
+          "lineNumber": 48
+        },
+        {
+          "caller": "cmd_prompt",
+          "callee": "pair.split",
+          "lineNumber": 58
+        },
+        {
+          "caller": "cmd_prompt",
+          "callee": "prompts.render",
+          "lineNumber": 61
+        },
+        {
+          "caller": "cmd_prompt",
+          "callee": "print",
+          "lineNumber": 62
+        },
+        {
+          "caller": "cmd_prompt",
+          "callee": "len",
+          "lineNumber": 62
+        },
+        {
+          "caller": "cmd_prompt",
+          "callee": "print",
+          "lineNumber": 63
+        },
+        {
+          "caller": "cmd_nodes",
+          "callee": "print",
+          "lineNumber": 67
+        },
+        {
+          "caller": "cmd_nodes",
+          "callee": "sorted",
+          "lineNumber": 68
+        },
+        {
+          "caller": "cmd_nodes",
+          "callee": "print",
+          "lineNumber": 69
+        },
+        {
+          "caller": "cmd_nodes",
+          "callee": "name.removesuffix",
+          "lineNumber": 69
+        },
+        {
+          "caller": "step",
+          "callee": "print",
+          "lineNumber": 83
+        },
+        {
+          "caller": "step",
+          "callee": "time.time",
+          "lineNumber": 84
+        },
+        {
+          "caller": "step",
+          "callee": "fn",
+          "lineNumber": 86
+        },
+        {
+          "caller": "step",
+          "callee": "print",
+          "lineNumber": 87
+        },
+        {
+          "caller": "step",
+          "callee": "time.time",
+          "lineNumber": 87
+        },
+        {
+          "caller": "step",
+          "callee": "print",
+          "lineNumber": 89
+        },
+        {
+          "caller": "step",
+          "callee": "time.time",
+          "lineNumber": 89
+        },
+        {
+          "caller": "step",
+          "callee": "type",
+          "lineNumber": 90
+        },
+        {
+          "caller": "cmd_doctor",
+          "callee": "step",
+          "lineNumber": 92
+        },
+        {
+          "caller": "ping_db",
+          "callee": "engine.connect",
+          "lineNumber": 96
+        },
+        {
+          "caller": "ping_db",
+          "callee": "conn.execute(sql_text(\"SELECT 1\")).scalar_one",
+          "lineNumber": 97
+        },
+        {
+          "caller": "ping_db",
+          "callee": "conn.execute",
+          "lineNumber": 97
+        },
+        {
+          "caller": "ping_db",
+          "callee": "sql_text",
+          "lineNumber": 97
+        },
+        {
+          "caller": "cmd_doctor",
+          "callee": "step",
+          "lineNumber": 99
+        },
+        {
+          "caller": "cmd_doctor",
+          "callee": "step",
+          "lineNumber": 100
+        },
+        {
+          "caller": "cmd_doctor",
+          "callee": "step",
+          "lineNumber": 101
+        },
+        {
+          "caller": "cmd_doctor",
+          "callee": "len",
+          "lineNumber": 101
+        },
+        {
+          "caller": "cmd_doctor",
+          "callee": "embeddings.embed_one",
+          "lineNumber": 101
+        },
+        {
+          "caller": "search_once",
+          "callee": "vector_store.search_by_text",
+          "lineNumber": 104
+        },
+        {
+          "caller": "search_once",
+          "callee": "len",
+          "lineNumber": 107
+        },
+        {
+          "caller": "cmd_doctor",
+          "callee": "step",
+          "lineNumber": 109
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "schema_repo.find_all_tables_with_columns",
+          "lineNumber": 124
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "schema_repo.find_foreign_keys_by_database",
+          "lineNumber": 125
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "Schema",
+          "lineNumber": 127
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "DbTableView",
+          "lineNumber": 130
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "DbColumnView",
+          "lineNumber": 133
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "DbForeignKeyView",
+          "lineNumber": 145
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "ForeignKeyColumnView",
+          "lineNumber": 146
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "ForeignKeyTableView",
+          "lineNumber": 148
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "ForeignKeyColumnView",
+          "lineNumber": 150
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "ForeignKeyTableView",
+          "lineNumber": 152
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "print",
+          "lineNumber": 159
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "len",
+          "lineNumber": 159
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "len",
+          "lineNumber": 160
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "print",
+          "lineNumber": 161
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "schema.build_scheme_prompt",
+          "lineNumber": 162
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "print",
+          "lineNumber": 163
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "len",
+          "lineNumber": 163
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "print",
+          "lineNumber": 164
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "len",
+          "lineNumber": 164
+        },
+        {
+          "caller": "cmd_schema",
+          "callee": "len",
+          "lineNumber": 165
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "getattr",
+          "lineNumber": 170
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "SystemExit",
+          "lineNumber": 172
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "build_default_state",
+          "lineNumber": 174
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 175
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 176
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 177
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 178
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 179
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "asyncio.run",
+          "lineNumber": 181
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "func",
+          "lineNumber": 181
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 183
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 184
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "(result or {}).items",
+          "lineNumber": 185
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "isinstance",
+          "lineNumber": 186
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "json.dumps",
+          "lineNumber": 186
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "len",
+          "lineNumber": 187
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "len",
+          "lineNumber": 188
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 189
+        },
+        {
+          "caller": "cmd_node",
+          "callee": "print",
+          "lineNumber": 190
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "build_default_state",
+          "lineNumber": 203
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "getattr",
+          "lineNumber": 205
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "SystemExit",
+          "lineNumber": 207
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 209
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "asyncio.run",
+          "lineNumber": 210
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "func",
+          "lineNumber": 210
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "result.items",
+          "lineNumber": 214
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "isinstance",
+          "lineNumber": 215
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "state.get",
+          "lineNumber": 216
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 220
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "list",
+          "lineNumber": 220
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "result.keys",
+          "lineNumber": 220
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 222
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "state.items",
+          "lineNumber": 223
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "isinstance",
+          "lineNumber": 225
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "json.loads",
+          "lineNumber": 227
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "parsed.get",
+          "lineNumber": 228
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "sum",
+          "lineNumber": 229
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "len",
+          "lineNumber": 229
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "t.get",
+          "lineNumber": 229
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "parsed.get",
+          "lineNumber": 229
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "parsed.get",
+          "lineNumber": 233
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 235
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 236
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 237
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 239
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "isinstance",
+          "lineNumber": 244
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "json.dumps",
+          "lineNumber": 244
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "len",
+          "lineNumber": 245
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "len",
+          "lineNumber": 246
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 247
+        },
+        {
+          "caller": "cmd_chain",
+          "callee": "print",
+          "lineNumber": 248
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "compile_graph",
+          "lineNumber": 258
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 264
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 265
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 266
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 267
+        },
+        {
+          "caller": "run",
+          "callee": "graph.astream",
+          "lineNumber": 276
+        },
+        {
+          "caller": "run",
+          "callee": "order.append",
+          "lineNumber": 281
+        },
+        {
+          "caller": "run",
+          "callee": "print",
+          "lineNumber": 282
+        },
+        {
+          "caller": "run",
+          "callee": "len",
+          "lineNumber": 282
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "asyncio.run",
+          "lineNumber": 287
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "run",
+          "lineNumber": 287
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 289
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 290
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "len",
+          "lineNumber": 290
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 291
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 292
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "isinstance",
+          "lineNumber": 306
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 307
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "len",
+          "lineNumber": 307
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "value.items",
+          "lineNumber": 308
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "isinstance",
+          "lineNumber": 311
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "json.dumps",
+          "lineNumber": 312
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "len",
+          "lineNumber": 315
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "len",
+          "lineNumber": 316
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 317
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "isinstance",
+          "lineNumber": 320
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "json.dumps",
+          "lineNumber": 320
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "len",
+          "lineNumber": 321
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "len",
+          "lineNumber": 322
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 323
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 324
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "final.get",
+          "lineNumber": 326
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 328
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "len",
+          "lineNumber": 328
+        },
+        {
+          "caller": "cmd_graph",
+          "callee": "print",
+          "lineNumber": 329
+        },
+        {
+          "caller": "main",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 333
+        },
+        {
+          "caller": "main",
+          "callee": "parser.add_subparsers",
+          "lineNumber": 334
+        },
+        {
+          "caller": "main",
+          "callee": "sub.add_parser",
+          "lineNumber": 336
+        },
+        {
+          "caller": "main",
+          "callee": "p_chat.add_argument",
+          "lineNumber": 337
+        },
+        {
+          "caller": "main",
+          "callee": "p_chat.set_defaults",
+          "lineNumber": 338
+        },
+        {
+          "caller": "main",
+          "callee": "sub.add_parser",
+          "lineNumber": 340
+        },
+        {
+          "caller": "main",
+          "callee": "p_prompt.add_argument",
+          "lineNumber": 341
+        },
+        {
+          "caller": "main",
+          "callee": "p_prompt.add_argument",
+          "lineNumber": 342
+        },
+        {
+          "caller": "main",
+          "callee": "p_prompt.set_defaults",
+          "lineNumber": 343
+        },
+        {
+          "caller": "main",
+          "callee": "sub.add_parser",
+          "lineNumber": 345
+        },
+        {
+          "caller": "main",
+          "callee": "p_node.add_argument",
+          "lineNumber": 346
+        },
+        {
+          "caller": "main",
+          "callee": "p_node.add_argument",
+          "lineNumber": 347
+        },
+        {
+          "caller": "main",
+          "callee": "p_node.set_defaults",
+          "lineNumber": 348
+        },
+        {
+          "caller": "main",
+          "callee": "sub.add_parser",
+          "lineNumber": 350
+        },
+        {
+          "caller": "main",
+          "callee": "p_nodes.set_defaults",
+          "lineNumber": 351
+        },
+        {
+          "caller": "main",
+          "callee": "sub.add_parser",
+          "lineNumber": 353
+        },
+        {
+          "caller": "main",
+          "callee": "p_chain.add_argument",
+          "lineNumber": 354
+        },
+        {
+          "caller": "main",
+          "callee": "p_chain.add_argument",
+          "lineNumber": 355
+        },
+        {
+          "caller": "main",
+          "callee": "p_chain.set_defaults",
+          "lineNumber": 356
+        },
+        {
+          "caller": "main",
+          "callee": "sub.add_parser",
+          "lineNumber": 358
+        },
+        {
+          "caller": "main",
+          "callee": "p_graph.add_argument",
+          "lineNumber": 359
+        },
+        {
+          "caller": "main",
+          "callee": "p_graph.add_argument",
+          "lineNumber": 360
+        },
+        {
+          "caller": "main",
+          "callee": "p_graph.add_argument",
+          "lineNumber": 361
+        },
+        {
+          "caller": "main",
+          "callee": "p_graph.set_defaults",
+          "lineNumber": 362
+        },
+        {
+          "caller": "main",
+          "callee": "sub.add_parser",
+          "lineNumber": 364
+        },
+        {
+          "caller": "main",
+          "callee": "p_doctor.set_defaults",
+          "lineNumber": 365
+        },
+        {
+          "caller": "main",
+          "callee": "sub.add_parser",
+          "lineNumber": 367
+        },
+        {
+          "caller": "main",
+          "callee": "p_schema.add_argument",
+          "lineNumber": 368
+        },
+        {
+          "caller": "main",
+          "callee": "p_schema.add_argument",
+          "lineNumber": 369
+        },
+        {
+          "caller": "main",
+          "callee": "p_schema.set_defaults",
+          "lineNumber": 370
+        },
+        {
+          "caller": "main",
+          "callee": "parser.parse_args",
+          "lineNumber": 372
+        },
+        {
+          "caller": "main",
+          "callee": "args.func",
+          "lineNumber": 373
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    }
+  ]
+}

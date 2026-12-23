@@ -1,0 +1,49 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "batchFiles": [
+    {
+      "path": "DATA.md",
+      "language": "markdown",
+      "sizeLines": 295,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "DOCKER.md",
+      "language": "markdown",
+      "sizeLines": 111,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "INTERVIEW.md",
+      "language": "markdown",
+      "sizeLines": 283,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 220,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "sizeLines": 41,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "test.json",
+      "language": "json",
+      "sizeLines": 121,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "DATA.md": [],
+    "DOCKER.md": [],
+    "INTERVIEW.md": [],
+    "README.md": [],
+    "docker-compose.yml": [],
+    "test.json": []
+  }
+}

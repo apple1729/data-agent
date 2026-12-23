@@ -31,17 +31,6 @@ nbdist/
 .nb-gradle/
 
 # =========================
-# Java / Spring Boot build
-# =========================
-target/
-build/
-.gradle/
-dependency-reduced-pom.xml
-
-# Maven wrapper（如果使用 ./mvnw 时会生成；jar 不应入库）
-.mvn/wrapper/maven-wrapper.jar
-
-# =========================
 # Runtime files
 # =========================
 *.log
@@ -53,9 +42,6 @@ log/
 hs_err_pid*
 replay_pid*
 *.jfr
-
-# Spring Boot devtools restart
-.restart/
 
 # =========================
 # Frontend / Node.js (Vue + Vite)
@@ -130,10 +116,5 @@ jacoco.exec
 *~
 
 # =========================
-# BIRD 原始 SQLite 物理库（体积 600MB+，按需本地下载，不入库）
-# =========================
-data-agent-backend/src/main/resources/dev_20240627/dev_databases.zip
-data-agent-backend/src/main/resources/dev_20240627/dev_databases/
-
 # Local data dump containing sensitive credentials
 db-data.json

@@ -1,0 +1,155 @@
+{
+  "nodes": [
+    {
+      "id": "config:data-agent-frontend/.oxlintrc.json",
+      "type": "config",
+      "name": ".oxlintrc.json",
+      "filePath": "data-agent-frontend/.oxlintrc.json",
+      "summary": "Configures Oxlint rules for Vue and TypeScript source files, including frontend-specific lint corrections.",
+      "tags": ["configuration", "linting", "frontend", "typescript"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:data-agent-frontend/.prettierrc.json",
+      "type": "config",
+      "name": ".prettierrc.json",
+      "filePath": "data-agent-frontend/.prettierrc.json",
+      "summary": "Defines Prettier formatting conventions for the Vue frontend and its TypeScript sources.",
+      "tags": ["configuration", "formatting", "frontend", "code-style"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:data-agent-frontend/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "data-agent-frontend/README.md",
+      "summary": "Documents the Vue/Vite setup, IDE support, development commands, type checking, linting, and production build workflow.",
+      "tags": ["documentation", "frontend", "vite", "development"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-frontend/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "data-agent-frontend/index.html",
+      "summary": "Provides the Vite HTML shell that loads the Vue application entry module.",
+      "tags": ["entry-point", "markup", "vite", "frontend"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:data-agent-frontend/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "data-agent-frontend/package.json",
+      "summary": "Defines frontend dependencies, Vite and type-check scripts, and the Node runtime range for the Vue analytics console.",
+      "tags": ["configuration", "build-system", "frontend", "dependencies"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:data-agent-frontend/tsconfig.app.json",
+      "type": "config",
+      "name": "tsconfig.app.json",
+      "filePath": "data-agent-frontend/tsconfig.app.json",
+      "summary": "Configures TypeScript compilation for browser-facing Vue application sources.",
+      "tags": ["configuration", "typescript", "frontend", "build-system"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:data-agent-frontend/tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "data-agent-frontend/tsconfig.json",
+      "summary": "Coordinates the frontend application and Node-side TypeScript project references.",
+      "tags": ["configuration", "typescript", "project-references", "frontend"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:data-agent-frontend/tsconfig.node.json",
+      "type": "config",
+      "name": "tsconfig.node.json",
+      "filePath": "data-agent-frontend/tsconfig.node.json",
+      "summary": "Configures TypeScript for Vite and other Node-side frontend tooling.",
+      "tags": ["configuration", "typescript", "vite", "build-system"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:data-agent-frontend/.oxlintrc.json",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/.prettierrc.json",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/package.json",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/package.json",
+      "target": "file:data-agent-frontend/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/tsconfig.json",
+      "target": "config:data-agent-frontend/tsconfig.app.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/tsconfig.json",
+      "target": "config:data-agent-frontend/tsconfig.node.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/tsconfig.app.json",
+      "target": "file:data-agent-frontend/src/main.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:data-agent-frontend/tsconfig.node.json",
+      "target": "file:data-agent-frontend/vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:data-agent-frontend/README.md",
+      "target": "file:data-agent-frontend/src/App.vue",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:data-agent-frontend/README.md",
+      "target": "config:data-agent-frontend/tsconfig.app.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:data-agent-frontend/index.html",
+      "target": "file:data-agent-frontend/src/main.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

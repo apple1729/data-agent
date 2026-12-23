@@ -1,0 +1,620 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "files": [
+    {
+      "path": "A2A整体调用链.drawio",
+      "language": "drawio",
+      "fileCategory": "code"
+    },
+    {
+      "path": "DATA.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "DOCKER.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "INTERVIEW.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "data-agent-frontend/.gitattributes",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/.oxlintrc.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/.prettierrc.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "data-agent-frontend/env.d.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/eslint.config.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/index.html",
+      "language": "html",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "data-agent-frontend/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/scripts/generate-api.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/App.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/markdown-message.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/planner-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/python-execution-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/python-generation-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/report-generation-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/components/table-relation-node-card.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/main.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/router/index.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/stores/counter.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/utils/api-instance.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/utils/request.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/views/HomePage.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/src/views/WorkspacePage.vue",
+      "language": "vue",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-frontend/tsconfig.app.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/tsconfig.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/tsconfig.node.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-frontend/vite.config.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/.env.example",
+      "language": "config",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-py/README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "data-agent-py/app/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/a2a/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/a2a/agent_card.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/a2a/executor.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/business_db.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/database.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "data-agent-py/app/db/init-pgvector.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "data-agent-py/app/db/knowledge_repo.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/models.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/schema_repo.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/db/session.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/domain/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/domain/python_result.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/domain/result_set.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/domain/schema.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/builder.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/edges.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/node_names.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/evidence_recall.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/feasibility.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/human_feedback.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/planner.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/python_analyze.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/python_execute.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/python_generator.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/report_generator.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/scheme_recall.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/sql_execute.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/sql_generator.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/supervisor.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/table_relation.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/state.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/llm/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/llm/client.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/llm/dto.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/llm/markdown.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/llm/prompts.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/llm/structured.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/main.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/agent-knowledge.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/business-knowledge.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/data-view-analyze.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/feasibility-assessment.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/intent-recognition.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/mix-selector.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/new-sql-generate.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/planner.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/python-analyze.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/python-generator.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/query-enhancement.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/report-generator-plain.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/semantic-consistency.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/semantic-model.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/prompts/sql-error-fixer.st",
+      "language": "st",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/retrieval/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/retrieval/document_mapper.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/retrieval/embeddings.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/retrieval/vector_store.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/sandbox/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/sandbox/python_executor.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/settings.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/data/bird/dev.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_gold_dump.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_tables.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-py/data/bird/dev_tied_append.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-py/docker/python-sandbox/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra"
+    },
+    {
+      "path": "data-agent-py/pyproject.toml",
+      "language": "toml",
+      "fileCategory": "config"
+    },
+    {
+      "path": "data-agent-py/scripts/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/scripts/a2a_hitl_test.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/scripts/a2a_test.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/scripts/dev.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/scripts/ingest_bird.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/scripts/search_demo.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra"
+    },
+    {
+      "path": "figures/framework/plot_agent_architecture.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "test.json",
+      "language": "json",
+      "fileCategory": "config"
+    }
+  ]
+}

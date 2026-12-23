@@ -1,0 +1,382 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "data-agent-py/app/db/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "data-agent-py/app/domain/result_set.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 80,
+      "nonEmptyLines": 58,
+      "functions": [
+        {
+          "name": "build_result_set",
+          "startLine": 41,
+          "endLine": 64,
+          "params": [
+            "description",
+            "rows"
+          ]
+        },
+        {
+          "name": "build_display_spec",
+          "startLine": 67,
+          "endLine": 76,
+          "params": [
+            "result_set"
+          ]
+        },
+        {
+          "name": "_clean_name",
+          "startLine": 79,
+          "endLine": 80,
+          "params": [
+            "name"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "SqlResultSet",
+          "startLine": 12,
+          "endLine": 22,
+          "methods": [],
+          "properties": [
+            "column",
+            "data",
+            "errorMsg"
+          ]
+        },
+        {
+          "name": "DisplaySpec",
+          "startLine": 25,
+          "endLine": 31,
+          "methods": [],
+          "properties": [
+            "type",
+            "title",
+            "x",
+            "y"
+          ]
+        },
+        {
+          "name": "SqlExecuteResult",
+          "startLine": 34,
+          "endLine": 38,
+          "methods": [],
+          "properties": [
+            "resultSet",
+            "display"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SqlResultSet",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "DisplaySpec",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "SqlExecuteResult",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "build_result_set",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "build_display_spec",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "_clean_name",
+          "line": 79,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "build_result_set",
+          "callee": "str",
+          "lineNumber": 50
+        },
+        {
+          "caller": "build_result_set",
+          "callee": "_clean_name",
+          "lineNumber": 51
+        },
+        {
+          "caller": "build_result_set",
+          "callee": "enumerate",
+          "lineNumber": 54
+        },
+        {
+          "caller": "build_result_set",
+          "callee": "data.append",
+          "lineNumber": 57
+        },
+        {
+          "caller": "build_result_set",
+          "callee": "str",
+          "lineNumber": 59
+        },
+        {
+          "caller": "build_result_set",
+          "callee": "zip",
+          "lineNumber": 60
+        },
+        {
+          "caller": "build_result_set",
+          "callee": "SqlResultSet",
+          "lineNumber": 64
+        },
+        {
+          "caller": "build_display_spec",
+          "callee": "DisplaySpec",
+          "lineNumber": 70
+        },
+        {
+          "caller": "build_display_spec",
+          "callee": "DisplaySpec",
+          "lineNumber": 71
+        },
+        {
+          "caller": "_clean_name",
+          "callee": "name.replace(\"`\", \"\").replace",
+          "lineNumber": 80
+        },
+        {
+          "caller": "_clean_name",
+          "callee": "name.replace",
+          "lineNumber": 80
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 3,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/sql_execute.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 113,
+      "nonEmptyLines": 90,
+      "functions": [
+        {
+          "name": "sql_execute_node",
+          "startLine": 34,
+          "endLine": 92,
+          "params": [
+            "state"
+          ]
+        },
+        {
+          "name": "_run_sql",
+          "startLine": 95,
+          "endLine": 113,
+          "params": [
+            "database_id",
+            "sql"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "sql_execute_node",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "_run_sql",
+          "line": 95,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sql_execute_node",
+          "callee": "state.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "(state.get(StateKey.SQL_GENERATION_RESULT) or \"\").strip",
+          "lineNumber": 36
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "state.get",
+          "lineNumber": 36
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "print",
+          "lineNumber": 42
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "state.get",
+          "lineNumber": 52
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "asyncio.to_thread",
+          "lineNumber": 55
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "Plan.model_validate_json",
+          "lineNumber": 58
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "state.get",
+          "lineNumber": 58
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "plan.get_step",
+          "lineNumber": 59
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "print",
+          "lineNumber": 61
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "len",
+          "lineNumber": 62
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "len",
+          "lineNumber": 63
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "print",
+          "lineNumber": 66
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "SqlExecuteResult",
+          "lineNumber": 68
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "plan.model_dump_json",
+          "lineNumber": 70
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "execute_result.model_dump",
+          "lineNumber": 71
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "result_set.model_dump_json",
+          "lineNumber": 73
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "logger.exception",
+          "lineNumber": 78
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "type",
+          "lineNumber": 80
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "print",
+          "lineNumber": 83
+        },
+        {
+          "caller": "sql_execute_node",
+          "callee": "type",
+          "lineNumber": 83
+        },
+        {
+          "caller": "_run_sql",
+          "callee": "business_db.connect",
+          "lineNumber": 101
+        },
+        {
+          "caller": "_run_sql",
+          "callee": "conn.cursor",
+          "lineNumber": 102
+        },
+        {
+          "caller": "_run_sql",
+          "callee": "cursor.execute",
+          "lineNumber": 103
+        },
+        {
+          "caller": "_run_sql",
+          "callee": "ValueError",
+          "lineNumber": 108
+        },
+        {
+          "caller": "_run_sql",
+          "callee": "cursor.fetchmany",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_run_sql",
+          "callee": "build_result_set",
+          "lineNumber": 111
+        },
+        {
+          "caller": "_run_sql",
+          "callee": "build_display_spec",
+          "lineNumber": 113
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

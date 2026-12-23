@@ -1,0 +1,718 @@
+{
+  "nodes": [
+    {
+      "id": "file:data-agent-py/app/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "data-agent-py/app/__init__.py",
+      "summary": "Marks the Python application as an importable package.",
+      "tags": [
+        "python",
+        "package",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/a2a/agent_card.py",
+      "type": "file",
+      "name": "agent_card.py",
+      "filePath": "data-agent-py/app/a2a/agent_card.py",
+      "summary": "Builds the A2A agent card that advertises the service name, JSON-RPC interface, streaming capability, and SQL skill to clients.",
+      "tags": [
+        "a2a",
+        "discovery",
+        "agent-card",
+        "api"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/a2a/agent_card.py:build_agent_card",
+      "type": "function",
+      "name": "build_agent_card",
+      "filePath": "data-agent-py/app/a2a/agent_card.py",
+      "lineRange": [
+        15,
+        45
+      ],
+      "summary": "Constructs the A2A discovery card with a JSON-RPC interface, streaming support, and SQL skill metadata.",
+      "tags": [
+        "a2a",
+        "discovery",
+        "agent-card"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/db/business_db.py",
+      "type": "file",
+      "name": "business_db.py",
+      "filePath": "data-agent-py/app/db/business_db.py",
+      "summary": "Resolves and opens BIRD SQLite business databases, separating queryable source data from PostgreSQL metadata.",
+      "tags": [
+        "database",
+        "sqlite",
+        "bird",
+        "data-access"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/db/business_db.py:get_database_path",
+      "type": "function",
+      "name": "get_database_path",
+      "filePath": "data-agent-py/app/db/business_db.py",
+      "lineRange": [
+        18,
+        24
+      ],
+      "summary": "Resolves the conventional BIRD SQLite file path for a database identifier.",
+      "tags": [
+        "path",
+        "sqlite",
+        "bird"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/db/business_db.py:connect",
+      "type": "function",
+      "name": "connect",
+      "filePath": "data-agent-py/app/db/business_db.py",
+      "lineRange": [
+        27,
+        35
+      ],
+      "summary": "Opens a SQLite connection after verifying that the BIRD database file exists.",
+      "tags": [
+        "connection",
+        "sqlite",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/db/business_db.py:available_databases",
+      "type": "function",
+      "name": "available_databases",
+      "filePath": "data-agent-py/app/db/business_db.py",
+      "lineRange": [
+        38,
+        42
+      ],
+      "summary": "Lists the locally available BIRD database directories in sorted order.",
+      "tags": [
+        "database",
+        "discovery",
+        "filesystem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/db/knowledge_repo.py",
+      "type": "file",
+      "name": "knowledge_repo.py",
+      "filePath": "data-agent-py/app/db/knowledge_repo.py",
+      "summary": "Retrieves complete historical question-answer records by vector metadata identifiers.",
+      "tags": [
+        "repository",
+        "knowledge",
+        "question-answer",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/db/knowledge_repo.py:find_questions_by_ids",
+      "type": "function",
+      "name": "find_questions_by_ids",
+      "filePath": "data-agent-py/app/db/knowledge_repo.py",
+      "lineRange": [
+        17,
+        26
+      ],
+      "summary": "Loads complete historical question records for a batch of vector result identifiers.",
+      "tags": [
+        "repository",
+        "query",
+        "knowledge"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/db/models.py",
+      "type": "file",
+      "name": "models.py",
+      "filePath": "data-agent-py/app/db/models.py",
+      "summary": "Defines the SQLAlchemy models for tables, columns, foreign keys, glossaries, and historical questions used by the retrieval system.",
+      "tags": [
+        "data-model",
+        "sqlalchemy",
+        "schema",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/db/models.py:Base",
+      "type": "class",
+      "name": "Base",
+      "filePath": "data-agent-py/app/db/models.py",
+      "lineRange": [
+        14,
+        15
+      ],
+      "summary": "Provides the declarative SQLAlchemy base used by all metadata ORM models.",
+      "tags": [
+        "base-class",
+        "sqlalchemy",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:data-agent-py/app/db/models.py:DbTable",
+      "type": "class",
+      "name": "DbTable",
+      "filePath": "data-agent-py/app/db/models.py",
+      "lineRange": [
+        18,
+        37
+      ],
+      "summary": "Represents an imported business table with its readable description, database identifier, and column relationship.",
+      "tags": [
+        "data-model",
+        "table",
+        "sqlalchemy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/db/models.py:DbColumn",
+      "type": "class",
+      "name": "DbColumn",
+      "filePath": "data-agent-py/app/db/models.py",
+      "lineRange": [
+        40,
+        59
+      ],
+      "summary": "Represents a table column with type, readable description, primary-key marker, and owning table.",
+      "tags": [
+        "data-model",
+        "column",
+        "sqlalchemy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/db/models.py:DbForeignKey",
+      "type": "class",
+      "name": "DbForeignKey",
+      "filePath": "data-agent-py/app/db/models.py",
+      "lineRange": [
+        62,
+        83
+      ],
+      "summary": "Represents a relationship between source and target columns with both ORM endpoints resolved.",
+      "tags": [
+        "data-model",
+        "foreign-key",
+        "sqlalchemy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/db/models.py:GlossaryKnowledge",
+      "type": "class",
+      "name": "GlossaryKnowledge",
+      "filePath": "data-agent-py/app/db/models.py",
+      "lineRange": [
+        86,
+        101
+      ],
+      "summary": "Stores database-specific business evidence, synonyms, and human-readable descriptions.",
+      "tags": [
+        "data-model",
+        "glossary",
+        "knowledge"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:data-agent-py/app/db/models.py:QuestionKnowledge",
+      "type": "class",
+      "name": "QuestionKnowledge",
+      "filePath": "data-agent-py/app/db/models.py",
+      "lineRange": [
+        104,
+        114
+      ],
+      "summary": "Stores historical natural-language questions and their canonical SQL answers.",
+      "tags": [
+        "data-model",
+        "question-answer",
+        "knowledge"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:data-agent-py/app/db/schema_repo.py",
+      "type": "file",
+      "name": "schema_repo.py",
+      "filePath": "data-agent-py/app/db/schema_repo.py",
+      "summary": "Queries database schemas with eager-loaded columns and foreign-key endpoints for table-relation reasoning and prompt construction.",
+      "tags": [
+        "repository",
+        "schema",
+        "foreign-key",
+        "sqlalchemy"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/db/schema_repo.py:find_foreign_keys_by_database",
+      "type": "function",
+      "name": "find_foreign_keys_by_database",
+      "filePath": "data-agent-py/app/db/schema_repo.py",
+      "lineRange": [
+        18,
+        37
+      ],
+      "summary": "Loads a database's foreign keys with both endpoint columns and their tables eagerly resolved.",
+      "tags": [
+        "foreign-key",
+        "query",
+        "schema"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/db/schema_repo.py:find_tables_with_columns",
+      "type": "function",
+      "name": "find_tables_with_columns",
+      "filePath": "data-agent-py/app/db/schema_repo.py",
+      "lineRange": [
+        40,
+        50
+      ],
+      "summary": "Loads a selected batch of tables together with their columns.",
+      "tags": [
+        "query",
+        "schema",
+        "columns"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/db/schema_repo.py:find_all_tables_with_columns",
+      "type": "function",
+      "name": "find_all_tables_with_columns",
+      "filePath": "data-agent-py/app/db/schema_repo.py",
+      "lineRange": [
+        53,
+        62
+      ],
+      "summary": "Loads every table and column for one database in deterministic name order.",
+      "tags": [
+        "query",
+        "schema",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:data-agent-py/app/db/schema_repo.py:find_tables_by_database_and_names",
+      "type": "function",
+      "name": "find_tables_by_database_and_names",
+      "filePath": "data-agent-py/app/db/schema_repo.py",
+      "lineRange": [
+        65,
+        75
+      ],
+      "summary": "Loads tables selected by database and table-name set for final relation expansion.",
+      "tags": [
+        "query",
+        "schema",
+        "lookup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/db/session.py",
+      "type": "file",
+      "name": "session.py",
+      "filePath": "data-agent-py/app/db/session.py",
+      "summary": "Creates the PostgreSQL engine, connection health settings, and shared SQLAlchemy session factory for metadata storage.",
+      "tags": [
+        "database",
+        "session",
+        "postgresql",
+        "sqlalchemy"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "type": "file",
+      "name": "scheme_recall.py",
+      "filePath": "data-agent-py/app/graph/nodes/scheme_recall.py",
+      "summary": "Provides the asynchronous schema-recall graph node that searches table and column knowledge by the rewritten query.",
+      "tags": [
+        "langgraph",
+        "retrieval",
+        "schema",
+        "graph-node"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:data-agent-py/app/graph/nodes/scheme_recall.py:scheme_recall_node",
+      "type": "function",
+      "name": "scheme_recall_node",
+      "filePath": "data-agent-py/app/graph/nodes/scheme_recall.py",
+      "lineRange": [
+        24,
+        54
+      ],
+      "summary": "Runs table and column vector searches asynchronously and returns the recalled schema into graph state.",
+      "tags": [
+        "graph-node",
+        "retrieval",
+        "schema"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:data-agent-py/app/a2a/agent_card.py",
+      "target": "function:data-agent-py/app/a2a/agent_card.py:build_agent_card",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "function:data-agent-py/app/db/business_db.py:get_database_path",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "function:data-agent-py/app/db/business_db.py:connect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "function:data-agent-py/app/db/business_db.py:available_databases",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/knowledge_repo.py",
+      "target": "function:data-agent-py/app/db/knowledge_repo.py:find_questions_by_ids",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:Base",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:DbTable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:DbColumn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:DbForeignKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:GlossaryKnowledge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:QuestionKnowledge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "function:data-agent-py/app/db/schema_repo.py:find_foreign_keys_by_database",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "function:data-agent-py/app/db/schema_repo.py:find_tables_with_columns",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "function:data-agent-py/app/db/schema_repo.py:find_all_tables_with_columns",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "function:data-agent-py/app/db/schema_repo.py:find_tables_by_database_and_names",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "function:data-agent-py/app/graph/nodes/scheme_recall.py:scheme_recall_node",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/agent_card.py",
+      "target": "function:data-agent-py/app/a2a/agent_card.py:build_agent_card",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "function:data-agent-py/app/db/business_db.py:get_database_path",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "function:data-agent-py/app/db/business_db.py:connect",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "function:data-agent-py/app/db/business_db.py:available_databases",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/knowledge_repo.py",
+      "target": "function:data-agent-py/app/db/knowledge_repo.py:find_questions_by_ids",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:Base",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:DbTable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:DbColumn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:DbForeignKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:GlossaryKnowledge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/models.py",
+      "target": "class:data-agent-py/app/db/models.py:QuestionKnowledge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "function:data-agent-py/app/db/schema_repo.py:find_foreign_keys_by_database",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "function:data-agent-py/app/db/schema_repo.py:find_tables_with_columns",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "function:data-agent-py/app/db/schema_repo.py:find_all_tables_with_columns",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "function:data-agent-py/app/db/schema_repo.py:find_tables_by_database_and_names",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "function:data-agent-py/app/graph/nodes/scheme_recall.py:scheme_recall_node",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/agent_card.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/a2a/agent_card.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/business_db.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/knowledge_repo.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/knowledge_repo.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "file:data-agent-py/app/db/models.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/schema_repo.py",
+      "target": "file:data-agent-py/app/db/session.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/session.py",
+      "target": "file:data-agent-py/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/db/session.py",
+      "target": "file:data-agent-py/app/settings.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/graph/state.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/document_mapper.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "target": "file:data-agent-py/app/retrieval/vector_store.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:data-agent-py/app/graph/nodes/scheme_recall.py:scheme_recall_node",
+      "target": "function:data-agent-py/app/retrieval/vector_store.py:search_by_text",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

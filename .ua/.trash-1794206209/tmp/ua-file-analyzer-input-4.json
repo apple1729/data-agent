@@ -1,0 +1,43 @@
+{
+  "projectRoot": "D:\\Pro work\\data-agent",
+  "batchFiles": [
+    {
+      "path": "data-agent-py/app/domain/python_result.py",
+      "language": "python",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/graph/nodes/python_execute.py",
+      "language": "python",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/sandbox/__init__.py",
+      "language": "python",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "data-agent-py/app/sandbox/python_executor.py",
+      "language": "python",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "data-agent-py/app/domain/python_result.py": [],
+    "data-agent-py/app/graph/nodes/python_execute.py": [
+      "data-agent-py/app/graph/state.py",
+      "data-agent-py/app/sandbox/__init__.py",
+      "data-agent-py/app/sandbox/python_executor.py"
+    ],
+    "data-agent-py/app/sandbox/__init__.py": [],
+    "data-agent-py/app/sandbox/python_executor.py": [
+      "data-agent-py/app/__init__.py",
+      "data-agent-py/app/domain/python_result.py",
+      "data-agent-py/app/settings.py"
+    ]
+  }
+}

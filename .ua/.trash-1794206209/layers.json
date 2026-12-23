@@ -1,0 +1,201 @@
+[
+  {
+    "id": "layer:ui",
+    "name": "Vue Workflow Console",
+    "description": "Browser-facing pages, reusable workflow cards, graph visualization, state, routing, and client helpers for tracing the analytics pipeline.",
+    "nodeIds": [
+      "file:data-agent-frontend/index.html",
+      "file:data-agent-frontend/src/App.vue",
+      "file:data-agent-frontend/src/components/evidence-recall-node-card.vue",
+      "file:data-agent-frontend/src/components/feasibility-assessment-node-card.vue",
+      "file:data-agent-frontend/src/components/human-feedback-node-card.vue",
+      "file:data-agent-frontend/src/components/markdown-message.vue",
+      "file:data-agent-frontend/src/components/planner-node-card.vue",
+      "file:data-agent-frontend/src/components/python-analysis-node-card.vue",
+      "file:data-agent-frontend/src/components/python-execution-node-card.vue",
+      "file:data-agent-frontend/src/components/python-generation-node-card.vue",
+      "file:data-agent-frontend/src/components/report-generation-node-card.vue",
+      "file:data-agent-frontend/src/components/scheme-recall-node-card.vue",
+      "file:data-agent-frontend/src/components/sql-execution-node-card.vue",
+      "file:data-agent-frontend/src/components/sql-generation-node-card.vue",
+      "file:data-agent-frontend/src/components/supervisor-trace-card.vue",
+      "file:data-agent-frontend/src/components/table-relation-node-card.vue",
+      "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "file:data-agent-frontend/src/main.ts",
+      "file:data-agent-frontend/src/router/index.ts",
+      "file:data-agent-frontend/src/stores/counter.ts",
+      "file:data-agent-frontend/src/utils/api-instance.ts",
+      "file:data-agent-frontend/src/utils/request.ts",
+      "file:data-agent-frontend/src/views/HomePage.vue",
+      "file:data-agent-frontend/src/views/WorkspacePage.vue"
+    ]
+  },
+  {
+    "id": "layer:api",
+    "name": "API & A2A Interface",
+    "description": "FastAPI application entry points, A2A agent-card discovery, JSON-RPC transport, and streaming task execution.",
+    "nodeIds": [
+      "file:data-agent-py/app/a2a/__init__.py",
+      "file:data-agent-py/app/a2a/agent_card.py",
+      "file:data-agent-py/app/a2a/executor.py",
+      "file:data-agent-py/app/main.py"
+    ]
+  },
+  {
+    "id": "layer:orchestration",
+    "name": "Agent Orchestration",
+    "description": "LangGraph state, conditional routing, supervisor dispatch, and the bounded execution loop that coordinates analysis work.",
+    "nodeIds": [
+      "file:data-agent-py/app/graph/__init__.py",
+      "file:data-agent-py/app/graph/builder.py",
+      "file:data-agent-py/app/graph/edges.py",
+      "file:data-agent-py/app/graph/node_names.py",
+      "file:data-agent-py/app/graph/nodes/supervisor.py",
+      "file:data-agent-py/app/graph/state.py"
+    ]
+  },
+  {
+    "id": "layer:workers",
+    "name": "Analysis Worker Nodes",
+    "description": "Specialized graph nodes for recall, feasibility, planning, human feedback, SQL, Python, and report generation.",
+    "nodeIds": [
+      "file:data-agent-py/app/graph/nodes/__init__.py",
+      "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "file:data-agent-py/app/graph/nodes/feasibility.py",
+      "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "file:data-agent-py/app/graph/nodes/planner.py",
+      "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "file:data-agent-py/app/graph/nodes/report_generator.py",
+      "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "file:data-agent-py/app/graph/nodes/table_relation.py"
+    ]
+  },
+  {
+    "id": "layer:knowledge",
+    "name": "Knowledge & Language Services",
+    "description": "LLM clients, structured prompt orchestration, schema/domain models, embeddings, and pgvector-backed retrieval.",
+    "nodeIds": [
+      "file:data-agent-py/app/domain/schema.py",
+      "file:data-agent-py/app/llm/__init__.py",
+      "file:data-agent-py/app/llm/client.py",
+      "file:data-agent-py/app/llm/dto.py",
+      "file:data-agent-py/app/llm/markdown.py",
+      "file:data-agent-py/app/llm/prompts.py",
+      "file:data-agent-py/app/llm/structured.py",
+      "file:data-agent-py/app/retrieval/__init__.py",
+      "file:data-agent-py/app/retrieval/document_mapper.py",
+      "file:data-agent-py/app/retrieval/embeddings.py",
+      "file:data-agent-py/app/retrieval/vector_store.py"
+    ]
+  },
+  {
+    "id": "layer:data",
+    "name": "Data & Persistence",
+    "description": "PostgreSQL schema, pgvector initialization, repository and session code, business-database access, and BIRD dataset assets.",
+    "nodeIds": [
+      "file:data-agent-py/app/db/__init__.py",
+      "file:data-agent-py/app/db/business_db.py",
+      "file:data-agent-py/app/db/knowledge_repo.py",
+      "file:data-agent-py/app/db/models.py",
+      "file:data-agent-py/app/db/schema_repo.py",
+      "file:data-agent-py/app/db/session.py",
+      "table:data-agent-py/app/db/database.sql:db_column",
+      "table:data-agent-py/app/db/database.sql:db_foreign_key",
+      "table:data-agent-py/app/db/database.sql:db_table",
+      "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "table:data-agent-py/app/db/database.sql:question_knowledge",
+      "table:data-agent-py/app/db/database.sql:schema",
+      "table:data-agent-py/app/db/init-pgvector.sql:vector-extension",
+      "table:data-agent-py/data/bird/dev_gold_dump.sql:bird_dev_gold_queries"
+    ]
+  },
+  {
+    "id": "layer:prompts",
+    "name": "Prompt Templates",
+    "description": "Versioned prompt assets for intent recognition, evidence and schema recall, planning, SQL/Python generation, analysis, and reporting.",
+    "nodeIds": [
+      "file:data-agent-py/app/prompts/agent-knowledge.st",
+      "file:data-agent-py/app/prompts/business-knowledge.st",
+      "file:data-agent-py/app/prompts/data-view-analyze.st",
+      "file:data-agent-py/app/prompts/evidence-query-rewrite.st",
+      "file:data-agent-py/app/prompts/feasibility-assessment.st",
+      "file:data-agent-py/app/prompts/intent-recognition.st",
+      "file:data-agent-py/app/prompts/mix-selector.st",
+      "file:data-agent-py/app/prompts/new-sql-generate.st",
+      "file:data-agent-py/app/prompts/planner.st",
+      "file:data-agent-py/app/prompts/python-analyze.st",
+      "file:data-agent-py/app/prompts/python-generator.st",
+      "file:data-agent-py/app/prompts/query-enhancement.st",
+      "file:data-agent-py/app/prompts/report-generator-plain.st",
+      "file:data-agent-py/app/prompts/semantic-consistency.st",
+      "file:data-agent-py/app/prompts/semantic-model.st",
+      "file:data-agent-py/app/prompts/sql-error-fixer.st"
+    ]
+  },
+  {
+    "id": "layer:runtime",
+    "name": "Execution & Ingestion",
+    "description": "Python sandbox execution, result models, dataset ingestion, protocol smoke tests, and architecture plotting utilities.",
+    "nodeIds": [
+      "file:data-agent-frontend/.gitattributes",
+      "file:data-agent-frontend/env.d.ts",
+      "file:data-agent-frontend/eslint.config.ts",
+      "file:data-agent-frontend/scripts/generate-api.js",
+      "file:data-agent-frontend/vite.config.ts",
+      "file:data-agent-py/app/__init__.py",
+      "file:data-agent-py/app/domain/__init__.py",
+      "file:data-agent-py/app/domain/python_result.py",
+      "file:data-agent-py/app/domain/result_set.py",
+      "file:data-agent-py/app/sandbox/__init__.py",
+      "file:data-agent-py/app/sandbox/python_executor.py",
+      "file:data-agent-py/scripts/__init__.py",
+      "file:data-agent-py/scripts/a2a_hitl_test.py",
+      "file:data-agent-py/scripts/a2a_test.py",
+      "file:data-agent-py/scripts/dev.py",
+      "file:data-agent-py/scripts/ingest_bird.py",
+      "file:data-agent-py/scripts/search_demo.py"
+    ]
+  },
+  {
+    "id": "layer:config",
+    "name": "Configuration & Build",
+    "description": "Python and frontend manifests, TypeScript compiler projects, linting/formatting rules, environment examples, and shared fixtures.",
+    "nodeIds": [
+      "config:data-agent-frontend/.oxlintrc.json",
+      "config:data-agent-frontend/.prettierrc.json",
+      "config:data-agent-frontend/package.json",
+      "config:data-agent-frontend/tsconfig.app.json",
+      "config:data-agent-frontend/tsconfig.json",
+      "config:data-agent-frontend/tsconfig.node.json",
+      "config:data-agent-py/.env.example",
+      "config:data-agent-py/data/bird/dev_tables.json",
+      "config:data-agent-py/data/bird/dev_tied_append.json",
+      "config:data-agent-py/data/bird/dev.json",
+      "config:data-agent-py/pyproject.toml",
+      "config:test.json",
+      "file:data-agent-py/app/settings.py"
+    ]
+  },
+  {
+    "id": "layer:project-support",
+    "name": "Infrastructure & Documentation",
+    "description": "Container orchestration, the isolated sandbox image, architecture diagrams, setup guides, data documentation, and interview notes.",
+    "nodeIds": [
+      "document:data-agent-frontend/README.md",
+      "document:data-agent-py/README.md",
+      "document:DATA.md",
+      "document:DOCKER.md",
+      "document:INTERVIEW.md",
+      "document:README.md",
+      "file:A2A整体调用链.drawio",
+      "file:figures/framework/plot_agent_architecture.py",
+      "service:data-agent-py/docker/python-sandbox/Dockerfile",
+      "service:docker-compose.yml",
+      "service:docker-compose.yml:postgres"
+    ]
+  }
+]

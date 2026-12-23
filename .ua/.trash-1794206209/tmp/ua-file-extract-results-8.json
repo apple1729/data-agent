@@ -1,0 +1,443 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 6
+    }
+  },
+  "results": [
+    {
+      "path": "DATA.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 295,
+      "nonEmptyLines": 219,
+      "sections": [
+        {
+          "heading": "data-agent 数据说明",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "一、原始数据：BIRD-SQL 数据集",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "`dev_tables.json` 长什么样（节选）",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "`dev.json` 长什么样（节选）",
+          "level": 3,
+          "line": 47
+        },
+        {
+          "heading": "二、我们的数据库为什么长这样",
+          "level": 2,
+          "line": 67
+        },
+        {
+          "heading": "三、5 张业务表逐个解释",
+          "level": 2,
+          "line": 106
+        },
+        {
+          "heading": "1. `db_table`：库里有哪些表",
+          "level": 3,
+          "line": 110
+        },
+        {
+          "heading": "2. `db_column`：表里有哪些列",
+          "level": 3,
+          "line": 122
+        },
+        {
+          "heading": "3. `db_foreign_key`：表与表的关系",
+          "level": 3,
+          "line": 136
+        },
+        {
+          "heading": "4. `glossary_knowledge`：业务术语 / 计算口径",
+          "level": 3,
+          "line": 149
+        },
+        {
+          "heading": "5. `question_knowledge`：历史问答（few-shot 样本库）",
+          "level": 3,
+          "line": 162
+        },
+        {
+          "heading": "四、向量表 `vector_store`",
+          "level": 2,
+          "line": 176
+        },
+        {
+          "heading": "一条数据的完整旅程（以 `frpm` 表为例）",
+          "level": 3,
+          "line": 191
+        },
+        {
+          "heading": "metadata 为什么要打 `vectorType` 和 `databaseId`",
+          "level": 3,
+          "line": 251
+        },
+        {
+          "heading": "五、数据流总览",
+          "level": 2,
+          "line": 263
+        },
+        {
+          "heading": "六、几个常见疑问",
+          "level": 2,
+          "line": 281
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 16
+      }
+    },
+    {
+      "path": "DOCKER.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 111,
+      "nonEmptyLines": 82,
+      "sections": [
+        {
+          "heading": "data-agent 本地数据库（Docker）启动说明",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0. 前置条件",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "1. 启动",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "2. 查看启动日志",
+          "level": 2,
+          "line": 34
+        },
+        {
+          "heading": "3. 验证",
+          "level": 2,
+          "line": 43
+        },
+        {
+          "heading": "4. 连接信息",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "5. 常用运维命令",
+          "level": 2,
+          "line": 69
+        },
+        {
+          "heading": "6. 重要提醒",
+          "level": 2,
+          "line": 83
+        },
+        {
+          "heading": "7. 常见问题",
+          "level": 2,
+          "line": 95
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "INTERVIEW.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 283,
+      "nonEmptyLines": 183,
+      "sections": [
+        {
+          "heading": "数据 Agent 项目 · 面试话术",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "0. 先说三条纪律",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "1. 开场：90 秒定生死",
+          "level": 2,
+          "line": 19
+        },
+        {
+          "heading": "2. 六个核心设计问题",
+          "level": 2,
+          "line": 37
+        },
+        {
+          "heading": "2.1 执行不可控 —— 怎么既不失控、又不僵死",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "2.2 图要停下来等人 —— 暂停与恢复怎么做",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "2.3 多轮循环下状态互相覆盖",
+          "level": 3,
+          "line": 102
+        },
+        {
+          "heading": "2.4 失败信息怎么回灌给调度者",
+          "level": 3,
+          "line": 127
+        },
+        {
+          "heading": "2.5 让大模型稳定输出结构化 JSON",
+          "level": 3,
+          "line": 156
+        },
+        {
+          "heading": "2.6 执行大模型写的 Python 代码",
+          "level": 3,
+          "line": 178
+        },
+        {
+          "heading": "3. 我踩过 / 发现过的坑（最能加分的一段）",
+          "level": 2,
+          "line": 209
+        },
+        {
+          "heading": "3.1 熔断阈值被默认值挪了一位",
+          "level": 3,
+          "line": 213
+        },
+        {
+          "heading": "3.2 前端契约没有对齐",
+          "level": 3,
+          "line": 223
+        },
+        {
+          "heading": "3.3 定义了但没接线的能力",
+          "level": 3,
+          "line": 227
+        },
+        {
+          "heading": "3.4 流式推送没做完",
+          "level": 3,
+          "line": 231
+        },
+        {
+          "heading": "3.5 每请求编译 vs 一次编译",
+          "level": 3,
+          "line": 235
+        },
+        {
+          "heading": "4. 追问应答库（快问快答）",
+          "level": 2,
+          "line": 241
+        },
+        {
+          "heading": "5. 一句话收尾",
+          "level": 2,
+          "line": 266
+        },
+        {
+          "heading": "附：文件索引（被追问时快速定位）",
+          "level": 2,
+          "line": 272
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 220,
+      "nonEmptyLines": 164,
+      "sections": [
+        {
+          "heading": "Data Agent",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "项目亮点",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "系统架构",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Fig 1. 端到端多节点 Agent 编排图",
+          "level": 3,
+          "line": 32
+        },
+        {
+          "heading": "Fig 2. Supervisor-Orchestrated 多智能体分层架构",
+          "level": 3,
+          "line": 40
+        },
+        {
+          "heading": "技术栈一览",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "快速安装与启动",
+          "level": 2,
+          "line": 64
+        },
+        {
+          "heading": "0. 前置条件",
+          "level": 3,
+          "line": 66
+        },
+        {
+          "heading": "1. 克隆仓库",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "2. 启动数据库（pgvector）",
+          "level": 3,
+          "line": 80
+        },
+        {
+          "heading": "3. 拉取 Python 沙箱镜像",
+          "level": 3,
+          "line": 93
+        },
+        {
+          "heading": "4. 配置大模型 API Key",
+          "level": 3,
+          "line": 101
+        },
+        {
+          "heading": "5. 灌入示例数据集（可选，但强烈推荐）",
+          "level": 3,
+          "line": 106
+        },
+        {
+          "heading": "6. 启动后端",
+          "level": 3,
+          "line": 118
+        },
+        {
+          "heading": "7. 启动前端",
+          "level": 3,
+          "line": 126
+        },
+        {
+          "heading": "8. 体验",
+          "level": 3,
+          "line": 137
+        },
+        {
+          "heading": "页面运行流水线",
+          "level": 2,
+          "line": 147
+        },
+        {
+          "heading": "仓库结构",
+          "level": 2,
+          "line": 187
+        },
+        {
+          "heading": "延伸阅读",
+          "level": 2,
+          "line": 209
+        },
+        {
+          "heading": "License",
+          "level": 2,
+          "line": 218
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 20
+      }
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 41,
+      "nonEmptyLines": 39,
+      "sections": [
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 14
+        },
+        {
+          "heading": "volumes",
+          "level": 1,
+          "line": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "test.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 122,
+      "nonEmptyLines": 118,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    }
+  ]
+}

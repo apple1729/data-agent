@@ -1,0 +1,141 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "Start with the README to learn how Data Agent converts a natural-language question into SQL or Python execution and a Markdown report. The document introduces the thirteen-node LangGraph workflow, Supervisor-led workers, pgvector retrieval, A2A streaming, the Vue console, and local deployment path. Keep this end-to-end picture in mind as later steps open each subsystem.",
+    "nodeIds": ["document:README.md"]
+  },
+  {
+    "order": 2,
+    "title": "A2A Request Boundary",
+    "description": "The backend begins at the FastAPI application in `main.py`, which combines the A2A agent card, executor, task store, and streaming routes. The agent card advertises the SQL-analysis skill to clients, while the executor translates A2A messages into workflow runs and resumes paused runs after human feedback. This is the boundary between the browser and the LangGraph engine.",
+    "nodeIds": [
+      "file:data-agent-py/app/main.py",
+      "file:data-agent-py/app/a2a/agent_card.py",
+      "file:data-agent-py/app/a2a/executor.py"
+    ],
+    "languageLesson": "A2A streaming keeps one request open while task updates and graph artifacts arrive incrementally; the executor therefore bridges event transport to a stateful workflow."
+  },
+  {
+    "order": 3,
+    "title": "Shared State and Contracts",
+    "description": "Every graph node reads and writes the shared workflow state, whose reducer preserves execution history across Supervisor iterations. Pydantic DTOs define structured decisions and plans, while result and schema models normalize database output for downstream nodes and the UI. These contracts explain how independently generated steps remain composable.",
+    "nodeIds": [
+      "file:data-agent-py/app/graph/state.py",
+      "file:data-agent-py/app/graph/node_names.py",
+      "file:data-agent-py/app/llm/dto.py",
+      "file:data-agent-py/app/domain/result_set.py",
+      "file:data-agent-py/app/domain/schema.py"
+    ]
+  },
+  {
+    "order": 4,
+    "title": "LangGraph Assembly and Routing",
+    "description": "The graph builder registers the recall, planning, review, worker, and terminal nodes and connects them into a loop-capable workflow. The conditional edge functions inspect shared state to choose feasibility and human-review branches and to let the Supervisor select the next worker. This is where the conceptual DAG becomes an executable state machine.",
+    "nodeIds": [
+      "file:data-agent-py/app/graph/builder.py",
+      "file:data-agent-py/app/graph/edges.py"
+    ],
+    "languageLesson": "LangGraph conditional edges are ordinary routing functions: they return the next node name, so control flow can depend on runtime state instead of a fixed edge."
+  },
+  {
+    "order": 5,
+    "title": "Evidence and Schema Recall",
+    "description": "Before planning, the workflow rewrites the question and retrieves glossary and historical-question evidence from pgvector. It then recalls candidate tables and columns and expands their relationships through foreign keys before asking an LLM to select the most relevant tables. The feasibility node checks whether the resulting evidence can support a trustworthy analysis.",
+    "nodeIds": [
+      "file:data-agent-py/app/graph/nodes/evidence_recall.py",
+      "file:data-agent-py/app/graph/nodes/scheme_recall.py",
+      "file:data-agent-py/app/graph/nodes/table_relation.py",
+      "file:data-agent-py/app/graph/nodes/feasibility.py"
+    ]
+  },
+  {
+    "order": 6,
+    "title": "Planning and Human Review",
+    "description": "The planner converts the question, evidence, schema, and prior feedback into a structured execution plan. Human feedback is an explicit graph checkpoint that can approve the plan, request revision, or stop after repeated rejection. This step shows how the platform combines automation with a deliberate control point for consequential actions.",
+    "nodeIds": [
+      "file:data-agent-py/app/graph/nodes/planner.py",
+      "file:data-agent-py/app/graph/nodes/human_feedback.py",
+      "config:test.json"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Prompt and Structured Output Layer",
+    "description": "Prompt templates encode the instructions for planning, SQL generation, analysis, repair, and reporting, while the prompt loader caches and renders them with escaped placeholders. Structured output helpers generate schema hints and parse model responses into typed objects. Together they turn free-form LLM output into inspectable workflow data.",
+    "nodeIds": [
+      "file:data-agent-py/app/llm/prompts.py",
+      "file:data-agent-py/app/llm/structured.py",
+      "file:data-agent-py/app/prompts/planner.st",
+      "file:data-agent-py/app/prompts/new-sql-generate.st",
+      "file:data-agent-py/app/prompts/report-generator-plain.st"
+    ]
+  },
+  {
+    "order": 8,
+    "title": "Supervisor Dispatch Loop",
+    "description": "The Supervisor is the central runtime decision maker. It reviews execution history and dispatches the SQL, Python, report, or end node, while a twelve-iteration circuit breaker prevents unbounded retries. This loop connects the static plan to observable worker traces and explains how errors can be fed back into later decisions.",
+    "nodeIds": ["file:data-agent-py/app/graph/nodes/supervisor.py"]
+  },
+  {
+    "order": 9,
+    "title": "SQL Worker Path",
+    "description": "The SQL sub-agent generates a query for the current plan step from schema, evidence, and the original question. The execution node runs that query against the selected BIRD SQLite business database and records either rows or a structured failure. Its normalized result set then becomes input for Python analysis or the final report.",
+    "nodeIds": [
+      "file:data-agent-py/app/graph/nodes/sql_generator.py",
+      "file:data-agent-py/app/graph/nodes/sql_execute.py",
+      "file:data-agent-py/app/db/business_db.py"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "Python Analysis Sandbox",
+    "description": "When statistical or visual analysis is required, the Python generator creates a stateless script that reads JSON from standard input and emits JSON output. The sandbox executor runs that script in a restricted Docker container with network, CPU, memory, process, and filesystem limits. A separate analysis node interprets the result before the report is assembled.",
+    "nodeIds": [
+      "file:data-agent-py/app/graph/nodes/python_generator.py",
+      "file:data-agent-py/app/graph/nodes/python_execute.py",
+      "file:data-agent-py/app/graph/nodes/python_analyze.py",
+      "file:data-agent-py/app/sandbox/python_executor.py",
+      "file:data-agent-py/app/domain/python_result.py"
+    ],
+    "languageLesson": "The sandbox contract uses stdin/stdout JSON so generated code stays isolated from application memory and its output can be parsed deterministically."
+  },
+  {
+    "order": 11,
+    "title": "Knowledge Store and BIRD Ingestion",
+    "description": "PostgreSQL stores table, column, foreign-key, glossary, question, and vector metadata, with pgvector enabling filtered semantic search. The ingestion script reads the eleven BIRD development databases and historical questions, maps them into vector documents, and stores batched embeddings. This foundation supplies the evidence and schema context used earlier in the workflow.",
+    "nodeIds": [
+      "table:data-agent-py/app/db/database.sql:schema",
+      "table:data-agent-py/app/db/database.sql:db_table",
+      "table:data-agent-py/app/db/database.sql:glossary_knowledge",
+      "file:data-agent-py/app/retrieval/vector_store.py",
+      "file:data-agent-py/scripts/ingest_bird.py"
+    ]
+  },
+  {
+    "order": 12,
+    "title": "Vue Workflow Console",
+    "description": "The Vue application boots through `main.ts`, mounts the shell in `App.vue`, and routes users into the analysis workspace. The shared graph specification aligns frontend node names and state keys with backend events, while `WorkspacePage.vue` streams A2A updates, deduplicates steps, and renders node-specific cards. The result is a live visual trace of the backend state machine.",
+    "nodeIds": [
+      "file:data-agent-frontend/src/main.ts",
+      "file:data-agent-frontend/src/App.vue",
+      "file:data-agent-frontend/src/constants/data-agent-graph-spec.ts",
+      "file:data-agent-frontend/src/views/WorkspacePage.vue",
+      "file:data-agent-frontend/src/components/report-generation-node-card.vue"
+    ],
+    "languageLesson": "Vue single-file components colocate template, reactive script, and styles; the workspace uses shared reactive state to translate streamed graph events into visible cards."
+  },
+  {
+    "order": 13,
+    "title": "Deployment and Operations",
+    "description": "The Compose definition starts pgvector-enabled PostgreSQL with persistent storage, a health check, and first-start schema mounts. The sandbox Dockerfile preinstalls the analysis libraries because execution has no network access, and the environment example documents the backend, database, model, embedding, and sandbox settings. DOCKER.md ties these pieces into a reproducible local environment.",
+    "nodeIds": [
+      "service:docker-compose.yml",
+      "service:docker-compose.yml:postgres",
+      "service:data-agent-py/docker/python-sandbox/Dockerfile",
+      "config:data-agent-py/.env.example",
+      "document:DOCKER.md"
+    ],
+    "languageLesson": "Compose health checks prevent dependent services from starting before PostgreSQL accepts connections, while named volumes preserve database state across container rebuilds."
+  }
+]
