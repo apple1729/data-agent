@@ -1,10 +1,10 @@
-"""图的状态定义（13 个节点共享的"便签本"）。
+"""图的状态定义（14 个节点共享的"便签本"）。
 
 对应 Java 版的 DataAgentSpec.Graph.StateKey + GraphConfiguration 里的
 KeyStrategyFactory。
 
 【这个文件解决什么问题】
-  13 个节点之间不直接通信，全靠这个字典传递数据：
+  14 个节点之间不直接通信，全靠这个字典传递数据：
       节点A 往字典里写 → 节点B 从字典里读
   所以字段名必须和 Java 版、前端三方完全一致，错一个字母就对不上。
 
@@ -36,6 +36,19 @@ class StateKey:
     TABLE_RELATION = "TABLE_RELATION_OUTPUT"    # 表关系推理后的最终 schema（JSON 字符串）
 
     # ---------- 规划阶段 ----------
+    APPROVED_PLAN = "APPROVED_PLAN"
+    PENDING_PLAN = "PENDING_PLAN"
+    PLAN_VERSION = "PLAN_VERSION"
+    PLAN_HISTORY = "PLAN_HISTORY"
+    APPROVAL_ID = "APPROVAL_ID"
+    REVIEW_ID = "REVIEW_ID"
+    APPROVAL_TYPE = "APPROVAL_TYPE"
+    REPLAN_REASON = "REPLAN_REASON"
+    REPLAN_COUNT = "REPLAN_COUNT"
+    COMPLETED_STEPS = "COMPLETED_STEPS"
+    RETRY_ERROR = "RETRY_ERROR"
+    RETRY_COUNT = "RETRY_COUNT"
+    TERMINATE = "TERMINATE"
     PLAN = "PLANNER_NODE_OUTPUT"            # Planner 产出的执行计划
     VALIDATION_ERROR = "PLAN_VALIDATION_ERROR"
     VALIDATION_STATUS = "PLAN_VALIDATION_STATUS"
@@ -79,7 +92,9 @@ def merge_dict(old: dict | None, new: dict | None) -> dict:
 
     LangGraph 的约定：reducer 接收 (旧值, 新值)，返回合并后的值。
     """
-    return {**(old or {}), **(new or {})}
+    # 重试同一步时用 None 移除上次尝试的错误标记。
+    merged = {**(old or {}), **(new or {})}
+    return {k: v for k, v in merged.items() if v is not None}
 
 
 class AgentState(TypedDict, total=False):
@@ -102,6 +117,19 @@ class AgentState(TypedDict, total=False):
     TABLE_RELATION_OUTPUT: str
 
     # ---------- 规划 ----------
+    APPROVED_PLAN: str
+    PENDING_PLAN: str
+    PLAN_VERSION: int
+    PLAN_HISTORY: list[str]
+    APPROVAL_ID: str
+    REVIEW_ID: str
+    APPROVAL_TYPE: str
+    REPLAN_REASON: str
+    REPLAN_COUNT: int
+    COMPLETED_STEPS: int
+    RETRY_ERROR: str
+    RETRY_COUNT: int
+    TERMINATE: bool
     PLANNER_NODE_OUTPUT: str
     PLAN_VALIDATION_ERROR: str
     PLAN_VALIDATION_STATUS: str

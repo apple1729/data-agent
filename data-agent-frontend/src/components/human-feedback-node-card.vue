@@ -44,7 +44,7 @@ const nextNode = computed(() => {
 
     <div v-if="approved !== null" class="human-card__section">
       <div class="human-card__label">确认结果</div>
-      <div class="human-card__text">{{ approved ? '确认继续执行' : '取消执行' }}</div>
+      <div class="human-card__text">{{ nextNode === '__END__' ? '终止任务' : approved ? '批准计划' : '退回修改' }}</div>
     </div>
 
     <div v-if="feedback" class="human-card__section">

@@ -1,0 +1,455 @@
+[
+  {
+    "db": "california_schools",
+    "ids": [
+      66
+    ],
+    "old": "Directly funded schools refers to FundingType = 'Directly Funded'",
+    "new": "Directly funded schools refers to schools.FundingType = 'Directly funded'",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      225,
+      275
+    ],
+    "old": "double bond refers to bond_type = ' = ';",
+    "new": "double bond refers to bond_type = '=';",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      244
+    ],
+    "old": "double bond refers to bond_type = ' = '; label = '+' mean molecules are carcinogenic",
+    "new": "double bond refers to bond_type = '='; label = '+' mean molecules are carcinogenic",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      246
+    ],
+    "old": "bond ID of atom 45 refers to SUBSTR(atom_id, 7, 2) + 0 = 45; double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "new": "bond ID of atom 45 refers to SUBSTR(atom_id, 7, 2) + 0 = 45; double bond refers to bond_type = '='; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "evaluation": false
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      250,
+      294
+    ],
+    "old": "label = '+' mean molecules are carcinogenic; double bond refers to bond_type = ' = ';",
+    "new": "label = '+' mean molecules are carcinogenic; double bond refers to bond_type = '=';",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      258
+    ],
+    "old": "element Tin refers to element = 'sn'; double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#'",
+    "new": "element Tin refers to element = 'sn'; double bond refers to bond_type = '='; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#'",
+    "evaluation": false
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      267,
+      301
+    ],
+    "old": "double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "new": "double bond refers to bond_type = '='; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      273
+    ],
+    "old": "chlorine refers to element = 'cl'; label = '+' mean molecules are carcinogenic; percentage = DIVIDE(SUM(element = 'pb'); COUNT(molecule_id)) as percentage where label = '+'",
+    "new": "Chlorine refers to atom.element = 'cl'. For carcinogenic molecules (molecule.label = '+'), chlorine percentage is 100.0 times the number of chlorine atoms divided by the total number of atoms in those molecules.",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      284
+    ],
+    "old": "Carbon refers to element = 'c'; double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "new": "Carbon refers to element = 'c'; double bond refers to bond_type = '='; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      287
+    ],
+    "old": "TR047 is the molecule id; double bond refers to bond_type = ' = '; percentage = DIVIDE(SUM(bond_type = ' = '), COUNT(all bond_id)) as percent where molecule_id = 'TR047'",
+    "new": "TR047 is the molecule id; double bond refers to bond_type = '='; percentage = DIVIDE(SUM(bond_type = '='), COUNT(all bond_id)) as percent where molecule_id = 'TR047'",
+    "evaluation": false
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      303
+    ],
+    "old": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = ' = ';",
+    "new": "label = '+' mean molecules are carcinogenic; label = '-' means molecules are non-carcinogenic; double bond refers to bond_type = '=';",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      310
+    ],
+    "old": "double bond refers to bond_type = ' = '; label = '+' mean molecules are carcinogenic;",
+    "new": "double bond refers to bond_type = '='; label = '+' mean molecules are carcinogenic;",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      311
+    ],
+    "old": "double bond refers to bond_type = ' = '; bond_type ! = ' = '; sulphur refers to element = 's'",
+    "new": "Double bonds have bond_type = '='; sulphur has element = 's'. For molecules with neither sulphur nor double bonds, require NOT EXISTS for sulphur atoms and NOT EXISTS for double bonds, each correlated by molecule_id.",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      320
+    ],
+    "old": "type of bond refers to bond_type; double bond refers to bond_type = ' = '; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "new": "type of bond refers to bond_type; double bond refers to bond_type = '='; single bond refers to bond_type = '-'; triple bond refers to bond_type = '#';",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      326
+    ],
+    "old": "sulphur refers to element - 's'; double bond refers to bond_type = ' = ';",
+    "new": "Sulphur refers to element = 's'; double bond refers to bond_type = '=';",
+    "evaluation": false
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      335
+    ],
+    "old": "oxygen refers to element = 'o'; double bond refers to bond_type = ' = ';",
+    "new": "oxygen refers to element = 'o'; double bond refers to bond_type = '=';",
+    "evaluation": true
+  },
+  {
+    "db": "toxicology",
+    "ids": [
+      338
+    ],
+    "old": "carbon refers to element = 'c'; double bond refers to bond_type = ' = ';",
+    "new": "carbon refers to element = 'c'; double bond refers to bond_type = '=';",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      350
+    ],
+    "old": "annul refers to name = 'annul'; numbered 29 refers to number = '29';",
+    "new": "Annul refers to cards.name = 'Annul'; numbered 29 refers to cards.number = '29';",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      361
+    ],
+    "old": "restricted refers to status = 'restricted'; have text boxes refers to is Textless = 0;",
+    "new": "Restricted refers to legalities.status = 'Restricted'; cards with text boxes have cards.isTextless = 0;",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      363
+    ],
+    "old": "restricted refers to status = 'restricted'; found in the starter deck refers to isStarter = 1;",
+    "new": "Restricted refers to legalities.status = 'Restricted'; found in the starter deck refers to cards.isStarter = 1;",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      386
+    ],
+    "old": "future frame version refers to frameVersion = 'future'; legility status refers to status = 'legal';",
+    "new": "Future frame version refers to cards.frameVersion = 'future'; legality status refers to the value of legalities.status. Include all statuses unless a particular status is requested.",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      405
+    ],
+    "old": "Commander block refer to block = 'Commander'; sets refer to code = setCode; Portuguese refer to language = 'Portuguese (Brasil)'",
+    "new": "Commander block refers to sets.block = 'Commander'; join sets.code to set_translations.setCode; Brazilian Portuguese refers to set_translations.language = 'Portuguese (Brazil)'",
+    "evaluation": false
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      406
+    ],
+    "old": "legal status refer to status = 'legal'; Goblin-type cards refer to types = 'Creature';",
+    "new": "Legal status refers to legalities.status = 'Legal'; Creature-type cards refer to cards.types = 'Creature';",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      415
+    ],
+    "old": "do not have a content warning refers to hasContentWarning = 0; percentage refers to DIVIDE(COUNT(hasContentWarning = 0),COUNT(ID))*100 where format = 'commander' AND Status = 'legal';",
+    "new": "No content warning refers to cards.hasContentWarning = 0. For commander format with legal status, filter legalities.format = 'commander' and legalities.status = 'Legal'. Percentage is 100.0 times the count without a warning divided by the total count after these filters.",
+    "evaluation": false
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      437
+    ],
+    "old": "white card borders refers to borderColor = 'white'; has full artwork refers to isFullArt = 1",
+    "new": "Black card borders refers to cards.borderColor = 'black'; full artwork refers to cards.isFullArt = 1",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      453
+    ],
+    "old": "card \"Ancestor's Chosen\" refers to name = 'Ancestor`s Chosen'",
+    "new": "The card Ancestor's Chosen refers to cards.name = 'Ancestor''s Chosen'",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      471
+    ],
+    "old": "card set \"Hauptset Zehnte Edition\" refers to translation = ' Hauptset Zehnte Edition'; expansion type refers to type",
+    "new": "The card set Hauptset Zehnte Edition refers to set_translations.translation = 'Hauptset Zehnte Edition'; expansion type refers to sets.type",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      515
+    ],
+    "old": "the oldest card refers to MIN(originalReleaseDate); mythic card refers to rarity = 'mythic'; legal play refers to status = 'legal'; play format refers to format",
+    "new": "The oldest card refers to the earliest non-null originalReleaseDate; mythic refers to rarity = 'mythic'; legal play refers to legalities.status = 'Legal'; play format refers to legalities.format",
+    "evaluation": true
+  },
+  {
+    "db": "card_games",
+    "ids": [
+      525
+    ],
+    "old": "old school format refers to format = 'oldschool'; restricted or banned refers to status = 'banned' or 'restricted'",
+    "new": "Old school format refers to legalities.format = 'oldschool'; restricted or banned refers to legalities.status IN ('Banned', 'Restricted')",
+    "evaluation": true
+  },
+  {
+    "db": "codebase_community",
+    "ids": [
+      563
+    ],
+    "old": "user no. 3025 refers to UserId = '3025'; comment at 20:29:39 on 2014/4/23 refers to CreationDate = '2014/4/23 20:29:39.0'",
+    "new": "User no. 3025 refers to comments.UserId = 3025; comment at 20:29:39 on 2014/4/23 refers to comments.CreationDate = '2014-04-23 20:29:39.0'",
+    "evaluation": true
+  },
+  {
+    "db": "codebase_community",
+    "ids": [
+      617
+    ],
+    "old": "detailed content of the comment refers to Text; created on 7/19/2010 7:37:33 PM CreationDate = 2010-07-19 19:37:33.0'",
+    "new": "Detailed content of a comment refers to comments.Text; comment created on 7/19/2010 7:37:33 PM refers to comments.CreationDate = '2010-07-19 19:37:33.0'",
+    "evaluation": true
+  },
+  {
+    "db": "codebase_community",
+    "ids": [
+      640
+    ],
+    "old": "calculation = SUBTRACT(SUM(ViewCount where DisplayName = 'Mornington'), SUM(ViewCount where DisplayName = 'Amos'));",
+    "new": "Difference in total post views for Mornington and Amos is the sum of posts.ViewCount for users.DisplayName = 'mornington' minus the sum for users.DisplayName = 'Amos'.",
+    "evaluation": false
+  },
+  {
+    "db": "superhero",
+    "ids": [
+      758
+    ],
+    "old": "185 cm tall refers to height_cm = 185; human superhero refers to race = 'human'; hair colour refers to colour where hair_colour_id = colour.id;",
+    "new": "185 cm tall refers to height_cm = 185; human superhero refers to race = 'Human'; hair colour refers to colour where hair_colour_id = colour.id;",
+    "evaluation": true
+  },
+  {
+    "db": "superhero",
+    "ids": [
+      765
+    ],
+    "old": "stealth power refers to power_name = 'stealth';",
+    "new": "stealth power refers to power_name = 'Stealth';",
+    "evaluation": false
+  },
+  {
+    "db": "superhero",
+    "ids": [
+      766
+    ],
+    "old": "highest attribute in strength refers to MAX(attribute_value) WHERE attribute_name = 'strength';",
+    "new": "highest attribute in strength refers to MAX(attribute_value) WHERE attribute_name = 'Strength';",
+    "evaluation": true
+  },
+  {
+    "db": "superhero",
+    "ids": [
+      769
+    ],
+    "old": "which superhero refers to superhero_name; most durability refers to MAX(attribute_value) WHERE attribute_name = 'durability'; published by Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "new": "which superhero refers to superhero_name; most durability refers to MAX(attribute_value) WHERE attribute_name = 'Durability'; published by Dark Horse Comics refers to publisher_name = 'Dark Horse Comics';",
+    "evaluation": true
+  },
+  {
+    "db": "superhero",
+    "ids": [
+      801
+    ],
+    "old": "ratio = DIVIDE(SUM(gender_id = 1) / SUM(gender_id = 2)); male superheroes refers to gender = 'Female'; female superheroes refers to gender = 'Male';",
+    "new": "Male superheroes correspond to gender.gender = 'Male' (gender_id = 1); female superheroes correspond to gender.gender = 'Female' (gender_id = 2). Male-to-female ratio is 1.0 times the male count divided by NULLIF(female count, 0).",
+    "evaluation": true
+  },
+  {
+    "db": "superhero",
+    "ids": [
+      803
+    ],
+    "old": "power ID refers to superpower.id; cryokinesis refers to power_name = 'cryokinesis';",
+    "new": "power ID refers to superpower.id; cryokinesis refers to power_name = 'Cryokinesis';",
+    "evaluation": true
+  },
+  {
+    "db": "superhero",
+    "ids": [
+      817
+    ],
+    "old": "blue-haired refers to colour.colour = 'blue' WHERE hair_colour_id = colour.id; male refers to gender = 'male';",
+    "new": "blue-haired refers to colour.colour = 'Blue' WHERE hair_colour_id = colour.id; male refers to gender = 'Male';",
+    "evaluation": false
+  },
+  {
+    "db": "formula_1",
+    "ids": [
+      909
+    ],
+    "old": "European Grand Prix races refers to races.name = 'European Grand Prix';percentage = divide(COUNT(races where country = Germany and name = 'Europearn Grand Prix'),COUNT(races where name = 'Europearn Grand Prix'))*100",
+    "new": "European Grand Prix refers to races.name = 'European Grand Prix'. Among those races, the percentage in Germany is 100.0 times the count with circuits.country = 'Germany' divided by the total number of those races.",
+    "evaluation": true
+  },
+  {
+    "db": "formula_1",
+    "ids": [
+      916
+    ],
+    "old": "Italian refers to nationality = 'italian'",
+    "new": "Italian drivers refers to drivers.nationality = 'Italian'",
+    "evaluation": true
+  },
+  {
+    "db": "formula_1",
+    "ids": [
+      964
+    ],
+    "old": "nationality = 'America'",
+    "new": "Drivers of American nationality refers to drivers.nationality = 'American'",
+    "evaluation": true
+  },
+  {
+    "db": "thrombosis_prediction",
+    "ids": [
+      1179
+    ],
+    "old": "diagnosed with SLE refers to Diagnosis = 'SLE'; 1994/2/19 refers to Description = '1994-02-19'; anti-Cardiolipin refers to aCL IgM; 1993/11/12 refers to Examination Date = '1993/11/12'",
+    "new": "SLE diagnosis refers to Patient.Diagnosis = 'SLE'; 1994/2/19 refers to Patient.Description = '1994-02-19'; anti-Cardiolipin antibody tests include [aCL IgA], [aCL IgG] and [aCL IgM] when no class is specified; examination on 1993/11/12 refers to Examination.[Examination Date] = '1993-11-12'",
+    "evaluation": true
+  },
+  {
+    "db": "thrombosis_prediction",
+    "ids": [
+      1189
+    ],
+    "old": "thrombosis level 2 refers to Thrombosis = 2; ANA pattern of only S refers to ANA = 'S'; average anti-Cardiolip in antibody (IgM) refers to AVG(`aCL IgM`); calculation = MULTIPLY(AVG + AVG, 0.2)",
+    "new": "Thrombosis level 2 refers to Thrombosis = 2; ANA pattern of only S refers to [ANA Pattern] = 'S'. For anti-Cardiolipin IgM more than 20% above the group average, compare [aCL IgM] against 1.2 times AVG([aCL IgM]) over the same filtered group.",
+    "evaluation": true
+  },
+  {
+    "db": "thrombosis_prediction",
+    "ids": [
+      1194
+    ],
+    "old": "PSS' refers to diagnosis; blood level of C-reactive protein de 2+refers to CRP > 2; createnine 1 refers to CRE = 1; LDH 123 refers to LDH = 123",
+    "new": "PSS refers to Examination.Diagnosis = 'PSS'; C-reactive protein grade 2+ refers to Laboratory.CRP = '2+'; creatinine 1 refers to Laboratory.CRE = 1; LDH 123 refers to Laboratory.LDH = 123",
+    "evaluation": true
+  },
+  {
+    "db": "thrombosis_prediction",
+    "ids": [
+      1265
+    ],
+    "old": "normal level of anti-ribonuclear protein refers to RNP = '-', '+-'; And'-' means 'negative'; '+-' refers to '0'; admitted to the hospital refers to Admission = '+'; Should consider DISTINCT in the final result;",
+    "new": "In this dataset, the RNP labels '-' and '+-' correspond to 'negative' and '0'. For admitted patients with either label use Laboratory.RNP IN ('negative', '0') AND Patient.Admission = '+'. Count distinct patient IDs.",
+    "evaluation": true
+  },
+  {
+    "db": "student_club",
+    "ids": [
+      1335
+    ],
+    "old": "amount spent refers to spent; spend on food in September Meeting refers to category = 'Advertisement' where event_name = 'September Meeting'",
+    "new": "Amount spent refers to budget.spent; spending on advertisement in September Meeting refers to budget.category = 'Advertisement' and event.event_name = 'September Meeting'",
+    "evaluation": true
+  },
+  {
+    "db": "student_club",
+    "ids": [
+      1338
+    ],
+    "old": "event_name = 'October Meeting' where event_date = '2019-10-08'; approved = True means expenses was approved; approved = False means expenses was not approved",
+    "new": "October Meeting on October 8, 2019 refers to event_name = 'October Meeting' and date(event_date) = '2019-10-08'. Approved expenses have expense.approved = 'true'; NULL indicates missing approval information.",
+    "evaluation": false
+  },
+  {
+    "db": "student_club",
+    "ids": [
+      1342
+    ],
+    "old": "'Poster' is an event description; on 2019/9/14 refers to event_date = '2019-09-04'",
+    "new": "Posters refers to expense.expense_description = 'Posters'; on 2019/9/4 refers to expense.expense_date = '2019-09-04'",
+    "evaluation": true
+  },
+  {
+    "db": "student_club",
+    "ids": [
+      1350
+    ],
+    "old": "'Post Cards, Posters' is an expense description; on 2019/8/20 refers to expense_date = '2019-8-20'; status of event refers to event_status",
+    "new": "Post Cards, Posters refers to expense.expense_description = 'Post Cards, Posters'; on 2019/8/20 refers to expense.expense_date = '2019-08-20'; event status refers to budget.event_status",
+    "evaluation": true
+  }
+]

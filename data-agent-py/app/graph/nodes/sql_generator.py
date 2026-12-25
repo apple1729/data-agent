@@ -56,6 +56,8 @@ async def sql_generator_node(state: AgentState) -> dict:
         )
 
         # 注意第二个位置参数是 system：Java 用的是 .system(sqlPrompt)
+        if error := state.get(StateKey.RETRY_ERROR):
+            prompt += f"\n仅修复上次技术错误，保持已批准的目标与口径。错误记录：{error}"
         raw = await asyncio.to_thread(client.chat, None, prompt)
         sql = markdown.extract_raw_text(raw).strip()
         if not sql:

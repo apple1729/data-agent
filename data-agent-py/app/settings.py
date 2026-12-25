@@ -45,6 +45,15 @@ DASHSCOPE_API_KEY = os.getenv("DASHSCOPE_API_KEY", "")
 DASHSCOPE_BASE_URL = os.getenv(
     "DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1"
 )
+CHAT_BASE_URL = os.getenv("CHAT_BASE_URL") or DASHSCOPE_BASE_URL
+CHAT_API_KEY = os.getenv("CHAT_API_KEY") or (DASHSCOPE_API_KEY if CHAT_BASE_URL == DASHSCOPE_BASE_URL else "")
+OPENROUTER_URL = "https://openrouter.ai/api/v1"
+EMBEDDING_BASE_URL = (os.getenv("EMBEDDING_BASE_URL") or DASHSCOPE_BASE_URL).rstrip("/")
+USE_OPENROUTER = EMBEDDING_BASE_URL == OPENROUTER_URL
+EMBEDDING_API_KEY = os.getenv("EMBEDDING_API_KEY") or (
+    os.getenv("OPENROUTER_API_KEY", "") if USE_OPENROUTER else
+    DASHSCOPE_API_KEY if EMBEDDING_BASE_URL == DASHSCOPE_BASE_URL.rstrip("/") else ""
+)
 CHAT_MODEL = os.getenv("CHAT_MODEL", "deepseek-v4-pro")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-v4")
 EMBEDDING_DIMENSIONS = int(os.getenv("EMBEDDING_DIMENSIONS", "1024"))

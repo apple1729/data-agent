@@ -10,6 +10,9 @@
   分支、循环、状态传递全都在真跑。
 """
 
+import asyncio
+from weakref import WeakValueDictionary
+
 import json
 import logging
 
@@ -41,8 +44,13 @@ class GraphAgentExecutor(AgentExecutor):
         # 图编译一次就够，不用每个请求都编。
         # 阶段 5 加检查点后这里要改成带 checkpointer 的编译。
         self.graph = compile_graph()
+        self._locks = WeakValueDictionary()
 
     async def execute(self, context: RequestContext, event_queue: EventQueue) -> None:
+        async with self._locks.setdefault(context.task_id, asyncio.Lock()):
+            await self._execute(context, event_queue)
+
+    async def _execute(self, context: RequestContext, event_queue: EventQueue) -> None:
         # ---- 0) 先判断这是"新任务"还是"人工审核后续跑" ----
         # 判断依据：current_task 有没有值。
         #   没有 → 新请求，从零开始跑图
@@ -92,20 +100,23 @@ class GraphAgentExecutor(AgentExecutor):
         try:
             if is_resume:
                 # ---- 续跑：先把用户的确认结果注入状态，再从断点继续 ----
-                approved = bool(metadata.get("confirmationApproved"))
-                feedback = str(metadata.get("confirmationFeedback") or "")
-                print(
-                    f"  [executor] 断点续跑：approved={approved} "
-                    f"feedback={feedback[:60]!r}"
-                )
-                await self.graph.aupdate_state(
-                    config,
-                    {
-                        StateKey.CONFIRMATION_APPROVED: approved,
-                        StateKey.CONFIRMATION_FEEDBACK: feedback,
-                    },
-                )
-                # 传给图的输入是 None —— 表示"不重新开始，从检查点接着跑"
+                snapshot = await self.graph.aget_state(config)
+                if snapshot.next != (GraphNode.HUMAN_FEEDBACK,):
+                    raise ValueError("任务未处于计划审批阶段")
+                approved = metadata.get("confirmationApproved")
+                review_id = metadata.get("approvalId")
+                if (type(approved) is not bool or not review_id
+                        or review_id != snapshot.values.get(StateKey.APPROVAL_ID)):
+                    # 旧审批请求不能替另一份计划做决定，重新展示最新候选。
+                    await _publish(updater, snapshot.values)
+                    await updater.requires_input()
+                    return
+                await self.graph.aupdate_state(config, {
+                    StateKey.REVIEW_ID: review_id,
+                    StateKey.CONFIRMATION_APPROVED: approved,
+                    StateKey.CONFIRMATION_FEEDBACK: str(metadata.get("confirmationFeedback") or ""),
+                    StateKey.TERMINATE: metadata.get("terminateTask") is True,
+                })
                 stream_input = None
             else:
                 stream_input = {
@@ -116,6 +127,7 @@ class GraphAgentExecutor(AgentExecutor):
             # ---- 3) 跑图，每跑完一个节点就往外发一条产物 ----
             # stream_mode="updates" 的返回形状：{节点名: 这个节点写入的字段}
             # 图被 interrupt_before 拦住时，这个循环会正常结束（不是异常）。
+            values = dict(snapshot.values) if is_resume else {}
             async for chunk in self.graph.astream(
                 stream_input, config=config, stream_mode="updates"
             ):
@@ -125,10 +137,23 @@ class GraphAgentExecutor(AgentExecutor):
                     # 卡片列表里塞一条垃圾。跳过它。
                     if node_name == "__interrupt__":
                         continue
+                    values.update(update or {})
+                    if node_name in (GraphNode.PLANNER, GraphNode.REPLANNER):
+                        await _publish(updater, values)
+                        continue
+                    meta = {"outputType": OUTPUT_FINISHED}
+                    if node_name == GraphNode.SUPERVISOR:
+                        meta["planning"] = {key: values.get(key) for key in (
+                            StateKey.PLAN, StateKey.PLAN_VERSION, StateKey.CURRENT_STEP,
+                            StateKey.NEXT_NODE, StateKey.COMPLETED_STEPS, StateKey.RETRY_COUNT)}
+                    if node_name == GraphNode.HUMAN_FEEDBACK:
+                        update = {StateKey.HUMAN_NEXT_NODE: update[StateKey.HUMAN_NEXT_NODE],
+                                  StateKey.CONFIRMATION_APPROVED: approved,
+                                  StateKey.CONFIRMATION_FEEDBACK: metadata.get("confirmationFeedback", "")}
+                        meta["planning"] = update
                     await updater.add_artifact(
                         parts=[Part(text=_node_output_text(node_name, update))],
-                        name=node_name,
-                        metadata={"outputType": OUTPUT_FINISHED},
+                        name=node_name, metadata=meta,
                     )
         except Exception:
             # 图里任何一个节点抛异常，都要让客户端知道（否则前端会一直转圈）
@@ -212,3 +237,17 @@ def _metadata_to_dict(metadata) -> dict:
     except Exception:  # noqa: BLE001
         logger.warning("无法解析消息的 metadata（类型 %s）", type(metadata).__name__)
         return {}
+
+async def _publish(updater, values):
+    """审批内容单独传输，避免普通节点摘要的 200 字截断。"""
+    change = values[StateKey.APPROVAL_TYPE] == "change"
+    plan = values[StateKey.PENDING_PLAN]
+    data = {StateKey.PLAN: plan, "approvalId": values[StateKey.APPROVAL_ID],
+            "version": values.get(StateKey.PLAN_VERSION, 0) + 1,
+            "completed": values.get(StateKey.COMPLETED_STEPS, 0),
+            "reason": values.get(StateKey.REPLAN_REASON, ""),
+            "previous": values.get(StateKey.APPROVED_PLAN, "")}
+    await updater.add_artifact(
+        name=GraphNode.REPLANNER if change else GraphNode.PLANNER,
+        parts=[Part(text=plan)], metadata={"outputType": OUTPUT_FINISHED, "planning": data},
+    )

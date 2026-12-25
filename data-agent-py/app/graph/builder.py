@@ -1,4 +1,4 @@
-"""图的装配：把 13 个节点和条件边连成一张图。
+"""图的装配：把 14 个节点和条件边连成一张图。
 
 对应 Java 版的 GraphConfiguration#dataAgentMainGraph。
 
@@ -30,6 +30,7 @@ from app.graph.nodes import (
     feasibility_node,
     human_feedback_node,
     planner_node,
+    replanner_node,
     python_analyze_node,
     python_execute_node,
     python_generator_node,
@@ -47,11 +48,12 @@ def build_graph() -> StateGraph:
     """装配图（还没编译）。"""
     graph = StateGraph(AgentState)
 
-    # ---------- 1) 注册 13 个节点 ----------
+    # ---------- 1) 注册 14 个节点 ----------
     graph.add_node(GraphNode.EVIDENCE_RECALL, evidence_recall_node)
     graph.add_node(GraphNode.SCHEMA_RECALL, scheme_recall_node)
     graph.add_node(GraphNode.TABLE_RELATION, table_relation_node)
     graph.add_node(GraphNode.FEASIBILITY_ASSESSMENT, feasibility_node)
+    graph.add_node(GraphNode.REPLANNER, replanner_node)
     graph.add_node(GraphNode.PLANNER, planner_node)
 
     graph.add_node(GraphNode.HUMAN_FEEDBACK, human_feedback_node)
@@ -81,6 +83,7 @@ def build_graph() -> StateGraph:
     )
 
     # ---------- 4) 规划段 ----------
+    graph.add_edge(GraphNode.REPLANNER, GraphNode.HUMAN_FEEDBACK)
     graph.add_edge(GraphNode.PLANNER, GraphNode.HUMAN_FEEDBACK)
 
     # ---------- 5) 条件边二：人工审核后去哪 ----------
@@ -88,6 +91,7 @@ def build_graph() -> StateGraph:
         GraphNode.HUMAN_FEEDBACK,
         human_feedback_edge,
         {
+            GraphNode.REPLANNER: GraphNode.REPLANNER,
             GraphNode.SUPERVISOR: GraphNode.SUPERVISOR,   # 批准 → 去干活
             GraphNode.PLANNER: GraphNode.PLANNER,         # 拒绝 → 重新做计划
             END_ARTIFACT_NAME: END,                       # 返工超限 → 收工
@@ -99,6 +103,7 @@ def build_graph() -> StateGraph:
         GraphNode.SUPERVISOR,
         supervisor_edge,
         {
+            GraphNode.REPLANNER: GraphNode.REPLANNER,
             GraphNode.SQL_GENERATION: GraphNode.SQL_GENERATION,
             GraphNode.PYTHON_GENERATION: GraphNode.PYTHON_GENERATION,
             GraphNode.REPORT_GENERATION: GraphNode.REPORT_GENERATION,

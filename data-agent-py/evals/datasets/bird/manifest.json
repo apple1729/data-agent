@@ -1,0 +1,78 @@
+{
+  "seed": 329,
+  "source_sha256": "507a3aef3ca16fc7a54a0f99fe03f35f7990439932916e84756a398303786032",
+  "scores_sha256": "6796c1daa8df2b78f1e84bc462a9c52525fb7072a04185786f3f74a36a084982",
+  "cosine": 0.87,
+  "dice": 0.8,
+  "groups": 1218,
+  "strong_pairs": 261,
+  "conservative_pairs": 149,
+  "partitions": {
+    "knowledge": {
+      "count": 1234,
+      "sha256": "06cd721de67cce051cacad60922e4b33fa917670ebdaf79d3a3ce74e160586d1",
+      "databases": {
+        "california_schools": 71,
+        "financial": 85,
+        "toxicology": 118,
+        "card_games": 154,
+        "codebase_community": 150,
+        "superhero": 104,
+        "formula_1": 139,
+        "european_football_2": 103,
+        "thrombosis_prediction": 132,
+        "student_club": 128,
+        "debit_card_specializing": 50
+      },
+      "difficulty": {
+        "simple": 744,
+        "moderate": 373,
+        "challenging": 117
+      }
+    },
+    "dev": {
+      "count": 200,
+      "sha256": "23eabb870a013f3974846093cd10a88abac8bf0002e8d0bd136b56213901bdff",
+      "databases": {
+        "california_schools": 12,
+        "financial": 14,
+        "toxicology": 17,
+        "card_games": 25,
+        "codebase_community": 23,
+        "superhero": 17,
+        "formula_1": 23,
+        "european_football_2": 17,
+        "thrombosis_prediction": 22,
+        "student_club": 21,
+        "debit_card_specializing": 9
+      },
+      "difficulty": {
+        "simple": 121,
+        "moderate": 60,
+        "challenging": 19
+      }
+    },
+    "test": {
+      "count": 100,
+      "sha256": "396a1c6558305f20fcc879c34dd3eb0e889e86d6dca27facd13c87ca54f3822d",
+      "databases": {
+        "california_schools": 6,
+        "financial": 7,
+        "toxicology": 10,
+        "card_games": 12,
+        "codebase_community": 13,
+        "superhero": 8,
+        "formula_1": 12,
+        "european_football_2": 9,
+        "thrombosis_prediction": 9,
+        "student_club": 9,
+        "debit_card_specializing": 5
+      },
+      "difficulty": {
+        "simple": 60,
+        "moderate": 31,
+        "challenging": 9
+      }
+    }
+  }
+}

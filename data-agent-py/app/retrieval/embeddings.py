@@ -1,11 +1,4 @@
-"""调 DashScope 把文本变成向量。
-
-对应 Java 版的 Spring AI EmbeddingModel。
-
-注意两个约束（都来自 DashScope）：
-  1. text-embedding-v4 一次请求最多 10 条文本
-  2. 维度固定 1024（和 pgvector 表里的 vector(1024) 必须一致）
-"""
+"""Independent embedding endpoint. BGE-M3 uses its native 1024 dimensions."""
 
 from openai import OpenAI
 
@@ -17,26 +10,33 @@ _client: OpenAI | None = None
 def _get_client() -> OpenAI:
     global _client
     if _client is None:
-        if not settings.DASHSCOPE_API_KEY:
+        if not settings.EMBEDDING_API_KEY:
             raise RuntimeError(
-                "没有配置 DASHSCOPE_API_KEY。请在 data-agent-py/.env 里填上你的 key。"
+                "没有配置向量密钥（OpenRouter 使用 OPENROUTER_API_KEY）。请在 data-agent-py/.env 里填上你的 key。"
             )
         _client = OpenAI(
-            api_key=settings.DASHSCOPE_API_KEY,
-            base_url=settings.DASHSCOPE_BASE_URL,
+            api_key=settings.EMBEDDING_API_KEY,
+            base_url=settings.EMBEDDING_BASE_URL,
         )
     return _client
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
     """把一批文本转成向量，返回顺序与输入一致。"""
+    if settings.USE_OPENROUTER and (settings.EMBEDDING_MODEL != "baai/bge-m3" or settings.EMBEDDING_DIMENSIONS != 1024):
+        raise ValueError("OpenRouter index requires baai/bge-m3 at 1024 dimensions")
     response = _get_client().embeddings.create(
         model=settings.EMBEDDING_MODEL,
         input=texts,
-        dimensions=settings.EMBEDDING_DIMENSIONS,
+        encoding_format="float",
+        **({} if settings.USE_OPENROUTER else {"dimensions": settings.EMBEDDING_DIMENSIONS}),
     )
     # API 不保证返回顺序，按 index 排序后再取
     items = sorted(response.data, key=lambda d: d.index)
+    if [item.index for item in items] != list(range(len(texts))) or any(
+        len(item.embedding) != settings.EMBEDDING_DIMENSIONS for item in items
+    ):
+        raise ValueError("Unexpected embedding count, order or dimensions")
     return [item.embedding for item in items]
 
 

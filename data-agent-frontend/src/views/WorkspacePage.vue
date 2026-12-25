@@ -64,6 +64,7 @@ const NODE_COMPONENTS: Record<string, Component> = {
   [DATA_AGENT_GRAPH_NODE.SCHEMA_RECALL]: markRaw(SchemeRecallNodeCard),
   [DATA_AGENT_GRAPH_NODE.TABLE_RELATION]: markRaw(TableRelationNodeCard),
   [DATA_AGENT_GRAPH_NODE.FEASIBILITY_ASSESSMENT]: markRaw(FeasibilityAssessmentNodeCard),
+  [DATA_AGENT_GRAPH_NODE.REPLANNER]: markRaw(PlannerNodeCard),
   [DATA_AGENT_GRAPH_NODE.PLANNER]: markRaw(PlannerNodeCard),
   [DATA_AGENT_GRAPH_NODE.HUMAN_FEEDBACK]: markRaw(HumanFeedbackNodeCard),
   [DATA_AGENT_GRAPH_NODE.SUPERVISOR]: markRaw(SupervisorTraceCard),
@@ -84,12 +85,13 @@ const NODE_META: Record<string, { label: string; phase: 'recall' | 'plan' | 'exe
   [DATA_AGENT_GRAPH_NODE.PLANNER]:                { label: 'Planner',         phase: 'plan',   idx: 5 },
   [DATA_AGENT_GRAPH_NODE.HUMAN_FEEDBACK]:         { label: 'Human Feedback',  phase: 'plan',   idx: 6 },
   [DATA_AGENT_GRAPH_NODE.SUPERVISOR]:             { label: '🧠 Supervisor',           phase: 'exec',   idx: 7 },
-  [DATA_AGENT_GRAPH_NODE.SQL_GENERATION]:         { label: 'SQL Sub-Agent · Gen',     phase: 'exec',   idx: 8 },
-  [DATA_AGENT_GRAPH_NODE.SQL_EXECUTION]:          { label: 'SQL Sub-Agent · Exec',    phase: 'exec',   idx: 9 },
-  [DATA_AGENT_GRAPH_NODE.PYTHON_GENERATION]:      { label: 'Python Sub-Agent · Gen',  phase: 'exec',   idx: 10 },
-  [DATA_AGENT_GRAPH_NODE.PYTHON_EXECUTION]:       { label: 'Python Sub-Agent · Exec', phase: 'exec',   idx: 11 },
-  [DATA_AGENT_GRAPH_NODE.PYTHON_ANALYSIS]:        { label: 'Python Sub-Agent · Ana',  phase: 'exec',   idx: 12 },
-  [DATA_AGENT_GRAPH_NODE.REPORT_GENERATION]:      { label: 'Report Sub-Agent',        phase: 'output', idx: 13 },
+  [DATA_AGENT_GRAPH_NODE.REPLANNER]:              { label: 'Replanner', phase: 'plan', idx: 8 },
+  [DATA_AGENT_GRAPH_NODE.SQL_GENERATION]:         { label: 'SQL Sub-Agent · Gen',     phase: 'exec',   idx: 9 },
+  [DATA_AGENT_GRAPH_NODE.SQL_EXECUTION]:          { label: 'SQL Sub-Agent · Exec',    phase: 'exec',   idx: 10 },
+  [DATA_AGENT_GRAPH_NODE.PYTHON_GENERATION]:      { label: 'Python Sub-Agent · Gen',  phase: 'exec',   idx: 11 },
+  [DATA_AGENT_GRAPH_NODE.PYTHON_EXECUTION]:       { label: 'Python Sub-Agent · Exec', phase: 'exec',   idx: 12 },
+  [DATA_AGENT_GRAPH_NODE.PYTHON_ANALYSIS]:        { label: 'Python Sub-Agent · Ana',  phase: 'exec',   idx: 13 },
+  [DATA_AGENT_GRAPH_NODE.REPORT_GENERATION]:      { label: 'Report Sub-Agent',        phase: 'output', idx: 14 },
 }
 
 const DEFAULT_EXAMPLES = [
@@ -118,8 +120,10 @@ const currentTaskId = ref<string>()
 const currentContextId = ref<string>()
 const conversationTurns = ref<ConversationTurn[]>([])
 const awaitingConfirmation = ref(false)
-const confirmationApproved = ref(true)
-const confirmationFeedback = ref('用户确认继续执行')
+const approvalId = ref('')
+const reviewVersion = ref(1)
+const confirmationApproved = ref<boolean | 'stop'>()
+const confirmationFeedback = ref('')
 
 const upsertStep = (
   name: string,
@@ -130,7 +134,7 @@ const upsertStep = (
   const isSubAgent = SUB_AGENT_NODES.has(name)
 
   // 普通节点（非 SubAgent）：name 即 key，直接 upsert。
-  if (!isSubAgent) {
+  if (!isSubAgent && !data.approvalId && !data.HUMAN_NEXT_NODE && !data.PLAN_NEXT_NODE) {
     const existing = steps.find((step) => step.key === name)
     if (existing) {
       existing.content += chunk
@@ -180,7 +184,7 @@ const upsertStep = (
   // 该 name 所有卡都已 success：这是新一轮调度的首个事件。
   // - FINISHED 帧（带 step）：用后端真实步骤号作 iteration。
   // - STREAMING 首 chunk（未带 step）：用“已有最大 iteration + 1”临时叠加，随后 FINISHED 会纶正。
-  const nextIteration = hasRealStep
+  const nextIteration = hasRealStep && !sameName.some((s) => s.iteration === realStepFromState)
     ? realStepFromState
     : sameName.reduce((max, s) => (s.iteration > max ? s.iteration : max), 0) + 1
   steps.push({
@@ -196,17 +200,8 @@ const upsertStep = (
 
 const isRunning = ref(false)
 
-const orderedSteps = computed(() => {
-  // 以骨架顺序为主；同一个节点名可能有多个 SubAgent 实例（多轮派发），按 iteration 升序依次出现。
-  const result: GraphStep[] = []
-  for (const node of DATA_AGENT_NODE_ORDER) {
-    const matched = steps
-      .filter((s) => s.name === node)
-      .sort((a, b) => a.iteration - b.iteration)
-    result.push(...matched)
-  }
-  return result
-})
+// 动态重规划时保留审批和执行的真实时间顺序。
+const orderedSteps = computed(() => steps)
 
 // 同一节点出现多次时的调度轮次信息，仅用于在卡片头部展示“调度 #N”徽标。
 const stepIterationBadge = (step: GraphStep) => {
@@ -226,7 +221,7 @@ const progressPercentage = computed(() => {
   return Math.round((completedStepCount.value / orderedSteps.value.length) * 100)
 })
 const isClientReady = computed(() => Boolean(client.value))
-const canSubmit = computed(() => Boolean((userInput.value ?? '').trim()) && isClientReady.value && !isRunning.value)
+const canSubmit = computed(() => Boolean((userInput.value ?? '').trim()) && isClientReady.value && !isRunning.value && !awaitingConfirmation.value)
 const workspaceStatusText = computed(() => {
   if (!isClientReady.value) return 'Connecting'
   if (isRunning.value) return 'Running'
@@ -268,8 +263,9 @@ const resetSteps = () => {
   steps.splice(0, steps.length)
   currentTaskId.value = undefined
   awaitingConfirmation.value = false
-  confirmationApproved.value = true
-  confirmationFeedback.value = '用户确认继续执行'
+  approvalId.value = ''
+  confirmationApproved.value = undefined
+  confirmationFeedback.value = ''
 }
 
 const resetConversation = () => {
@@ -370,7 +366,13 @@ const streamMessage = async (
         const artifact = event.artifact
         const artifactName = artifact.name
         const text = artifact.parts.find((p) => p.kind === 'text')?.text || ''
-        const data = artifact.parts.find((p) => p.kind === 'data')?.data
+        const data = (artifact.metadata?.planning ?? artifact.parts.find((p) => p.kind === 'data')?.data) as Record<string, unknown> | undefined
+        if (typeof data?.approvalId === 'string') {
+          approvalId.value = data.approvalId
+          reviewVersion.value = Number(data.version)
+          confirmationApproved.value = undefined
+          confirmationFeedback.value = ''
+        }
 
         // 后端在图执行结束时会发送一个 name === "__END__" 的 artifact，
         // 它代表整个 Graph 已经跑完，但不是真实节点；
@@ -417,14 +419,22 @@ const handleSend = async () => {
 }
 
 const submitConfirmation = async () => {
+  if (isRunning.value || !approvalId.value || confirmationApproved.value === undefined) return
+  const terminateTask = confirmationApproved.value === 'stop'
+  const approved = confirmationApproved.value === true
+  const feedback = confirmationFeedback.value.trim()
   awaitingConfirmation.value = false
-  const approved = confirmationApproved.value
-  const feedback = (confirmationFeedback.value || '').trim()
-  await streamMessage(feedback || (approved ? '确认继续' : '取消本次执行'), true, {
-    [DATA_AGENT_MESSAGE_METADATA.CONFIRMATION_APPROVED]: approved,
-    [DATA_AGENT_MESSAGE_METADATA.CONFIRMATION_FEEDBACK]:
-      feedback || (approved ? '用户确认继续执行' : '用户取消本次执行'),
-  })
+  try {
+    await streamMessage(feedback || (terminateTask ? '终止任务' : approved ? '批准计划' : '请修改计划'), true, {
+      approvalId: approvalId.value,
+      terminateTask,
+      [DATA_AGENT_MESSAGE_METADATA.CONFIRMATION_APPROVED]: approved,
+      [DATA_AGENT_MESSAGE_METADATA.CONFIRMATION_FEEDBACK]: feedback,
+    })
+  } catch (error) {
+    awaitingConfirmation.value = true
+    throw error
+  }
 }
 
 const goHome = () => {
@@ -543,7 +553,7 @@ onMounted(async () => {
             </div>
             <div class="composer__db">
               <span class="composer__db-label">Database</span>
-              <el-select v-model="selectedDatabase" size="default">
+              <el-select :disabled="isRunning || awaitingConfirmation" v-model="selectedDatabase" size="default">
                 <el-option
                   v-for="database in DATABASE_OPTIONS"
                   :key="database"
@@ -661,15 +671,16 @@ onMounted(async () => {
                 <el-icon><UserFilled /></el-icon>
               </div>
               <div>
-                <h3>需要人工输入</h3>
-                <p>请填写确认结果和反馈，提交后会继续执行后续节点。</p>
+                <h3>审核{{ reviewVersion > 1 ? '计划变更' : '初始计划' }} V{{ reviewVersion }}</h3>
+                <p>只有批准后，系统才会按此版本执行。</p>
               </div>
             </div>
             <div class="human-panel__field">
               <span class="human-panel__label">确认结果</span>
               <el-radio-group v-model="confirmationApproved">
-                <el-radio :value="true">确认继续</el-radio>
-                <el-radio :value="false">取消执行</el-radio>
+                <el-radio :value="true">批准计划</el-radio>
+                <el-radio :value="false">退回修改</el-radio>
+                <el-radio value="stop">终止任务</el-radio>
               </el-radio-group>
             </div>
             <div class="human-panel__field">
@@ -682,8 +693,8 @@ onMounted(async () => {
                 placeholder="请输入反馈内容"
               />
             </div>
-            <el-button type="primary" :loading="isRunning" @click="submitConfirmation">
-              提交人工输入
+            <el-button type="primary" :loading="isRunning" :disabled="!approvalId || confirmationApproved === undefined" @click="submitConfirmation">
+              提交决定
             </el-button>
           </div>
 
@@ -695,7 +706,7 @@ onMounted(async () => {
             </div>
             <div class="empty__title">Awaiting Pipeline</div>
             <div class="empty__desc">
-              选择示例问题或输入自定义需求，点击 <strong>Run Pipeline</strong> 即可观察 13 个节点的实时执行轨迹。
+              选择示例问题或输入自定义需求，点击 <strong>Run Pipeline</strong> 即可观察 14 个节点的实时执行轨迹。
             </div>
             <div class="empty__phases">
               <span class="empty__phase empty__phase--cyan">Retrieval</span>
@@ -786,12 +797,12 @@ onMounted(async () => {
             <text x="100" y="104" class="mm-phase mm-phase--plan">PLANNING</text>
 
             <rect
-              v-for="(node, i) in [DATA_AGENT_GRAPH_NODE.FEASIBILITY_ASSESSMENT, DATA_AGENT_GRAPH_NODE.PLANNER, DATA_AGENT_GRAPH_NODE.HUMAN_FEEDBACK]"
+              v-for="(node, i) in [DATA_AGENT_GRAPH_NODE.FEASIBILITY_ASSESSMENT, DATA_AGENT_GRAPH_NODE.PLANNER, DATA_AGENT_GRAPH_NODE.REPLANNER, DATA_AGENT_GRAPH_NODE.HUMAN_FEEDBACK]"
               :key="`p-${i}`"
-              :x="70" :y="110 + i * 18" width="60" height="14" rx="3"
+              :x="70" :y="108 + i * 15" width="60" height="13" rx="3"
               :class="['mm-node', `mm-node--${stepStatusMap[node]}`, { 'mm-node--active': activeNode === node }]"
             />
-            <text v-for="(node, i) in ['Feasibility', 'Planner', 'Human']" :key="`pt-${i}`" :x="100" :y="120 + i * 18" class="mm-text">
+            <text v-for="(node, i) in ['Feasibility', 'Planner', 'Replanner', 'Human']" :key="`pt-${i}`" :x="100" :y="117 + i * 15" class="mm-text">
               {{ node }}
             </text>
 

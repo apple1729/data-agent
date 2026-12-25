@@ -54,6 +54,11 @@ const parsedPlan = computed<StructuredPlan | null>(() => {
   }
 })
 
+const previous = computed<PlanStep[]>(() => {
+  const raw = typedData.value.previous
+  if (typeof raw !== 'string' || !raw) return []
+  return (JSON.parse(raw) as StructuredPlan).execution_plan ?? []
+})
 const thoughtProcess = computed(() => parsedPlan.value?.thought_process || '')
 const executionPlan = computed<PlanStep[]>(() => {
   const plan = parsedPlan.value?.execution_plan
@@ -78,21 +83,28 @@ const executionPlan = computed<PlanStep[]>(() => {
     <div class="planner-card__notice">
       <span class="planner-card__notice-icon">i</span>
       <span class="planner-card__notice-text">
-        以下为 <strong>草稿计划</strong>（仅供人工审核参考）。批准后实际执行由 <strong>Supervisor</strong> 基于每轮结果
-        <strong>动态派单</strong>，不会严格按下述步骤顺序执行。
+        <strong>候选计划 V{{ typedData.version }}</strong> · 提交时已完成 {{ typedData.completed }} 步。批准后才会生效。
+        <span v-if="typedData.reason">调整原因：{{ typedData.reason }}</span>
       </span>
     </div>
 
+    <details v-if="previous.length" class="planner-card__section">
+      <summary>查看变更前的计划（含被移除的步骤）</summary>
+      <pre class="planner-card__text">{{ JSON.stringify(previous, null, 2) }}</pre>
+    </details>
     <div v-if="thoughtProcess" class="planner-card__section">
       <div class="planner-card__label">思考过程</div>
       <div class="planner-card__text">{{ thoughtProcess }}</div>
     </div>
 
     <div v-if="executionPlan.length" class="planner-card__section">
-      <div class="planner-card__label">建议步骤（草稿）</div>
+      <div class="planner-card__label">提交审核的步骤</div>
       <div class="planner-card__steps">
         <article v-for="(item, index) in executionPlan" :key="`step-${index}`" class="planner-step">
-          <div class="planner-step__title">Step {{ item.step ?? index + 1 }}</div>
+          <div class="planner-step__title">Step {{ item.step ?? index + 1 }}
+            <span v-if="index < Number(typedData.completed)"> · 已完成</span>
+            <span v-else-if="previous.length && !previous[index]"> · 新增</span>
+            <span v-else-if="previous[index] && JSON.stringify(previous[index]) !== JSON.stringify(item)"> · 调整</span></div>
           <div class="planner-step__tool">{{ item.tool_to_use || '-' }}</div>
           <pre v-if="item.tool_parameters" class="planner-step__params">{{
             JSON.stringify(item.tool_parameters, null, 2)

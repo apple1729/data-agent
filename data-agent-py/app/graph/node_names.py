@@ -9,7 +9,7 @@ NODE_COMPONENTS 表里查渲染组件（见前端 WorkspacePage.vue）。
 
 
 class GraphNode:
-    """13 个节点的名字，一字不差地对齐前端写死的映射表。
+    """14 个节点的名字，一字不差地对齐前端写死的映射表。
 
     右边是每个节点的一句话说明。整条流水线分三段（下面用分隔线标出）：
       第一段摸家底 → 第二段想方案并交人拍板 → 第三段由主管派活干活。
@@ -22,6 +22,7 @@ class GraphNode:
 
     # -------------------- 第二段：想方案 + 人工拍板 --------------------
     FEASIBILITY_ASSESSMENT = "FEASIBILITY_ASSESSMENT_NODE"  # 可行性评估：判断这问题能不能用数据分析回答
+    REPLANNER = "REPLANNER_NODE"
     PLANNER = "PLANNER_NODE"                                # 任务规划：拆解成一步步的执行计划
     HUMAN_FEEDBACK = "HUMAN_FEEDBACK_NODE"                  # 人工审核：计划拿给人看，等同意/不同意（图中断点）
 
@@ -48,6 +49,7 @@ NODE_ORDER = [
     GraphNode.PLANNER,
     GraphNode.HUMAN_FEEDBACK,
     GraphNode.SUPERVISOR,
+    GraphNode.REPLANNER,
     GraphNode.SQL_GENERATION,
     GraphNode.SQL_EXECUTION,
     GraphNode.PYTHON_GENERATION,

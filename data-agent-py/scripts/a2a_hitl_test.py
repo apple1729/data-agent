@@ -23,7 +23,7 @@ QUESTION = "highest eligible free rate for K-12 students in Alameda County"
 DB = "california_schools"
 
 
-def send(message: dict, label: str) -> tuple[str | None, str | None, list[str]]:
+def send(message: dict, label: str) -> tuple[str | None, str | None, list[str], str | None]:
     """发一次请求，打印事件流，返回 (task_id, context_id, 状态列表)。
 
     【为什么两个 id 都要记住】
@@ -47,6 +47,7 @@ def send(message: dict, label: str) -> tuple[str | None, str | None, list[str]]:
     context_id: str | None = None
     states: list[str] = []
 
+    approval_id = None
     with httpx.stream("POST", URL, json=body, timeout=600) as response:
         for raw in response.iter_lines():
             if not raw.startswith("data:"):
@@ -74,6 +75,8 @@ def send(message: dict, label: str) -> tuple[str | None, str | None, list[str]]:
                 task_id = task_id or result["id"]
 
             if kind == "artifact-update":
+                info = result["artifact"].get("metadata", {}).get("planning", {})
+                approval_id = info.get("approvalId") or approval_id
                 print(f"  artifact  {result['artifact'].get('name')}")
             elif kind == "status-update":
                 state = result["status"]["state"]
@@ -82,7 +85,7 @@ def send(message: dict, label: str) -> tuple[str | None, str | None, list[str]]:
             else:
                 print(f"  {kind}")
 
-    return task_id, context_id, states
+    return task_id, context_id, states, approval_id
 
 
 def main() -> None:
@@ -94,7 +97,7 @@ def main() -> None:
     args = parser.parse_args()
 
     # ---------- 第 1 次请求 ----------
-    task_id, context_id, states = send(
+    task_id, context_id, states, approval_id = send(
         {
             "messageId": "m1",
             "role": "user",
@@ -121,7 +124,7 @@ def main() -> None:
         feedback = "用户确认继续执行" if approved else pending_reject
         pending_reject = None  # 只在第一轮拒绝，后面都批准
 
-        _, _, states = send(
+        _, _, states, approval_id = send(
             {
                 "messageId": f"m{round_no}",
                 "role": "user",
@@ -131,6 +134,7 @@ def main() -> None:
                 "metadata": {
                     "databaseId": DB,
                     "confirmationApproved": approved,
+                    "approvalId": approval_id,
                     "confirmationFeedback": feedback,
                 },
                 "parts": [{"kind": "text", "text": feedback}],

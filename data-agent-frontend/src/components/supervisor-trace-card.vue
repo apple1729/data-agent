@@ -54,7 +54,7 @@ const plan = computed<PlanShape | null>(() => {
 
 const traceSteps = computed<ExecutionStep[]>(() => {
   const steps = plan.value?.execution_plan
-  return Array.isArray(steps) ? steps : []
+  return Array.isArray(steps) ? steps.slice(0, currentStep.value ?? 0) : []
 })
 
 interface AgentSpec {
@@ -116,7 +116,9 @@ const agentStatusText = (key: string) => {
         <span class="sv-card__chip">MULTI-AGENT · SUPERVISOR</span>
         <h3 class="sv-card__title">{{ displayName }}</h3>
         <p class="sv-card__subtitle">
-          中枢节点动态决策派单，按需调度 Sub-Agent。
+          计划 V{{ typedData.PLAN_VERSION }} · 已完成 {{ typedData.COMPLETED_STEPS }} 步
+          <span v-if="nextNode === 'REPLANNER_NODE'"> · 申请调整计划</span>
+          <span v-else-if="typedData.RETRY_COUNT"> · 原步重试 {{ typedData.RETRY_COUNT }}</span>
         </p>
       </div>
       <div class="sv-card__meta">

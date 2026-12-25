@@ -8,6 +8,7 @@ Java 版这张表是 Spring AI 启动时自动建的，Python 版没有那套机
 
 import json
 import uuid
+from functools import lru_cache
 
 from sqlalchemy import text
 
@@ -33,10 +34,14 @@ CREATE INDEX IF NOT EXISTS idx_vector_store_embedding
 def init_schema() -> None:
     """建向量表。重复执行安全。"""
     with engine.begin() as conn:
+        fresh = not conn.scalar(text("SELECT to_regclass('vector_store')"))
         # DDL 里有多条语句，psycopg 需要分开执行
         for statement in _DDL.split(";"):
             if statement.strip():
                 conn.execute(text(statement))
+        if fresh and settings.USE_OPENROUTER:
+            conn.execute(text("COMMENT ON COLUMN vector_store.embedding IS 'openrouter:baai/bge-m3:1024'"))
+        ensure_index.cache_clear()
 
 
 def add_documents(docs: list[VectorDocument], embeddings: list[list[float]]) -> None:
@@ -46,6 +51,7 @@ def add_documents(docs: list[VectorDocument], embeddings: list[list[float]]) -> 
     if len(docs) != len(embeddings):
         raise ValueError(f"文档数({len(docs)})和向量数({len(embeddings)})不一致")
 
+    ensure_index()
     rows = [
         {
             "id": str(uuid.uuid4()),
@@ -111,6 +117,17 @@ def count() -> int:
         return conn.execute(text("SELECT count(*) FROM vector_store")).scalar_one()
 
 
+@lru_cache(maxsize=1)
+def ensure_index():
+    with engine.connect() as conn:
+        model = conn.scalar(text("""
+            SELECT col_description(attrelid, attnum) FROM pg_attribute
+            WHERE attrelid = 'vector_store'::regclass AND attname = 'embedding'
+        """))
+    if (model == "openrouter:baai/bge-m3:1024") != settings.USE_OPENROUTER:
+        raise RuntimeError("Embedding model does not match the stored index")
+
+
 def search_by_text(
     query: str,
     database_id: str,
@@ -123,6 +140,7 @@ def search_by_text(
     """
     from app.retrieval import embeddings
 
+    ensure_index()
     query_vector = embeddings.embed_one(query)
     return search(query_vector, database_id, vector_type, top_k)
 

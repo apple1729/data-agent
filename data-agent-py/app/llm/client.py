@@ -21,13 +21,13 @@ _client: OpenAI | None = None
 def _get_client() -> OpenAI:
     global _client
     if _client is None:
-        if not settings.DASHSCOPE_API_KEY:
+        if not settings.CHAT_API_KEY:
             raise RuntimeError(
-                "没有配置 DASHSCOPE_API_KEY。请在 data-agent-py/.env 里填上你的 key。"
+                "没有配置 CHAT_API_KEY。请在 data-agent-py/.env 里填上你的 key。"
             )
         _client = OpenAI(
-            api_key=settings.DASHSCOPE_API_KEY,
-            base_url=settings.DASHSCOPE_BASE_URL,
+            api_key=settings.CHAT_API_KEY,
+            base_url=settings.CHAT_BASE_URL,
         )
     return _client
 
@@ -58,7 +58,9 @@ def chat(prompt: str | None = None, system: str | None = None) -> str:
     response = _get_client().chat.completions.create(
         model=settings.CHAT_MODEL,
         messages=messages,
-        extra_body={"enable_thinking": False},
+        extra_body=({"thinking": {"type": "disabled"}}
+                    if settings.CHAT_BASE_URL.rstrip("/") == "https://api.deepseek.com"
+                    else {"enable_thinking": False}),
     )
     content = response.choices[0].message.content or ""
     logger.debug("LLM 返回 %d 字符", len(content))

@@ -11,6 +11,8 @@
   改了就和分析不上了。
 """
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -103,21 +105,7 @@ class Plan(BaseModel):
 
 
 class SupervisorDecision(BaseModel):
-    """Supervisor 单轮决策的输出。对应 Java 的 SupervisorNode.SupervisorDecision。"""
+    """调度只决定动作，具体工具和参数来自批准版本。"""
 
-    thought: str = Field(default="", description="简要描述你为什么这样决策")
-    next_agent: str = Field(
-        default="",
-        description="下一个要派遣的 Sub-Agent，可选："
-        "SQL_GENERATION / PYTHON_GENERATION / REPORT_GENERATION / END",
-    )
-    task_instruction: str = Field(
-        default="", description="派给该 Sub-Agent 的任务指令（SQL/Python 节点会读这个）"
-    )
-    summary_and_recommendations: str = Field(
-        default="",
-        description="仅当 next_agent=REPORT_GENERATION 时填写，作为报告大纲",
-    )
-    finished: bool = Field(
-        default=False, description="整个任务是否已完成；填 true 时流程走向结束"
-    )
+    action: Literal["EXECUTE", "RETRY", "REPLAN"]
+    reason: str = Field(default="", description="需要调整计划时说明原因")
