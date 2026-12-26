@@ -35,7 +35,7 @@ Set-Location .\data-agent-py
 * 检索按任务标注评分。表取前 1、3、10 条，字段取前 30 条，最终 Schema 单独计算。名称忽略大小写，取前 K 后去重。召回率为命中数除以标注数，精确率为命中数除以返回项数。字段只衡量已标注的必要字段，不能覆盖所有可替代 SQL 写法。无标注、Mock 未检索或 UUID 无法解析时不评分。报告均值只纳入有数据的任务，n 是有效样本数。
 * 调度遵守率为按批准顺序派发正确工具的次数除以工具派发次数。规则检查另外核对审批编号、计划内容与版本、Worker 指令、Python 前置 SQL、报告存在性及澄清限制。通过检查仅表示记录符合这些规则。任务内重试和调整次数分开统计。
 * Live 的调用次数按 SDK create 调用统计，内部 HTTP 重试不单独计数。Token 从响应 usage 读取。可在 live 命令追加 --prices 并依次给出每百万聊天输入、聊天输出、嵌入输入 Token 的单价。估算成本为三项用量与单价乘积之和除以一百万，不含阶梯价和缓存优惠。价格或所需数据缺失时显示 —。Mock 没有真实用量。
-* 对比命令为 `python -m evals compare --base <旧运行ID> --candidate <新运行ID>`。仅比较相同模式、题目、评分规则、重复序号、数据库快照的可判定 SQL 结果。输出在新实验的 compare 子目录。comparison.md 开头的匹配次数以输入一致的全部样本为分母，崩溃和未评分的算没匹配，所以修好的崩溃也能看出来。comparison.json 区分 improvement、regression、stable_pass、stable_fail 以及无法配对、输入变化和未评分的样本。请另行核对两次实验模型和其他参数是否符合对照设计。
+* 对比命令为 `python -m evals compare --base <旧运行ID> --candidate <新运行ID>`。仅比较相同模式、题目、评分规则、重复序号、数据库快照的可判定 SQL 结果。输出在新实验的 compare 子目录。comparison.md 开头的匹配次数以输入一致的全部样本为分母，崩溃和未评分的算没匹配，所以修好的崩溃也能看出来。comparison.json 区分 improvement、regression、stable_pass、stable_fail 以及无法配对、输入变化和未评分的样本。请另行核对两次实验模型和其他参数是否符合对照设计。评测 `eval-v1` 和 `eval-v2` 两个分支的完整步骤见 [COMPARE.md](./COMPARE.md)。
 
 ## BIRD 留出集和评测库
 
