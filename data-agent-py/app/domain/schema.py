@@ -26,6 +26,11 @@ class DbColumnView(BaseModel):
     type: str = ""
     description: str = ""
     isPrimaryKey: bool = False  # noqa: N815 - 故意用驼峰，对齐 JSON 字段名
+    # 下面几项由 app/db/column_notes.py 补上
+    values: str = ""   # 编码或取值的含义
+    examples: list[str | int | float] = Field(default_factory=list)
+    examplesComplete: bool = False  # noqa: N815 - examples 是不是已经列全
+    note: str = ""   # 会影响 SQL 对错的提示，例如日期存成了什么格式
 
 
 class DbTableView(BaseModel):
@@ -73,24 +78,24 @@ class Schema(BaseModel):
     databaseId: str = ""  # noqa: N815
     dbTables: list[DbTableView] = Field(default_factory=list)  # noqa: N815
     dbForeignKeys: list[DbForeignKeyView] = Field(default_factory=list)  # noqa: N815
-    enableExampleSampling: bool = False  # noqa: N815
 
     def build_scheme_prompt(self) -> str:
         """渲染成给大模型看的文字格式。
 
         输出长得像这样：
-            【DB_ID】 california_schools
-            # Table: frpm
+            【DB_ID】 financial
+            # Table: loan
             [
-            (CDSCode: text
-            , CDSCode, primaryKey, Examples: []),
+            (loan_id: integer, loan id, primaryKey),
+            (status: text, repayment status, Values: 'A' stands for contract finished, no problems;
+             All values: ['A', 'B', 'C', 'D']),
             ...
             ]
             【Foreign keys】
-            satscores.cdsc = schools.CDSCode
+            loan.account_id = account.account_id
 
-        格式是照抄 Java 的 Schema.buildSchemePrompt()——
-        格式一变，模型的表现可能就跟着变，所以尽量别动。
+        大体格式照抄 Java 的 Schema.buildSchemePrompt()。Java 版的 Examples 恒为空，
+        这里填上真实取值，写成能直接放进 SQL 的样子：文本带引号，数字不带。
         """
         parts: list[str] = [f"【DB_ID】 {self.databaseId}\n"]
 
@@ -107,14 +112,24 @@ class Schema(BaseModel):
 
     @staticmethod
     def _build_table_prompt(table: DbTableView) -> str:
-        primary_keys = {c.name for c in table.columns if c.isPrimaryKey}
         builder = [f"# Table: {table.name}\n[\n"]
         for column in table.columns:
-            line = f"({column.name}: {column.type}\n, {column.description}, "
-            if column.name in primary_keys:
-                line += "primaryKey, "
-            # enableExampleSampling 关着，示例恒为空——跟 Java 默认行为一致
-            line += "Examples: []),\n"
-            builder.append(line)
+            parts = [f"{column.name}: {column.type}"]
+            if column.description:
+                parts.append(column.description)
+            if column.isPrimaryKey:
+                parts.append("primaryKey")
+            if column.values:
+                parts.append(f"Values: {column.values}")
+            if column.examples:
+                label = "All values" if column.examplesComplete else "Examples"
+                parts.append(f"{label}: [{', '.join(map(_literal, column.examples))}]")
+            if column.note:
+                parts.append(f"Note: {column.note}")
+            builder.append(f"({', '.join(parts)}),\n")
         builder.append("]\n")
         return "".join(builder)
+
+
+def _literal(value: str | int | float) -> str:
+    return "'" + value.replace("'", "''") + "'" if isinstance(value, str) else str(value)

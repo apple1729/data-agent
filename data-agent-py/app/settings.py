@@ -79,3 +79,5 @@ PYTHON_SANDBOX_TIMEOUT = int(os.getenv("DATA_AGENT_PYTHON_TIMEOUT", "60"))
 DATA_DIR = PROJECT_ROOT / "data" / "bird"
 # BIRD 的物理数据库目录（11 个 SQLite 文件，执行 SQL 时用）
 BIRD_DB_DIR = DATA_DIR / "dev_databases"
+# 整理好的字段说明和取值概况，随代码提交（由 scripts/build_column_notes.py 生成）
+COLUMN_NOTES = DATA_DIR / "column_notes.json"

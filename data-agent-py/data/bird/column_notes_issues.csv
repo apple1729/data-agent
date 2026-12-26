@@ -1,0 +1,999 @@
+﻿编号,库,表,列,类别,原文,处理后,依据,状态
+ENC-31e6f0bd,california_schools,frpm,,文件编码,frpm.csv 有 10 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-cdb5ef77,california_schools,frpm,,文件编码,frpm.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+WRT-6197d451,california_schools,frpm,,写法提醒,27 个列名含空格或符号，如 'Academic Year'、'County Code'、'District Code' 等 27 种,SQL 里要加引号,不加引号就报错,只登记
+NOD-3cb149db,california_schools,frpm,2013-14 CALPADS Fall 1 Certification Status,说明缺失,2013-14 CALPADS Fall 1 Certification Status,,官方只重复了列名,只登记
+TYP-5c9b7207,california_schools,frpm,Academic Year,类型标注不符,frpm.csv 写 integer,以 SQLite 为准：TEXT,frpm.csv 第 3 行；PRAGMA table_info,已处理
+NOD-7b6026ef,california_schools,frpm,Academic Year,说明缺失,Academic Year,,官方只重复了列名,只登记
+TYP-e2ade51d,california_schools,frpm,CDSCode,类型标注不符,frpm.csv 写 integer,以 SQLite 为准：TEXT,frpm.csv 第 2 行；PRAGMA table_info,已处理
+NOD-8db325a1,california_schools,frpm,CDSCode,说明缺失,CDSCode,,官方只重复了列名,只登记
+WRT-14a0b2f3,california_schools,frpm,CDSCode,写法提醒,CDSCode,写入提示：14 位文本，前导 0 不能丢；=县 2 位+学区 5 位+学校 7 位,"实测 9986, 9986 ← SELECT count(*),sum(""County Code""=substr(CDSCode,1,2) AND ""District Code""=CAST(substr(CDSCode,3,5) AS INT) AND ""School Code""=substr(CDSCode,8)) FROM frpm",已处理
+NOD-90d22a0a,california_schools,frpm,Charter Funding Type,说明缺失,Charter Funding Type,,官方只重复了列名,只登记
+SYN-3d1a7e51,california_schools,frpm,Charter Funding Type,同义列,Charter Funding Type,写入提示：与 schools.FundingType 同义（95% 相同）,"实测 95 ← SELECT CAST(100.0*sum(f.""Charter Funding Type"" IS s.FundingType)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""Charter Funding Type"",s.FundingType) IS NOT NULL",已处理
+NOD-4ee9151f,california_schools,frpm,Charter School (Y/N),说明缺失,Charter School (Y/N),,官方只重复了列名,只登记
+SYN-9a7a796d,california_schools,frpm,Charter School (Y/N),同义列,0: N;\n1: Y,写入提示：与 schools.Charter 同义（99% 相同）,"实测 99 ← SELECT CAST(100.0*sum(f.""Charter School (Y/N)"" IS s.Charter)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""Charter School (Y/N)"",s.Charter) IS NOT NULL",已处理
+NOD-e7784883,california_schools,frpm,Charter School Number,说明缺失,Charter School Number,,官方只重复了列名,只登记
+NUM-98172dce,california_schools,frpm,Charter School Number,数字存文本,带前导 0 的编码，如 '0756',写入提示,整表统计,已处理
+SYN-b5ac7a69,california_schools,frpm,Charter School Number,同义列,Charter School Number,写入提示：与 schools.CharterNum 同义（95% 相同）,"实测 95 ← SELECT CAST(100.0*sum(f.""Charter School Number"" IS s.CharterNum)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""Charter School Number"",s.CharterNum) IS NOT NULL",已处理
+WRT-dac72c39,california_schools,frpm,Charter School Number,写法提醒,Charter School Number,写入提示：含 '00D2' 这类非数字编号,"实测 18 ← SELECT sum(""Charter School Number"" GLOB '*[A-Z]*') FROM ""frpm""",已处理
+TYP-297ed484,california_schools,frpm,County Code,类型标注不符,frpm.csv 写 integer,以 SQLite 为准：TEXT,frpm.csv 第 4 行；PRAGMA table_info,已处理
+NOD-7f31bc75,california_schools,frpm,County Code,说明缺失,County Code,,官方只重复了列名,只登记
+NUM-f2a43d74,california_schools,frpm,County Code,数字存文本,带前导 0 的编码，如 '01',写入提示,整表统计,已处理
+ERR-f86091e2,california_schools,frpm,County Name,说明错误,County Code,删去,官方说明写成 County Code，实际是县名（Los Angeles 等 58 种），删去,已处理
+SYN-a5847be0,california_schools,frpm,County Name,同义列,County Code,写入提示：与 schools.County 同义（100% 相同）,"实测 100 ← SELECT CAST(100.0*sum(f.""County Name"" IS s.County)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""County Name"",s.County) IS NOT NULL",已处理
+NOD-1e422310,california_schools,frpm,District Code,说明缺失,District Code,,官方只重复了列名,只登记
+COL-e2ffa7bb,california_schools,frpm,District Name,列名对不上,'District Name ','District Name',frpm.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-ea569101,california_schools,frpm,District Name,说明缺失,District Name,,官方只重复了列名,只登记
+SYN-c27dbd67,california_schools,frpm,District Name,同义列,District Name,写入提示：与 schools.District 同义（100% 相同）,"实测 100 ← SELECT CAST(100.0*sum(f.""District Name"" IS s.District)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""District Name"",s.District) IS NOT NULL",已处理
+NOD-ea83faa5,california_schools,frpm,District Type,说明缺失,District Type,,官方只重复了列名,只登记
+SYN-4294a312,california_schools,frpm,District Type,同义列,District Type,写入提示：与 schools.DOCType 同义（100% 相同）,"实测 100 ← SELECT CAST(100.0*sum(f.""District Type"" IS s.DOCType)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""District Type"",s.DOCType) IS NOT NULL",已处理
+NOD-8627b051,california_schools,frpm,Educational Option Type,说明缺失,Educational Option Type,,官方只重复了列名,只登记
+SYN-b14663a2,california_schools,frpm,Educational Option Type,同义列,Educational Option Type,写入提示：与 schools.EdOpsName 同义（99% 相同）,"实测 99 ← SELECT CAST(100.0*sum(f.""Educational Option Type"" IS s.EdOpsName)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""Educational Option Type"",s.EdOpsName) IS NOT NULL",已处理
+NOD-f20e7330,california_schools,frpm,Enrollment (Ages 5-17),说明缺失,Enrollment (Ages 5-17),,官方只重复了列名,只登记
+NOD-1109826a,california_schools,frpm,Enrollment (K-12),说明缺失,Enrollment (K-12),,官方只重复了列名,只登记
+SPL-2a1af49f,california_schools,frpm,Enrollment (K-12),错别字,12nd,12th,序数词拼写,已处理
+EDT-b3d6c8dc,california_schools,frpm,FRPM Count (Ages 5-17),说明整理,,Free or Reduced Price Meal Count (Ages 5-17),官方为空；FRPM 的展开取自同一文件 FRPM Count (K-12) 行,已处理
+NOD-25b6af83,california_schools,frpm,Free Meal Count (Ages 5-17),说明缺失,Free Meal Count (Ages 5-17),,官方只重复了列名,只登记
+NOD-d2978f41,california_schools,frpm,Free Meal Count (K-12),说明缺失,Free Meal Count (K-12),,官方只重复了列名,只登记
+NOD-0f5d61ca,california_schools,frpm,High Grade,说明缺失,High Grade,,官方只重复了列名,只登记
+EDT-025182b0,california_schools,frpm,High Grade,说明整理,17 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+NUM-288ca359,california_schools,frpm,High Grade,数字存文本,High Grade,写入提示：文本，含 K、P、Adult，不能直接按数字比大小,"实测 55 ← SELECT sum(""High Grade"" IN ('K','P','Adult')) FROM frpm",已处理
+NOD-95153859,california_schools,frpm,IRC,说明缺失,,,官方为空,只登记
+EDT-8727a29e,california_schools,frpm,IRC,说明整理,Not useful,,这是标注者的看法，不解释取值,已处理
+COD-e9a28532,california_schools,frpm,IRC,编码对照,编码列，取值 '0'、'1',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+NOD-3667934b,california_schools,frpm,Low Grade,说明缺失,Low Grade,,官方只重复了列名,只登记
+EDT-1e07436a,california_schools,frpm,Low Grade,说明整理,15 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+NUM-e0095ebb,california_schools,frpm,Low Grade,数字存文本,Low Grade,写入提示：文本，含 K、P、Adult，不能直接按数字比大小,"实测 6241 ← SELECT sum(""Low Grade"" IN ('K','P','Adult')) FROM frpm",已处理
+NOD-5d8ebdfa,california_schools,frpm,NSLP Provision Status,说明缺失,NSLP Provision Status,,官方只重复了列名,只登记
+COD-a386b88f,california_schools,frpm,NSLP Provision Status,编码对照,编码列，取值 'Provision 2'、'Breakfast Provision 2'、'CEP'、'Multiple Provision Types'、'Provision 1'、'Lunch Provision 2'、'Provision 3',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+NOD-33f6b4c8,california_schools,frpm,Percent (%) Eligible FRPM (Ages 5-17),说明缺失,,,官方为空,只登记
+WRT-bce143d1,california_schools,frpm,Percent (%) Eligible FRPM (Ages 5-17),写法提醒,,写入提示：0–1 的小数，不是 0–100,"实测 1 ← SELECT max(""Percent (%) Eligible FRPM (Ages 5-17)"")<=1 FROM frpm",已处理
+NOD-eca2085d,california_schools,frpm,Percent (%) Eligible FRPM (K-12),说明缺失,,,官方为空,只登记
+WRT-2a008fde,california_schools,frpm,Percent (%) Eligible FRPM (K-12),写法提醒,,写入提示：0–1 的小数，不是 0–100,"实测 1 ← SELECT max(""Percent (%) Eligible FRPM (K-12)"")<=1 FROM frpm",已处理
+COL-e7932767,california_schools,frpm,Percent (%) Eligible Free (Ages 5-17),列名对不上,' Percent (%) Eligible Free (Ages 5-17)','Percent (%) Eligible Free (Ages 5-17)',frpm.csv 第 27 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-4bd3d442,california_schools,frpm,Percent (%) Eligible Free (Ages 5-17),说明缺失,,,官方为空,只登记
+WRT-72e0906a,california_schools,frpm,Percent (%) Eligible Free (Ages 5-17),写法提醒,,写入提示：0–1 的小数，不是 0–100,"实测 1 ← SELECT max(""Percent (%) Eligible Free (Ages 5-17)"")<=1 FROM frpm",已处理
+NOD-e7ee4560,california_schools,frpm,Percent (%) Eligible Free (K-12),说明缺失,,,官方为空,只登记
+SYN-27a7a93a,california_schools,frpm,Percent (%) Eligible Free (K-12),同义列,等于 Free Meal Count (K-12) / Enrollment (K-12),核实列之间的计算关系，无需处理,"实测 9930, 9930 ← SELECT count(""Percent (%) Eligible Free (K-12)""),sum(abs(""Percent (%) Eligible Free (K-12)""-""Free Meal Count (K-12)""/""Enrollment (K-12)"")<1e-9) FROM frpm",只登记
+WRT-1f5ded83,california_schools,frpm,Percent (%) Eligible Free (K-12),写法提醒,,写入提示：0–1 的小数，不是 0–100,"实测 1 ← SELECT max(""Percent (%) Eligible Free (K-12)"")<=1 FROM frpm",已处理
+COL-41761ee3,california_schools,frpm,School Code,列名对不上,'School Code ','School Code',frpm.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+TYP-88b77193,california_schools,frpm,School Code,类型标注不符,frpm.csv 写 integer,以 SQLite 为准：TEXT,frpm.csv 第 6 行；PRAGMA table_info,已处理
+NOD-e6e0bedf,california_schools,frpm,School Code,说明缺失,School Code,,官方只重复了列名,只登记
+NUM-1be66b27,california_schools,frpm,School Code,数字存文本,带前导 0 的编码，如 '0000000',写入提示,整表统计,已处理
+ROW-edbf1c1a,california_schools,frpm,School Code,行含义,School Code,写入提示：'0000000' 是学区办公室行（45 行）,"实测 45, 45 ← SELECT count(*),sum(""School Name""='District Office') FROM frpm WHERE ""School Code""='0000000'",已处理
+NOD-ac6f9e8d,california_schools,frpm,School Name,说明缺失,School Name,,官方只重复了列名,只登记
+VAR-c9bb6557,california_schools,frpm,School Name,取值不统一,1 组只差大小写或空格，如 'Reach Academy'、'REACH Academy',保留原值，只登记,整表统计,只登记
+SYN-449a4e11,california_schools,frpm,School Name,同义列,School Name,写入提示：与 schools.School 同义（97% 相同）,"实测 97 ← SELECT CAST(100.0*sum(f.""School Name"" IS s.School)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""School Name"",s.School) IS NOT NULL",已处理
+COL-5b8599c6,california_schools,frpm,School Type,列名对不上,'School Type ','School Type',frpm.csv 第 11 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-481e0068,california_schools,frpm,School Type,说明缺失,School Type,,官方只重复了列名,只登记
+EDT-0fabb06d,california_schools,frpm,School Type,说明整理,17 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+SYN-1746065e,california_schools,frpm,School Type,同义列,School Type,写入提示：与 schools.SOCType 同义（98% 相同）,"实测 98 ← SELECT CAST(100.0*sum(f.""School Type"" IS s.SOCType)/count(*) AS INT) FROM frpm f JOIN schools s USING(CDSCode) WHERE coalesce(f.""School Type"",s.SOCType) IS NOT NULL",已处理
+ENC-ab797d8f,california_schools,satscores,,文件编码,satscores.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-e846c75b,california_schools,satscores,,文件编码,satscores.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+EDT-f32a2184,california_schools,satscores,AvgScrMath,说明整理,average scores in Math,,与 description 重复,已处理
+MIS-e1ed2951,california_schools,satscores,AvgScrMath,缺失值写法,average scores in Math,写入提示：NumTstTakr≤10 的 596 行为 NULL,"实测 596, 596 ← SELECT sum(""AvgScrMath"" IS NULL),sum(NumTstTakr<=10) FROM satscores",已处理
+EDT-80d4610f,california_schools,satscores,AvgScrRead,说明整理,average scores in Reading,,与 description 重复,已处理
+MIS-7e1f5ab6,california_schools,satscores,AvgScrRead,缺失值写法,average scores in Reading,写入提示：NumTstTakr≤10 的 596 行为 NULL,"实测 596, 596 ← SELECT sum(""AvgScrRead"" IS NULL),sum(NumTstTakr<=10) FROM satscores",已处理
+EDT-11ec6e48,california_schools,satscores,AvgScrWrite,说明整理,average scores in writing,,与 description 重复,已处理
+MIS-46839ebf,california_schools,satscores,AvgScrWrite,缺失值写法,average scores in writing,写入提示：NumTstTakr≤10 的 596 行为 NULL,"实测 596, 596 ← SELECT sum(""AvgScrWrite"" IS NULL),sum(NumTstTakr<=10) FROM satscores",已处理
+EDT-6bc06493,california_schools,satscores,NumGE1500,说明整理,Number of Test Takers Whose Total SAT Scores Are Greater or Equal to 1500\n\ncommonsense evidence:\n\nExcellence Rate = NumGE1500 / NumTstTakr,Excellence Rate = CAST(NumGE1500 AS REAL) / NumTstTakr,"去掉与 description 重复的一句；两列都是整数，照官方公式直接相除全得 0，补上类型转换；实测 1673, 1673 ← SELECT count(*),sum(NumGE1500/NumTstTakr=0) FROM satscores WHERE NumTstTakr>0 AND NumGE1500 IS NOT NULL",已处理
+MIS-37aad7e7,california_schools,satscores,NumGE1500,缺失值写法,Number of Test Takers Whose Total SAT Scores Are Greater or Equal to 1500\n\ncommonsense evidence:\n\nExcellence Rate = NumGE1500 / NumTstTakr,写入提示：NumTstTakr≤10 的 596 行为 NULL,"实测 596, 596 ← SELECT sum(""NumGE1500"" IS NULL),sum(NumTstTakr<=10) FROM satscores",已处理
+EDT-f7a85250,california_schools,satscores,NumTstTakr,说明整理,number of test takers in each school,删去,values 与 description 同义，删去,已处理
+FKV-4655dcbb,california_schools,satscores,cds,外键值对不上,如 1100170109835，schools 里是 01100170109835,写入提示：211 行少了前导 0（只有 13 位，县码 01–09），与 CDSCode 直接相等会联不上,"实测 211, 211 ← SELECT sum(cds NOT IN (SELECT CDSCode FROM schools)),sum(length(cds)=13 AND printf('%014d',cds) IN (SELECT CDSCode FROM schools)) FROM satscores",要用户定
+SYN-a16716a6,california_schools,satscores,cname,同义列,county name,写入提示：与 schools.County 同义（100% 相同）,"实测 100 ← SELECT CAST(100.0*sum(x.""cname""=s.County)/count(*) AS INT) FROM satscores x JOIN schools s ON s.CDSCode=printf('%014d',x.cds) WHERE x.""cname"" IS NOT NULL",已处理
+EDT-9fdfe75e,california_schools,satscores,dname,说明整理,district segment,district name,官方 column_name 写 district name，column_description 写 district segment，数据是学区名，取前者,已处理
+SYN-71696417,california_schools,satscores,dname,同义列,district segment,写入提示：与 schools.District 同义（99% 相同）,"实测 99 ← SELECT CAST(100.0*sum(x.""dname""=s.District)/count(*) AS INT) FROM satscores x JOIN schools s ON s.CDSCode=printf('%014d',x.cds) WHERE x.""dname"" IS NOT NULL",已处理
+ERR-e5ec8d56,california_schools,satscores,enroll12,说明错误,官方：enrollment (1st-12nd grade),写入提示：看数据更像 12 年级单个年级人数：9–12 年级学校平均只占全校 27%,"实测 27 ← SELECT CAST(round(100*avg(s.enroll12*1.0/f.""Enrollment (K-12)"")) AS INT) FROM satscores s JOIN frpm f ON f.CDSCode=printf('%014d',s.cds) WHERE s.rtype='S' AND f.""Low Grade""='9' AND f.""High Grade""='12'",要用户定
+SPL-f43ad7e4,california_schools,satscores,enroll12,错别字,12nd,12th,序数词拼写,已处理
+NOD-954b301d,california_schools,satscores,rtype,说明缺失,rtype,,官方只重复了列名,只登记
+EDT-19bd1920,california_schools,satscores,rtype,说明整理,unuseful,,这是标注者的看法，不解释取值,已处理
+ROW-5e485d74,california_schools,satscores,rtype,行含义,官方只写 unuseful,写入提示：D=学区汇总行（sname 为 NULL），S=学校行；D 的 NumTstTakr 等于同学区各校之和，混用会重复计,"实测 501, 502 ← SELECT sum(d.n=s.n),count(*) FROM (SELECT dname,cname,NumTstTakr n FROM satscores WHERE rtype='D') d JOIN (SELECT dname,cname,sum(NumTstTakr) n FROM satscores WHERE rtype='S' GROUP BY 1,2) s USING(dname,cname)",已处理
+SYN-c764f463,california_schools,satscores,sname,同义列,school name,写入提示：与 schools.School 同义（94% 相同）,"实测 94 ← SELECT CAST(100.0*sum(x.""sname""=s.School)/count(*) AS INT) FROM satscores x JOIN schools s ON s.CDSCode=printf('%014d',x.cds) WHERE x.""sname"" IS NOT NULL",已处理
+ROW-0e5b5fe0,california_schools,satscores,sname,行含义,school name,写入提示：NULL 的 520 行是学区汇总行（rtype='D'）；校名截断在 50 字符,"实测 520, 520, 50 ← SELECT sum(sname IS NULL),sum(rtype='D'),max(length(sname)) FROM satscores",已处理
+ENC-549c8603,california_schools,schools,,文件编码,schools.csv 有 22 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-a980130d,california_schools,schools,,文件编码,schools.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+VAR-beb43789,california_schools,schools,AdmEmail1,取值不统一,1 组只差大小写或空格，如 '***@californiaprep.org'、'***@californiaprep.org',保留原值，只登记,整表统计,只登记
+EDT-57b95f75,california_schools,schools,AdmEmail2,说明整理,,the second administrator's email address,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-7022b6c9,california_schools,schools,AdmEmail2,说明整理,,删去,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-44bee4d8,california_schools,schools,AdmEmail3,说明整理,,the third administrator's email address,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-c7c333fe,california_schools,schools,AdmEmail3,说明整理,not useful,删去,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+VAR-681d9967,california_schools,schools,AdmFName1,取值不统一,8 组只差大小写或空格，如 'Joanne'、'JoAnne',保留原值，只登记,整表统计,只登记
+EDT-7335f9b2,california_schools,schools,AdmFName2,说明整理,SAME as 1,删去,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-dea55ddc,california_schools,schools,AdmFName2,说明整理,,the second administrator's first name,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-56645dcb,california_schools,schools,AdmFName3,说明整理,,the third administrator's first name,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-6f7c150b,california_schools,schools,AdmFName3,说明整理,not useful,删去,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+VAR-699d371d,california_schools,schools,AdmLName1,取值不统一,4 组只差大小写或空格，如 'MacDonald'、'Macdonald',保留原值，只登记,整表统计,只登记
+EDT-a3c6d1aa,california_schools,schools,AdmLName2,说明整理,,the second administrator's last name,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-f6341f14,california_schools,schools,AdmLName2,说明整理,,删去,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-2e220ed5,california_schools,schools,AdmLName3,说明整理,not useful,删去,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+EDT-dde911cc,california_schools,schools,AdmLName3,说明整理,,the third administrator's last name,官方只在 AdmFName2 写了 SAME as 1，指和第 1 组列含义相同，其余没写；按第 1 组的说明补上,已处理
+NOD-679b7bce,california_schools,schools,CDSCode,说明缺失,CDSCode,,官方只重复了列名,只登记
+WRT-98272219,california_schools,schools,CDSCode,写法提醒,CDSCode,写入提示：14 位文本，前导 0 不能丢；=县 2 位+学区 5 位+学校 7 位,"实测 9986, 9986 ← SELECT count(*),sum(""County Code""=substr(CDSCode,1,2) AND ""District Code""=CAST(substr(CDSCode,3,5) AS INT) AND ""School Code""=substr(CDSCode,8)) FROM frpm",已处理
+ROW-e58985be,california_schools,schools,Charter,行含义,The field is coded as follows:\n\n·       1 = The school is a charter\n\n·       0 = The school is not a charter,写入提示：NULL 的 1369 行是学区级记录,"实测 1369, 1369 ← SELECT sum(Charter IS NULL),sum(Charter IS NULL AND School IS NULL) FROM schools",已处理
+NUM-122dd667,california_schools,schools,CharterNum,数字存文本,带前导 0 的编码，如 '0756',写入提示,整表统计,已处理
+WRT-882567be,california_schools,schools,CharterNum,写法提醒,4-digit number assigned to a charter school.,写入提示：含 '00D2' 这类非数字编号,"实测 20 ← SELECT sum(""CharterNum"" GLOB '*[A-Z]*') FROM ""schools""",已处理
+NOD-a30d5e0d,california_schools,schools,City,说明缺失,City,,官方只重复了列名,只登记
+VAR-3781b06e,california_schools,schools,City,取值不统一,7 组只差大小写或空格，如 'City of Industry'、'City Of Industry',保留原值，只登记,整表统计,只登记
+DAT-259bd760,california_schools,schools,ClosedDate,日期格式,The date the school closed.,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '2015-07-31',已处理
+ROW-ddd73629,california_schools,schools,ClosedDate,行含义,The date the school closed.,写入提示：StatusType='Merged' 也有 1297 行有关闭日期，'Closed' 有 121 行没有,"实测 1297, 121 ← SELECT sum(StatusType='Merged' AND ClosedDate IS NOT NULL),sum(StatusType='Closed' AND ClosedDate IS NULL) FROM schools",已处理
+EDT-49651345,california_schools,schools,DOC,说明整理,The District Ownership Code (DOC) is the numeric code used to identify the category of the Administrative Authority.\n•       00 - County Office of Education\n•       02 – State Board of Education\n•       03 – Statewide Benefit Charter\n•       31 – State Special Schools\n•       34 – Non-school Location*\n•       52 – Elementary School District\n•       54 – Unified School District\n•       56 – High School District\n•       98 – Regional Occupational Center/Program (ROC/P)\ncommonsense evidence:\n*Only the California Education Authority has been included in the non-school location category.,00 - County Office of Education; 02 - State Board of Education; 03 - Statewide Benefit Charter; 31 - State Special Schools; 34 - Non-school Location; 52 - Elementary School District; 54 - Unified School District; 56 - High School District; 98 - Regional Occupational Center/Program,原文 505 字符，去掉首尾说明句，只留编码,已处理
+COD-9060e673,california_schools,schools,DOC,编码对照,数据里有 45 行：'42'、'58'、'99',官方未说明,逐值比对（区分大小写）,只登记
+COD-f6678438,california_schools,schools,DOC,编码对照,The District Ownership Code (DOC) is the numeric code used to identify the category of the Administrative Authority.\n•       00 - County Office of Education\n•       02 – State Board of Education\n•       03 – Statewide Benefit Charter\n•       31 – State Special Schools\n•       34 – Non-school Location*\n•       52 – Elementary School District\n•       54 – Unified School District\n•       56 – High School District\n•       98 – Regional Occupational Center/Program (ROC/P)\ncommonsense evidence:\n*Only the California Education Authority has been included in the non-school location category.,写入提示：42、58、99 官方未列，含义见 DOCType（一一对应）,"实测 12, 12, 45 ← SELECT count(DISTINCT DOC),count(DISTINCT DOC||DOCType),sum(DOC IN ('42','58','99')) FROM schools",已处理
+NUM-3006c9d6,california_schools,schools,DOC,数字存文本,带前导 0 的编码，如 '00',写入提示,整表统计,已处理
+EDT-c6a0cd61,california_schools,schools,DOCType,说明整理,(See text values in DOC field description above),删去,values 只是指回 DOC 列，删去,已处理
+NOD-72da4f7a,california_schools,schools,District,说明缺失,District,,官方只重复了列名,只登记
+EDT-80416e4d,california_schools,schools,EILName,说明整理,The Educational Instruction Level Name is the long text description of the institution’s type relative to the grade range served.,,与 description 重复,已处理
+EDT-7648b017,california_schools,schools,EdOpsCode,说明整理,•      ALTSOC – Alternative School of Choice\n•      COMM – County Community School\n•       COMMDAY – Community Day School\n•       CON – Continuation School\n•       JUV – Juvenile Court School\n•       OPP – Opportunity School\n•       YTH – Youth Authority School\n•       SSS – State Special School\n•       SPEC – Special Education School\n•       TRAD – Traditional\n•       ROP – Regional Occupational Program\n•       HOMHOS – Home and Hospital\n•       SPECON – District Consortia Special Education School,ALTSOC=Alternative School of Choice; COMM=County Community; COMMDAY=Community Day; CON=Continuation; JUV=Juvenile Court; OPP=Opportunity; YTH=Youth Authority; SSS=State Special; SPEC=Special Ed; TRAD=Traditional; ROP=Regional Occupational Program; HOMHOS=Home & Hospital; SPECON=Special Ed Consortia,原文 413 字符，去掉重复的 School，压到 300 以内,已处理
+EDT-4f7be97a,california_schools,schools,EdOpsName,说明整理,Educational Option Name,The Educational Option Name is the long text description of the type of education being offered,说明句移到 description，values 改列取值,已处理
+EDT-5a32ed4a,california_schools,schools,EdOpsName,说明整理,The Educational Option Name is the long text description of the type of education being offered.,删去,说明句移到 description，values 改列取值,已处理
+EDT-f7fb6eb5,california_schools,schools,EdOpsName,说明整理,13 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+EDT-438e85a8,california_schools,schools,Ext,说明整理,"The phone number extension of the school, district, or administrative authority.",,与 description 重复,已处理
+NUM-9187acf5,california_schools,schools,Ext,数字存文本,带前导 0 的编码，如 '00102',写入提示,整表统计,已处理
+EDT-411ba7b5,california_schools,schools,FundingType,说明整理,Values are as follows:\n\n·       Not in CS (California School) funding model\n\n·       Locally funded\n\n·       Directly funded,CS = California School,取值已在 examples 列全；官方多写了 (California School)，数据里没有这几个字，只留缩写解释,已处理
+COD-b50e06a5,california_schools,schools,FundingType,编码对照,官方列出：Not in CS (California School) funding model,数据里没有,逐值比对（区分大小写）,只登记
+COD-cc131d4c,california_schools,schools,FundingType,编码对照,数据里有 6 行：'Not in CS funding model',官方未说明,逐值比对（区分大小写）,只登记
+EDT-21642068,california_schools,schools,GSoffered,说明整理,For example XYZ School might display the following data:\n\nGSoffered = P–Adult\n\nGSserved = K–12,e.g. GSoffered = P-Adult while GSserved = K-12,原文 307 字符，压到 200 以内,已处理
+EDT-5da79f7c,california_schools,schools,GSoffered,说明整理,"The grade span offered is the lowest grade and the highest grade offered or supported by the school, district, or administrative authority. This field might differ from the grade span served as reported in the most recent certified California Longitudinal Pupil Achievement (CALPADS) Fall 1 data collection.","The lowest grade and the highest grade offered or supported by the school, district, or administrative authority; might differ from the grade span served",原文 307 字符，压到 200 以内,已处理
+WRT-6a5c9bc4,california_schools,schools,GSoffered,写法提醒,官方说明里用长破折号 K–12,写入提示：写法如 'K-12'、'9-12'，用半角连字符,"实测 13105, 0 ← SELECT sum(""GSoffered"" LIKE '%-%'),sum(""GSoffered"" LIKE '%–%') FROM schools",已处理
+EDT-513d82fa,california_schools,schools,GSserved,说明整理,It is the lowest grade and the highest grade of student enrollment as reported in the most recent certified CALPADS Fall 1 data collection. Only K–12 enrollment is reported through CALPADS. This field may differ from the grade span offered.,The lowest grade and the highest grade of student enrollment as reported in the most recent certified CALPADS Fall 1 data collection; may differ from the grade span offered,原文 240/219 字符，去掉两处重复的句子,已处理
+EDT-cf88f5cc,california_schools,schools,GSserved,说明整理,"commonsense evidence:\n\n1.     Only K–12 enrollment is reported through CALPADS\n\n2.     Note: Special programs at independent study, alternative education, and special education schools will often exceed the typical grade span for schools of that type","Only K-12 enrollment is reported through CALPADS; special programs at independent study, alternative education, and special education schools will often exceed the typical grade span",原文 240/219 字符，去掉两处重复的句子,已处理
+WRT-8e999c06,california_schools,schools,GSserved,写法提醒,官方说明里用长破折号 K–12,写入提示：写法如 'K-12'、'9-12'，用半角连字符,"实测 11593, 0 ← SELECT sum(""GSserved"" LIKE '%-%'),sum(""GSserved"" LIKE '%–%') FROM schools",已处理
+EDT-951fd254,california_schools,schools,LastUpdate,说明整理,when is this record updated last time,删去,说明放错在 value_description，移回 description,已处理
+EDT-c9948ec8,california_schools,schools,LastUpdate,说明整理,,when is this record updated last time,说明放错在 value_description，移回 description,已处理
+DAT-184cfba9,california_schools,schools,LastUpdate,日期格式,when is this record updated last time,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '2015-06-23',已处理
+EDT-52abda4c,california_schools,schools,Latitude,说明整理,"The angular distance (expressed in degrees) between the location of the school, district, or administrative authority and the equator measured north to south.",,与 description 重复,已处理
+EDT-fa63eeae,california_schools,schools,Longitude,说明整理,"The angular distance (expressed in degrees) between the location of the school, district, or administrative authority and the prime meridian (Greenwich, England) measured from west to east.",,与 description 重复,已处理
+ODD-1d56bcad,california_schools,schools,Longitude,数据异常,有学校坐标落在加州以外（经度大于 -114）,保留原值，只登记,"实测 6, -83.781133 ← SELECT sum(Longitude>-114),max(Longitude) FROM schools",只登记
+EDT-7003d2f7,california_schools,schools,Magnet,说明整理,The field is coded as follows:\n\n·       1 = Magnet - The school is a magnet school and/or offers a magnet program.\n\n·       0 = Not Magnet - The school is not a magnet school and/or does not offer a magnet program.\n\ncommonsense evidence:\n\nNote: Preschools and adult education centers do not contain a magnet school indicator.,1 = Magnet; 0 = Not Magnet; preschools and adult education centers do not contain a magnet school indicator,去掉重复解释,已处理
+EDT-6dd53d88,california_schools,schools,MailCity,说明整理,mailing city,"The city associated with the mailing address of the school, district, or administrative authority",说明放错在 value_description，移回 description,已处理
+EDT-7daf7dac,california_schools,schools,MailCity,说明整理,"The city associated with the mailing address of the school, district, or administrative authority. Note: Many entities have not provided a mailing address city. For your convenience we have filled the unpopulated MailCity cells with City data.",unpopulated MailCity cells were filled with City data,说明放错在 value_description，移回 description,已处理
+VAR-ea34f72c,california_schools,schools,MailCity,取值不统一,6 组只差大小写或空格，如 'City of Industry'、'City Of Industry',保留原值，只登记,整表统计,只登记
+EDT-d3788202,california_schools,schools,MailState,说明整理,mailing state,The state within the mailing address,说明放错在 value_description，移回 description,已处理
+EDT-da4a1599,california_schools,schools,MailState,说明整理,The state within the mailing address. For your convenience we have filled the unpopulated MailState cells with State data.,unpopulated MailState cells were filled with State data,说明放错在 value_description，移回 description,已处理
+EDT-900ea65f,california_schools,schools,MailStrAbr,说明整理,"the abbreviated mailing street address of the school, district, or administrative authority.Note: Many active entities have not provided a mailing street address. For your convenience we have filled the unpopulated MailStrAbr cells with StreetAbr data.",unpopulated MailStrAbr cells were filled with StreetAbr data,说明放错在 value_description，移回 description,已处理
+EDT-fb027756,california_schools,schools,MailStrAbr,说明整理,mailing street address,"the abbreviated mailing street address of the school, district, or administrative authority",说明放错在 value_description，移回 description,已处理
+VAR-4b160b22,california_schools,schools,MailStrAbr,取值不统一,26 组只差大小写或空格，如 'PO Box 307'、'PO BOX 307',保留原值，只登记,整表统计,只登记
+EDT-28f9c1e0,california_schools,schools,MailStreet,说明整理,"The unabbreviated mailing address of the school, district, or administrative authority. Note: 1) Some entities (primarily closed or retired schools) may not have data in this field; 2) Many active entities have not provided a mailing street address. For your convenience we have filled the unpopulated MailStreet cells with Street data.",Some entities (primarily closed or retired schools) may not have data; unpopulated MailStreet cells were filled with Street data,说明放错在 value_description，移回 description；原文 336 字符，压缩,已处理
+EDT-30d8edec,california_schools,schools,MailStreet,说明整理,MailStreet,"The unabbreviated mailing address of the school, district, or administrative authority",说明放错在 value_description，移回 description；原文 336 字符，压缩,已处理
+VAR-dbdb2cc2,california_schools,schools,MailStreet,取值不统一,27 组只差大小写或空格，如 'PO Box 307'、'PO BOX 307',保留原值，只登记,整表统计,只登记
+EDT-cee8319a,california_schools,schools,MailZip,说明整理,"The zip code associated with the mailing address of the school, district, or administrative authority. Note: Many entities have not provided a mailing address zip code. For your convenience we have filled the unpopulated MailZip cells with Zip data.",unpopulated MailZip cells were filled with Zip data,说明放错在 value_description，移回 description,已处理
+EDT-e7b8197d,california_schools,schools,MailZip,说明整理,mailing zip,"The zip code associated with the mailing address of the school, district, or administrative authority",说明放错在 value_description，移回 description,已处理
+VAR-62f47e79,california_schools,schools,MailZip,取值不统一,"The zip code associated with the mailing address of the school, district, or administrative authority. Note: Many entities have not provided a mailing address zip code. For your convenience we have filled the unpopulated MailZip cells with Zip data.","写入提示：5 位与 ZIP+4（如 '94544-1136'）混用，后者 11773 行；按 5 位查用 substr(列,1,5)","实测 11773, 5621 ← SELECT sum(length(""MailZip"")=10),sum(length(""MailZip"")=5) FROM schools",已处理
+EDT-90d72e47,california_schools,schools,NCESDist,说明整理,"This field represents the 7-digit National Center for Educational Statistics (NCES) school district identification number. The first 2 digits identify the state and the last 5 digits identify the school district. Combined, they make a unique 7-digit ID for each school district.","7-digit National Center for Educational Statistics (NCES) school district identification number; the first 2 digits identify the state, the last 5 the school district",原文 278 字符，压到 200 以内,已处理
+NUM-02c51293,california_schools,schools,NCESDist,数字存文本,带前导 0 的编码，如 '0622710',写入提示,整表统计,已处理
+NUM-4c5a8051,california_schools,schools,NCESSchool,数字存文本,带前导 0 的编码，如 '00042',写入提示,整表统计,已处理
+DAT-7c497824,california_schools,schools,OpenDate,日期格式,The date the school opened.,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '2005-08-29',已处理
+ODD-553735ff,california_schools,schools,OpenDate,数据异常,1980-07-01 占全部开办日期的 65%，像统一填的默认日期,保留原值，只登记,"实测 10679, 16317 ← SELECT sum(OpenDate='1980-07-01'),count(OpenDate) FROM schools",只登记
+NOD-c132eb84,california_schools,schools,Phone,说明缺失,Phone,,官方只重复了列名,只登记
+EDT-4e7f3569,california_schools,schools,SOC,说明整理,•      08 - Preschool      \n•       09 – Special Education Schools (Public)\n•      11 – Youth Authority Facilities (CEA)\n•       13 – Opportunity Schools\n•       14 – Juvenile Court Schools\n•       15 – Other County or District Programs\n•       31 – State Special Schools\n•       60 – Elementary School (Public)\n•       61 – Elementary School in 1 School District (Public)\n•       62 – Intermediate/Middle Schools (Public)\n•       63 – Alternative Schools of Choice\n•       64 – Junior High Schools (Public)\n•       65 – K-12 Schools (Public)\n•       66 – High Schools (Public)\n•       67 – High Schools in 1 School District (Public)\n•       68 – Continuation High Schools\n•       69 – District Community Day Schools\n•       70 – Adult Education Centers\n•       98 – Regional Occupational Center/Program (ROC/P),60 Elementary School; 66 High Schools; 62 Intermediate/Middle; 68 Continuation High; 09 Special Education; 69 Community Day; 70 Adult Education; 63 Alternative Schools of Choice; 65 K-12; 61 Elementary in 1 School District; 08 Preschool; 14 Juvenile Court; 64 Junior High; others see SOCType,原文 673 字符，按出现次数排，留前 13 个；11、13、15、31、67、98 合计不到 300 行，略去，文字见 SOCType,已处理
+COD-3108fa57,california_schools,schools,SOC,编码对照,•      08 - Preschool      \n•       09 – Special Education Schools (Public)\n•      11 – Youth Authority Facilities (CEA)\n•       13 – Opportunity Schools\n•       14 – Juvenile Court Schools\n•       15 – Other County or District Programs\n•       31 – State Special Schools\n•       60 – Elementary School (Public)\n•       61 – Elementary School in 1 School District (Public)\n•       62 – Intermediate/Middle Schools (Public)\n•       63 – Alternative Schools of Choice\n•       64 – Junior High Schools (Public)\n•       65 – K-12 Schools (Public)\n•       66 – High Schools (Public)\n•       67 – High Schools in 1 School District (Public)\n•       68 – Continuation High Schools\n•       69 – District Community Day Schools\n•       70 – Adult Education Centers\n•       98 – Regional Occupational Center/Program (ROC/P),写入提示：与 SOCType 一一对应；10 官方未列，是 County Community,"实测 20, 20, County Community ← SELECT count(DISTINCT SOC),count(DISTINCT SOC||SOCType),max(CASE WHEN SOC='10' THEN SOCType END) FROM schools",已处理
+COD-980205d9,california_schools,schools,SOC,编码对照,数据里有 500 行：'10',官方未说明,逐值比对（区分大小写）,只登记
+NUM-cc62fc08,california_schools,schools,SOC,数字存文本,带前导 0 的编码，如 '09',写入提示,整表统计,已处理
+EDT-3b945c3d,california_schools,schools,SOCType,说明整理,The School Ownership Code Type is the text description of the type of school.,,与 description 重复,已处理
+EDT-769c7567,california_schools,schools,SOCType,说明整理,20 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+NOD-b5818178,california_schools,schools,School,说明缺失,School,,官方只重复了列名,只登记
+VAR-2c882595,california_schools,schools,School,取值不统一,8 组只差大小写或空格，如 'Reach Academy'、'REACH Academy',保留原值，只登记,整表统计,只登记
+ROW-f957b967,california_schools,schools,School,行含义,School,写入提示：NULL 的 1369 行是学区级记录（CDSCode 末 7 位全 0），不是学校,"实测 1369, 1369 ← SELECT sum(School IS NULL),sum(School IS NULL AND substr(CDSCode,8)='0000000') FROM schools",已处理
+NOD-98946ac9,california_schools,schools,State,说明缺失,State,,官方只重复了列名,只登记
+EDT-8bb32aaa,california_schools,schools,StatusType,说明整理,"Definitions of the valid status types are listed below:\n·       Active: The district is in operation and providing instructional services.\n·       Closed: The district is not in operation and no longer providing instructional services.\n·       Merged: The district has combined with another district or districts.\n·       Pending: The district has not opened for operation and instructional services yet, but plans to open within the next 9–12 months.","Active: in operation and providing instructional services; Closed: not in operation; Merged: combined with another district or districts; Pending: not opened yet, but plans to open within the next 9–12 months",原文 422 字符，压到 300 以内,已处理
+NOD-5f7f53cc,california_schools,schools,Street,说明缺失,Street,,官方只重复了列名,只登记
+VAR-d85d1ff7,california_schools,schools,Street,取值不统一,31 组只差大小写或空格，如 '24242 la Cresta Drive'、'24242 La Cresta Drive',保留原值，只登记,整表统计,只登记
+EDT-0b78e627,california_schools,schools,StreetAbr,说明整理,"The abbreviated street address of the school, district, or administrative authority’s physical location. Note: Some records (primarily records of closed or retired schools) may not have data in this field.",Some records (primarily records of closed or retired schools) may not have data in this field,去掉与 description 重复的一句,已处理
+VAR-21a007fc,california_schools,schools,StreetAbr,取值不统一,30 组只差大小写或空格，如 '24242 la Cresta Dr.'、'24242 La Cresta Dr.',保留原值，只登记,整表统计,只登记
+EDT-2b76a5df,california_schools,schools,Virtual,说明整理,"This field identifies the type of virtual instruction offered by the school. Virtual instruction is instruction in which students and teachers are separated by time and/or location, and interaction occurs via computers and/or telecommunications technologies.",The type of virtual instruction offered by the school (students and teachers are separated by time and/or location and interact via computers and/or telecommunications),原文 258/771 字符，压缩,已处理
+EDT-9ff20ac3,california_schools,schools,Virtual,说明整理,"The field is coded as follows:\n\n·       F = Exclusively Virtual – The school has no physical building where students meet with each other or with teachers, all instruction is virtual.\n\n·       V = Primarily Virtual – The school focuses on a systematic program of virtual instruction but includes some physical meetings among students or with teachers.\n\n·       C = Primarily Classroom – The school offers virtual courses but virtual instruction is not the primary means of instruction.\n\n·       N = Not Virtual – The school does not offer any virtual instruction.\n\n·       P = Partial Virtual – The school offers some, but not all, instruction through virtual instruction. Note: This value was retired and replaced with the Primarily Virtual and Primarily Classroom values beginning with the 2016–17 school year.","F = Exclusively Virtual; V = Primarily Virtual; C = Primarily Classroom; N = Not Virtual; P = Partial Virtual (retired, replaced by V and C beginning with the 2016–17 school year)",原文 258/771 字符，压缩,已处理
+COD-1ff87ad9,california_schools,schools,Virtual,编码对照,官方列出：V、C,数据里没有,逐值比对（区分大小写）,只登记
+COD-7e3dd7c6,california_schools,schools,Virtual,编码对照,"The field is coded as follows:\n\n·       F = Exclusively Virtual – The school has no physical building where students meet with each other or with teachers, all instruction is virtual.\n\n·       V = Primarily Virtual – The school focuses on a systematic program of virtual instruction but includes some physical meetings among students or with teachers.\n\n·       C = Primarily Classroom – The school offers virtual courses but virtual instruction is not the primary means of instruction.\n\n·       N = Not Virtual – The school does not offer any virtual instruction.\n\n·       P = Partial Virtual – The school offers some, but not all, instruction through virtual instruction. Note: This value was retired and replaced with the Primarily Virtual and Primarily Classroom values beginning with the 2016–17 school year.",写入提示：数据只有 N、P、F，没有 V、C,"实测 0, 0 ← SELECT sum(Virtual IN ('V','C')),0 FROM schools",已处理
+EDT-f8bbb1f0,california_schools,schools,Website,说明整理,"The website address of the school, district, or administrative authority.",,与 description 重复,已处理
+NOD-036b7f34,california_schools,schools,Zip,说明缺失,Zip,,官方只重复了列名,只登记
+VAR-63e2d9eb,california_schools,schools,Zip,取值不统一,Zip,"写入提示：5 位与 ZIP+4（如 '94544-1136'）混用，后者 12456 行；按 5 位查用 substr(列,1,5)","实测 12456, 4937 ← SELECT sum(length(""Zip"")=10),sum(length(""Zip"")=5) FROM schools",已处理
+ENC-0c9499b5,card_games,cards,,文件编码,cards.csv 有 15 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ROW-6e92e727,card_games,cards,asciiName,行含义,The ASCII(opens new window) (Basic/128) code formatted card name with no special unicode characters.,写入提示：只有 67 张名称带特殊字符的牌有值，查牌名用 name,"实测 67, 67 ← SELECT count(asciiName),sum(asciiName<>name) FROM cards",已处理
+WRT-89381725,card_games,cards,availability,写法提醒,"""arena"", ""dreamcast"", ""mtgo"", ""paper"", ""shandalar""","写入提示：逗号分隔多值；查单个值用 ','||列||',' LIKE '%,值,%'，只写 '%值%' 会带出别的值","实测 30572 ← SELECT sum(""availability"" LIKE '%,%') FROM cards",已处理
+EDT-a31018c6,card_games,cards,borderColor,说明整理,"""black"", ""borderless"", ""gold"", ""silver"", ""white""",删去,官方只列取值，已由 examples 列全,已处理
+NOD-13066161,card_games,cards,cardKingdomFoilId,说明缺失,card Kingdom Foil Id,,官方只重复了列名,只登记
+NOD-9fce1814,card_games,cards,cardKingdomId,说明缺失,card Kingdom Id,,官方只重复了列名,只登记
+ERR-00a8f166,card_games,cards,cardKingdomId,说明错误,A list of all the colors in the color indicator,删去,这句说的是 colorIndicator，错位到这一行，删去,已处理
+COD-ec94dff5,card_games,cards,colorIdentity,编码对照,"编码列，取值 'G'、'B'、'R'、'U'、'W'、'G,W'、'G,R'、'B,R'、'B,U'、'U,W'、'B,G'、'R,U'",官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+WRT-9d13b20b,card_games,cards,colorIdentity,写法提醒,"A list of all the colors found in manaCost, colorIndicator, and text","写入提示：逗号分隔多值（如 'G,W'）；= 'G' 只查到纯单色","实测 8044 ← SELECT sum(""colorIdentity"" LIKE '%,%') FROM cards",已处理
+COD-14772927,card_games,cards,colorIndicator,编码对照,"编码列，取值 'R'、'G'、'U'、'B'、'W'、'G,R'、'B,R,U'、'B,G'、'G,R,W'",官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+WRT-7fd4f578,card_games,cards,colorIndicator,写法提醒,A list of all the colors in the color indicator (The symbol prefixed to a card's types).,"写入提示：逗号分隔多值（如 'G,W'）；= 'G' 只查到纯单色","实测 13 ← SELECT sum(""colorIndicator"" LIKE '%,%') FROM cards",已处理
+COD-f0667c99,card_games,cards,colors,编码对照,"编码列，取值 'G'、'B'、'R'、'W'、'U'、'G,W'、'G,R'、'U,W'、'B,R'、'B,U'、'B,G'、'G,U'",官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+WRT-fa49d9d3,card_games,cards,colors,写法提醒,"Some cards may not have values, such as cards with ""Devoid"" in its text.","写入提示：逗号分隔多值，顺序不固定（'U,W' 与 'W,U' 都有）；= 'G' 只查到纯单色","实测 471, 11 ← SELECT sum(colors='U,W'),sum(colors='W,U') FROM cards",已处理
+EDT-689693de,card_games,cards,convertedManaCost,说明整理,The converted mana cost of the card. Use the manaValue property.,The converted mana cost of the card,"manaValue 属性在本库不存在，删去后半句；实测 0, 0 ← SELECT count(*),0 FROM pragma_table_info('cards') WHERE name='manaValue'",已处理
+ODD-7544a65a,card_games,cards,convertedManaCost,数据异常,有 1000000 的极端值（牌名 Gleemax，manaCost 同为 {1000000}）,保留原值，只登记,"实测 2, 2 ← SELECT count(*),sum(manaCost='{1000000}') FROM cards WHERE convertedManaCost=1000000",只登记
+COD-93866388,card_games,cards,duelDeck,编码对照,编码列，取值 'a'、'b',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+EDT-e5dbdff1,card_games,cards,flavorName,说明整理,The promotional card name printed above the true card name on special cards that has no game function.,,与 description 重复,已处理
+EDT-6175424a,card_games,cards,flavorText,说明整理,The italicized text found below the rules text that has no game function.,,与 description 重复,已处理
+CUT-144dec69,card_games,cards,flavorText,截断,49 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+EDT-d1944077,card_games,cards,frameEffects,说明整理,36 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+COD-8ce22ac1,card_games,cards,frameEffects,编码对照,数据里有 2 行：'nyxborn',官方未说明,逐值比对（区分大小写）,只登记
+COD-bf9052a6,card_games,cards,frameEffects,编码对照,官方列出：lesson、textless,数据里没有,逐值比对（区分大小写）,只登记
+WRT-35ccd10d,card_games,cards,frameEffects,写法提醒,"""colorshifted"", ""companion"", ""compasslanddfc"", ""devoid"", ""draft"", ""etched"", ""extendedart"", ""fullart"", ""inverted"", ""legendary"", ""lesson"", ""miracle"", ""mooneldrazidfc"", ""nyxtouched"", ""originpwdfc"", ""showcase"", ""snow"", ""sunmoondfc"", ""textless"", ""tombstone"", ""waxingandwaningmoondfc""","写入提示：逗号分隔多值；查单个值用 ','||列||',' LIKE '%,值,%'，只写 '%值%' 会带出别的值","实测 337 ← SELECT sum(""frameEffects"" LIKE '%,%') FROM cards",已处理
+EDT-47c4ccee,card_games,cards,frameVersion,说明整理,"""1993"", ""1997"", ""2003"", ""2015"", ""future""",删去,官方只列取值，已由 examples 列全,已处理
+SPL-da5ec0e4,card_games,cards,hand,错别字,"A + or - character precedes an integer. \ncommonsense evidence:\npositive maximum hand size: +1, +2, ....\nnegative maximum hand size: -1, ....\nneural maximum hand size: 0....","A + or - character precedes an integer. positive maximum hand size: +1, +2, ...; negative: -1, ...; neutral: 0",neural 与 positive、negative 并列，应为 neutral；合并三行,已处理
+NUM-3d5b133f,card_games,cards,hand,数字存文本,官方：A + or - character precedes an integer,写入提示：文本；正数不带 + 号（'1' 而非 '+1'），比大小要 CAST,"实测 0, 0, 118 ← SELECT sum(""hand"" LIKE '+%'),0,count(""hand"") FROM cards",已处理
+ERR-a90844ac,card_games,cards,hasContentWarning,说明错误,0: doesn't have 1: has sensitve content or Wizards of the Coast\ncommonsense evidence:\nCards with this property may have missing or degraded properties and values.,0: doesn't have; 1: has sensitive content. Cards with this property may have missing or degraded properties and values.,原文夹了半截 or Wizards of the Coast，且 sensitive 拼错,已处理
+ERR-e9fbc34a,card_games,cards,hasContentWarning,说明错误,If the card marked by Wizards of the Coast (opens new window) for having sensitive content. See this official article (opens new window) for more information.,If the card marked by Wizards of the Coast for having sensitive content,原文夹了半截 or Wizards of the Coast，且 sensitive 拼错,已处理
+ERR-0de4d866,card_games,cards,isReprint,说明错误,0: has not 1: has not been,0: has not; 1: has been,"官方写 1: has not been，与 0 重复；数据里值为 1 的牌全都出现在多个系列；实测 33657, 33657 ← SELECT sum(isReprint=1),sum(isReprint=1 AND printings LIKE '%,%') FROM cards",已处理
+ERR-84ba9edd,card_games,cards,isReserved,说明错误,"If the card is on the Magic, it will appear in The Gathering Reserved List",删去,原文把 Magic: The Gathering 拆断成不通的句子，且与 description 同义，删去,已处理
+WRT-d4ec11e1,card_games,cards,keywords,写法提醒,A list of keywords found on the card.,"写入提示：逗号分隔多值；查单个值用 ','||列||',' LIKE '%,值,%'，只写 '%值%' 会带出别的值","实测 4296 ← SELECT sum(""keywords"" LIKE '%,%') FROM cards",已处理
+EDT-a46813f5,card_games,cards,layout,说明整理,15 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+COD-3eff1c6f,card_games,cards,layout,编码对照,"官方：For a token card, this will be ""token""",写入提示：数据里没有 'token',"实测 0, 0 ← SELECT sum(layout='token'),0 FROM cards",已处理
+WRT-656102e5,card_games,cards,leadershipSkills,写法提醒,A list of formats the card is legal to be a commander in,写入提示：字典样文本，查可作指挥官用 LIKE '%''commander'': True%',实测 2960 ← SELECT sum(leadershipSkills LIKE '%''commander'': True%') FROM cards,已处理
+NUM-dcb1cb11,card_games,cards,life,数字存文本,官方：A + or - character precedes an integer,写入提示：文本；正数不带 + 号（'1' 而非 '+1'），比大小要 CAST,"实测 0, 0, 118 ← SELECT sum(""life"" LIKE '+%'),0,count(""life"") FROM cards",已处理
+SPL-601a10b8,card_games,cards,loyalty,错别字,unkown,unknown,拼写,已处理
+NUM-7b95778a,card_games,cards,loyalty,数字存文本,"Used only on cards with ""Planeswalker"" in its types. empty means unkown",写入提示：文本，含 'X'、'*'、'1d4+1'，比大小前先过滤再 CAST,"实测 8 ← SELECT sum(loyalty IN ('X','*','1d4+1')) FROM cards",已处理
+NOD-9e01f0a3,card_games,cards,mcmId,说明缺失,,,官方为空,只登记
+EDT-0809eddf,card_games,cards,mcmId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-f6db74a0,card_games,cards,mcmMetaId,说明缺失,,,官方为空,只登记
+EDT-74222ef4,card_games,cards,mcmMetaId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-11165795,card_games,cards,mtgArenaId,说明缺失,,,官方为空,只登记
+EDT-653d76c7,card_games,cards,mtgArenaId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-f04adaa4,card_games,cards,mtgjsonV4Id,说明缺失,,,官方为空,只登记
+EDT-c0cd5f3a,card_games,cards,mtgjsonV4Id,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-ed2b5a70,card_games,cards,mtgoFoilId,说明缺失,,,官方为空,只登记
+EDT-b3a0f5f2,card_games,cards,mtgoFoilId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-d6314916,card_games,cards,mtgoId,说明缺失,,,官方为空,只登记
+EDT-73086afc,card_games,cards,mtgoId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-8dfc6463,card_games,cards,multiverseId,说明缺失,,,官方为空,只登记
+EDT-d9db517b,card_games,cards,multiverseId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+WRT-19799e1f,card_games,cards,name,写法提醒,"Cards with multiple faces, like ""Split"" and ""Meld"" cards are given a delimiter.",写入提示：双面/分体牌写成 'Fire // Ice'，单面名在 faceName,实测 1361 ← SELECT sum(name LIKE '% // %') FROM cards WHERE faceName IS NOT NULL,已处理
+NUM-7482fda6,card_games,cards,number,数字存文本,The number of the card,写入提示：文本，部分带字母或 ★，不能直接按数字比大小,实测 5982 ← SELECT sum(number GLOB '*[^0-9]*') FROM cards,已处理
+VAR-0fa16f22,card_games,cards,number,取值不统一,1 组只差大小写或空格，如 '2018A'、'2018a',保留原值，只登记,整表统计,只登记
+ERR-aa94f0c6,card_games,cards,originalReleaseDate,说明错误,original Release Date,"The original release date for a promotional card printed outside of a cycle window, such as Secret Lair Drop promotions","说明放错在 value_description，移回；数据不是 ISO 8601，删去该说法；实测 0, 0 ← SELECT sum(date(originalReleaseDate) IS NOT NULL),0 FROM cards",已处理
+ERR-b662b6bc,card_games,cards,originalReleaseDate,说明错误,"The original release date in ISO 8601(opens new window) format for a promotional card printed outside of a cycle window, such as Secret Lair Drop promotions.",删去,"说明放错在 value_description，移回；数据不是 ISO 8601，删去该说法；实测 0, 0 ← SELECT sum(date(originalReleaseDate) IS NOT NULL),0 FROM cards",已处理
+DAT-98332dc1,card_games,cards,originalReleaseDate,日期格式,"The original release date in ISO 8601(opens new window) format for a promotional card printed outside of a cycle window, such as Secret Lair Drop promotions.",写入提示：文本 YYYY/M/D，月日不补零（如 '2013/1/11'）；date()、strftime 得 NULL，直接排序会错,TEXT 列，取值都是 YYYY/M/D 文本，如 '2012/12/1',已处理
+EDT-22d96f5b,card_games,cards,originalText,说明整理,original Text,The text on the card as originally printed,说明放错在 value_description，移回 description,已处理
+EDT-e61a8f70,card_games,cards,originalText,说明整理,The text on the card as originally printed.,删去,说明放错在 value_description，移回 description,已处理
+CUT-71678737,card_games,cards,originalText,截断,3485 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+EDT-73a46252,card_games,cards,originalType,说明整理,The type of the card as originally printed. Includes any supertypes and subtypes.,删去,说明放错在 value_description，移回 description,已处理
+EDT-c755650f,card_games,cards,originalType,说明整理,original Type,The type of the card as originally printed. Includes any supertypes and subtypes,说明放错在 value_description，移回 description,已处理
+VAR-733268c5,card_games,cards,originalType,取值不统一,2 组只差大小写或空格，如 'Instant'、'instant',保留原值，只登记,整表统计,只登记
+EDT-6ce531c9,card_games,cards,otherFaceIds,说明整理,other Face Ids,"A list of card UUID's to this card's counterparts, such as transformed or melded faces",说明放错在 value_description，移回 description,已处理
+EDT-94ee23b0,card_games,cards,otherFaceIds,说明整理,"A list of card UUID's to this card's counterparts, such as transformed or melded faces.",删去,说明放错在 value_description，移回 description,已处理
+WRT-e4e48de5,card_games,cards,otherFaceIds,写法提醒,"A list of card UUID's to this card's counterparts, such as transformed or melded faces.",写入提示：指向 cards.uuid，多个用逗号分隔,实测 1348 ← SELECT sum(otherFaceIds IN (SELECT uuid FROM cards)) FROM cards,已处理
+NUM-5a3dde4b,card_games,cards,power,数字存文本,commonsense evidence:\n∞ means infinite power\nnull or * refers to unknown power,写入提示：文本，含 '*'、'1+*'、'?' 等非数字，比大小前先过滤再 CAST,"实测 447 ← SELECT sum(""power"" IN ('*','1+*','?')) FROM cards",已处理
+CUT-8c0d2ea7,card_games,cards,printings,截断,3263 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+WRT-c2b5c24e,card_games,cards,printings,写法提醒,"A list of set printing codes the card was printed in, formatted in uppercase.","写入提示：逗号分隔多值；查单个值用 ','||列||',' LIKE '%,值,%'，只写 '%值%' 会带出别的值","实测 45293 ← SELECT sum(""printings"" LIKE '%,%') FROM cards",已处理
+EDT-190f265f,card_games,cards,promoTypes,说明整理,64 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+COD-67677281,card_games,cards,promoTypes,编码对照,官方列出：draculaseries、gilded、neonink、playpromo、stamped、textured、thick,数据里没有,逐值比对（区分大小写）,只登记
+COD-cf9f38c5,card_games,cards,promoTypes,编码对照,数据里有 834 行：'promostamped',官方未说明,逐值比对（区分大小写）,只登记
+WRT-82bd6dfc,card_games,cards,promoTypes,写法提醒,"""arenaleague"", ""boosterfun"", ""boxtopper"", ""brawldeck"", ""bundle"", ""buyabox"", ""convention"", ""datestamped"", ""draculaseries"", ""draftweekend"", ""duels"", ""event"", ""fnm"", ""gameday"", ""gateway"", ""giftbox"", ""gilded"", ""godzillaseries"", ""instore"", ""intropack"", ""jpwalker"", ""judgegift"", ""league"", ""mediainsert"", ""neonink"", ""openhouse"", ""planeswalkerstamped"", ""playerrewards"", ""playpromo"", ""premiereshop"", ""prerelease"", ""promopack"", ""release"", ""setpromo"", ""stamped"", ""textured"", ""themepack"", ""thick"", ""tourney"", ""wizardsplaynetwork""","写入提示：逗号分隔多值；查单个值用 ','||列||',' LIKE '%,值,%'，只写 '%值%' 会带出别的值","实测 3276 ← SELECT sum(""promoTypes"" LIKE '%,%') FROM cards",已处理
+NOD-27cdb690,card_games,cards,scryfallId,说明缺失,,,官方为空,只登记
+EDT-866efda1,card_games,cards,scryfallId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-078193f1,card_games,cards,scryfallIllustrationId,说明缺失,,,官方为空,只登记
+EDT-78d64c04,card_games,cards,scryfallIllustrationId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-f740c8a1,card_games,cards,scryfallOracleId,说明缺失,,,官方为空,只登记
+EDT-40bb542c,card_games,cards,scryfallOracleId,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+FKD-03047326,card_games,cards,setCode,外键声明,没有声明外键,写入提示：对应 sets.code,536 种取值中 536 种在 sets.code 里,已处理
+MIS-0e178508,card_games,cards,side,缺失值写法,"Used on cards with multiple faces on the same card.\ncommonsense evidence:\nif this value is empty, then it means this card doesn't have multiple faces on the same card.",写入提示：单面牌为 NULL,"实测 55455, 55455 ← SELECT sum(side IS NULL AND otherFaceIds IS NULL),sum(side IS NULL) FROM cards",已处理
+WRT-d268c456,card_games,cards,subtypes,写法提醒,A list of card subtypes found after em-dash.,"写入提示：逗号分隔多值；查单个值用 ','||列||',' LIKE '%,值,%'，只写 '%值%' 会带出别的值","实测 13194 ← SELECT sum(""subtypes"" LIKE '%,%') FROM cards",已处理
+WRT-837c5c47,card_games,cards,supertypes,写法提醒,commonsense evidence:\nlist of all types should be the union of subtypes and supertypes,"写入提示：逗号分隔多值；查单个值用 ','||列||',' LIKE '%,值,%'，只写 '%值%' 会带出别的值","实测 56 ← SELECT sum(""supertypes"" LIKE '%,%') FROM cards",已处理
+NOD-b8287cfb,card_games,cards,tcgplayerProductId,说明缺失,,,官方为空,只登记
+CUT-00f08d31,card_games,cards,text,截断,5325 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+NUM-3ab4d91c,card_games,cards,toughness,数字存文本,The toughness of the card.,写入提示：文本，含 '*'、'1+*'、'?' 等非数字，比大小前先过滤再 CAST,"实测 391 ← SELECT sum(""toughness"" IN ('*','1+*','?')) FROM cards",已处理
+ERR-ef3495af,card_games,cards,type,说明错误,"""Artifact"", ""Card"", ""Conspiracy"", ""Creature"", ""Dragon"", ""Dungeon"", ""Eaturecray"", ""Elemental"", ""Elite"", ""Emblem"", ""Enchantment"", ""Ever"", ""Goblin"", ""Hero"", ""Instant"", ""Jaguar"", ""Knights"", ""Land"", ""Phenomenon"", ""Plane"", ""Planeswalker"", ""Scariest"", ""Scheme"", ""See"", ""Sorcery"", ""Sticker"", ""Summon"", ""Token"", ""Tribal"", ""Vanguard"", ""Wolf"", ""You’ll"", ""instant""",删去,官方列的是拆散的单词（含 Ever、See、You'll），不是本列取值；本列是整行类型文本,已处理
+VAR-b92643b5,card_games,cards,type,取值不统一,1 组只差大小写或空格，如 'Instant'、'instant',保留原值，只登记,整表统计,只登记
+WRT-779d9ba0,card_games,cards,type,写法提醒,"""Artifact"", ""Card"", ""Conspiracy"", ""Creature"", ""Dragon"", ""Dungeon"", ""Eaturecray"", ""Elemental"", ""Elite"", ""Emblem"", ""Enchantment"", ""Ever"", ""Goblin"", ""Hero"", ""Instant"", ""Jaguar"", ""Knights"", ""Land"", ""Phenomenon"", ""Plane"", ""Planeswalker"", ""Scariest"", ""Scheme"", ""See"", ""Sorcery"", ""Sticker"", ""Summon"", ""Token"", ""Tribal"", ""Vanguard"", ""Wolf"", ""You’ll"", ""instant""",写入提示：整行类型文本（如 'Artifact Creature — Gnome'）；按大类筛选用 types,实测 34594 ← SELECT sum(type LIKE '% — %') FROM cards,已处理
+EDT-583ddf93,card_games,cards,types,说明整理,37 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+VAR-26d2d1d3,card_games,cards,types,取值不统一,1 组只差大小写或空格，如 'Instant'、'instant',保留原值，只登记,整表统计,只登记
+VAR-7ab53c8b,card_games,cards,types,取值不统一,"有 1 行写成小写 instant，另有玩笑牌的 Eaturecray、Scariest,Creature,You’ll,Ever,See",保留原值，只登记,"实测 1, 1 ← SELECT sum(types='instant'),sum(types='Eaturecray') FROM cards",只登记
+WRT-fc49b5fc,card_games,cards,types,写法提醒,"A list of all card types of the card, including Un‑sets and gameplay variants.","写入提示：逗号分隔多值；查单个值用 ','||列||',' LIKE '%,值,%'，只写 '%值%' 会带出别的值","实测 2065 ← SELECT sum(""types"" LIKE '%,%') FROM cards",已处理
+ERR-78de6cd6,card_games,cards,uuid,说明错误,官方标注 NOT USEFUL，但 foreign_data、legalities、rulings 都靠它关联,删去该标注，保留 description,,只登记
+EDT-f23bc4c9,card_games,cards,uuid,说明整理,NOT USEFUL,,这是标注者的看法，不解释取值,已处理
+NOD-77118fd8,card_games,cards,variations,说明缺失,,,官方为空,只登记
+CUT-887ca769,card_games,cards,variations,截断,852 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+MIS-9ae7994f,card_games,foreign_data,flavorText,缺失值写法,100767 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+CUT-ef872fee,card_games,foreign_data,flavorText,截断,208 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+EDT-5c468ec2,card_games,foreign_data,language,说明整理,16 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+MIS-f17fd1fc,card_games,foreign_data,text,缺失值写法,36674 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+CUT-40a3d50c,card_games,foreign_data,text,截断,24727 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+MIS-de0e28df,card_games,foreign_data,type,缺失值写法,32407 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+VAR-e8dd4f34,card_games,foreign_data,type,取值不统一,102 组只差大小写或空格，如 'Encantar criatura'、'Encantar Criatura',保留原值，只登记,整表统计,只登记
+FKV-51bd5599,card_games,foreign_data,uuid,外键值对不上,16 行、3 种取值，如 '1ca5c1fe-e999-51eb-8fc5-9f0389…'、'54ddbfb6-731c-59bd-ab87-1fc06e…'、'2a6fa0f6-df78-5570-8231-f85ee3…',写入提示：16 行在 cards.uuid 查不到，内连接会丢,逐值比对 cards.uuid,已处理
+NOD-6bf99e0f,card_games,foreign_data,uuid,说明缺失,,,官方为空,只登记
+ENC-1eabe4a5,card_games,legalities,,文件编码,legalities.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-53628f76,card_games,legalities,format,说明整理,15 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+NOD-285a8286,card_games,legalities,status,说明缺失,,,官方为空,只登记
+ERR-da8d88ab,card_games,legalities,status,说明错误,• legal\n• banned\n• restricted,删去,"官方写小写 legal/banned/restricted，数据首字母大写，取值已在 examples 列全；实测 427907, 427907 ← SELECT sum(status IN ('Legal','Banned','Restricted')),count(*) FROM legalities",已处理
+COD-543b6efc,card_games,legalities,status,编码对照,官方写 legal、banned、restricted,数据写 Legal、Banned、Restricted,只差大小写,只登记
+FKV-7887d4c9,card_games,legalities,uuid,外键值对不上,72 行、9 种取值，如 '1ca5c1fe-e999-51eb-8fc5-9f0389…'、'54ddbfb6-731c-59bd-ab87-1fc06e…'、'3e4f9fe3-b962-5305-a17c-983dd6…' 等 9 种,写入提示：72 行在 cards.uuid 查不到，内连接会丢,逐值比对 cards.uuid,已处理
+NOD-256e9a65,card_games,legalities,uuid,说明缺失,,,官方为空,只登记
+ENC-86aa4322,card_games,rulings,,文件编码,rulings.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+NOD-1cdbff17,card_games,rulings,date,说明缺失,date,,官方只重复了列名,只登记
+DAT-8beb78de,card_games,rulings,date,日期格式,date,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '2007-07-15',已处理
+CUT-f255b0b4,card_games,rulings,text,截断,20656 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+NOD-e45a3eef,card_games,rulings,uuid,说明缺失,,,官方为空,只登记
+ERR-64115718,card_games,set_translations,id,说明错误,unique id identifying this set,unique id identifying this translation record,"每个系列有 10 行（10 种语言），id 是行号不是系列号；实测 1210, 1210, 121 ← SELECT count(DISTINCT id),count(*),count(DISTINCT setCode) FROM set_translations",已处理
+ENC-23fa3b88,card_games,sets,,文件编码,sets.csv 有 2 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+CUT-8c220d06,card_games,sets,booster,截断,138 行恰好 255 字符，且没有更长的,写入提示,整表统计,已处理
+SPL-82930f8b,card_games,sets,mcmId,错别字,The Magic Card Marketset identifier.,The Magic Card Market set identifier,Marketset 应为 Market set，同表 mcmIdExtras 写作 Magic Card Market set,已处理
+FKD-7f170524,card_games,sets,parentCode,外键声明,没有声明外键,写入提示：对应 sets.code,117 种取值中 117 种在 sets.code 里,已处理
+DAT-71dd7683,card_games,sets,releaseDate,日期格式,The release date in ISO 8601 format for the set.,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '2007-07-13',已处理
+EDT-d976fbb8,card_games,sets,type,说明整理,20 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+EDT-e5ab341b,card_games,sets,type,说明整理,"""alchemy"", ""archenemy"", ""arsenal"", ""box"", ""commander"", ""core"", ""draft_innovation"", ""duel_deck"", ""expansion"", ""from_the_vault"", ""funny"", ""masterpiece"", ""masters"", ""memorabilia"", ""planechase"", ""premium_deck"", ""promo"", ""spellbook"", ""starter"", ""token"", ""treasure_chest"", ""vanguard""",删去,官方 22 种里数据只有 20 种，改列实际取值,已处理
+COD-60b13a35,card_games,sets,type,编码对照,官方列出：alchemy、arsenal,数据里没有,逐值比对（区分大小写）,只登记
+DAT-f9e7abaf,codebase_community,badges,Date,日期格式,the date that the user obtained the badge,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-19 19:39:07.0',已处理
+ENC-018365de,codebase_community,comments,,文件编码,comments.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+DAT-cd49ab54,codebase_community,comments,CreationDate,日期格式,the creation date of the comment,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-19 19:15:52.0',已处理
+FKV-58b6c42b,codebase_community,comments,PostId,外键值对不上,36 行、5 种取值，如 '33616'、'55477'、'89877' 等 5 种,写入提示：36 行在 posts.Id 查不到，内连接会丢,逐值比对 posts.Id,已处理
+ERR-b7e52224,codebase_community,comments,Score,说明错误,官方：0 到 100，60 以上为正面,写入提示：实际 0–90，超过 60 的只有 1 行,"实测 90, 1, 174285 ← SELECT max(Score),sum(Score>60),count(*) FROM comments",已处理
+VAR-4b590b3d,codebase_community,comments,UserDisplayName,取值不统一,2 组只差大小写或空格，如 'John'、'John ',保留原值，只登记,整表统计,只登记
+VAR-e42243b1,codebase_community,comments,UserDisplayName,取值不统一,1 行首尾有空格，如 'John ',写入提示,整表统计,已处理
+ROW-a6fe71ae,codebase_community,comments,UserDisplayName,行含义,user's display name,写入提示：只有 UserId 为 NULL 的行才有值，其余要联 users.DisplayName,"实测 2831, 2831 ← SELECT sum(UserDisplayName IS NOT NULL),sum(UserDisplayName IS NOT NULL AND UserId IS NULL) FROM comments",已处理
+MIS-e89820d8,codebase_community,comments,UserId,缺失值写法,the id of the user who post the comment,写入提示：NULL 时评论者名字在 UserDisplayName,实测 2831 ← SELECT sum(UserId IS NULL AND UserDisplayName IS NOT NULL) FROM comments,已处理
+MIS-b98351ec,codebase_community,postHistory,Comment,缺失值写法,181184 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+VAR-fc4d98fd,codebase_community,postHistory,Comment,取值不统一,985 行首尾有空格，如 'fixed punctuation ',写入提示,整表统计,已处理
+ERR-9daafeba,codebase_community,postHistory,CreationDate,说明错误,the creation date of the post,the creation date of this history record,"编辑类记录（类型 4、5、6）的时间全部晚于发帖时间，是这条历史的时间；实测 98138, 98138 ← SELECT sum(h.CreationDate>p.CreaionDate),count(*) FROM postHistory h JOIN posts p ON p.Id=h.PostId WHERE h.PostHistoryTypeId IN (4,5,6)",已处理
+DAT-4c73a832,codebase_community,postHistory,CreationDate,日期格式,the creation date of the post,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-19 19:12:12.0',已处理
+COD-c24be5fd,codebase_community,postHistory,PostHistoryTypeId,编码对照,编码列，取值 '2'、'5'、'3'、'1'、'4'、'6'、'25'、'24'、'16'、'10'、'36'、'33',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+FKV-0bcbe1f8,codebase_community,postHistory,PostId,外键值对不上,41 行、10 种取值，如 '33616'、'47977'、'55477' 等 10 种,写入提示：41 行在 posts.Id 查不到，内连接会丢,逐值比对 posts.Id,已处理
+TYP-1531cf4b,codebase_community,postHistory,RevisionGUID,类型标注不符,postHistory.csv 写 integer,以 SQLite 为准：TEXT,postHistory.csv 第 5 行；PRAGMA table_info,已处理
+MIS-7976dba4,codebase_community,postHistory,RevisionGUID,缺失值写法,全 0 的 GUID 是占位值,保留原值，只登记,实测 169 ← SELECT sum(RevisionGUID='00000000-0000-0000-0000-000000000000') FROM postHistory,只登记
+MIS-9f16896a,codebase_community,postHistory,Text,缺失值写法,24482 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+MIS-bd11e1c3,codebase_community,postHistory,UserDisplayName,缺失值写法,298316 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+VAR-908b9e85,codebase_community,postHistory,UserDisplayName,取值不统一,16 行首尾有空格，如 'Natasha ',写入提示,整表统计,已处理
+VAR-f2f11734,codebase_community,postHistory,UserDisplayName,取值不统一,7 组只差大小写或空格，如 'Jay'、'jay',保留原值，只登记,整表统计,只登记
+ERR-32814e3b,codebase_community,postHistory,UserId,说明错误,the user who post the post,the user who made this revision,"编辑类记录的 UserId 常与发帖人不同，是做这次修改的人；实测 53300, 303114 ← SELECT sum(h.UserId<>p.OwnerUserId),count(*) FROM postHistory h JOIN posts p ON p.Id=h.PostId",已处理
+DAT-406320f8,codebase_community,postLinks,CreationDate,日期格式,the creation date of the post link,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-21 14:47:33.0',已处理
+COD-f024396b,codebase_community,postLinks,LinkTypeId,编码对照,编码列，取值 '1'、'3',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+FKV-44162cdf,codebase_community,postLinks,PostId,外键值对不上,1 行、1 种取值，如 '33616',写入提示：1 行在 posts.Id 查不到，内连接会丢,逐值比对 posts.Id,已处理
+FKV-36895c2e,codebase_community,postLinks,RelatedPostId,外键值对不上,3 行、2 种取值，如 '33616'、'104139',写入提示：3 行在 posts.Id 查不到，内连接会丢,逐值比对 posts.Id,已处理
+ENC-d14fa8d1,codebase_community,posts,,文件编码,posts.csv 有 5 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+FKD-d8d0706b,codebase_community,posts,AcceptedAnswerId,外键声明,没有声明外键,写入提示：对应 posts.Id,14697 种取值中 14696 种在 posts.Id 里,已处理
+FKV-15df42d4,codebase_community,posts,AcceptedAnswerId,外键值对不上,1 行、1 种取值，如 '8713',写入提示：1 行在 posts.Id 查不到，内连接会丢,逐值比对 posts.Id,已处理
+ROW-bb23e43f,codebase_community,posts,AcceptedAnswerId,行含义,the accepted answer id of the post,写入提示：只有提问帖有值,"实测 14697, 14697 ← SELECT count(AcceptedAnswerId),sum(AcceptedAnswerId IS NOT NULL AND PostTypeId=1) FROM posts",已处理
+ROW-f140ed56,codebase_community,posts,AnswerCount,行含义,the total number of answers of the post,写入提示：只有提问帖（PostTypeId=1）有值,"实测 42912, 42912 ← SELECT sum(""AnswerCount"" IS NOT NULL),sum(PostTypeId=1) FROM posts",已处理
+TYP-7e9bb84f,codebase_community,posts,ClosedDate,类型标注不符,posts.csv 写 data_format,以 SQLite 为准：DATETIME,posts.csv 第 20 行；PRAGMA table_info,已处理
+SPL-9f11acb0,codebase_community,posts,ClosedDate,错别字,CloseDate,ClosedDate,列名写漏 d,已处理
+DAT-6d3b4d54,codebase_community,posts,ClosedDate,日期格式,"commonsense evidence:\nif ClosedDate is null or empty, it means this post is not well-finished\nif CloseDate is not null or empty, it means this post has well-finished.","写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-19 20:19:46.0',已处理
+DAT-3bed6034,codebase_community,posts,CommunityOwnedDate,日期格式,the community owned date,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-19 19:13:28.0',已处理
+DAT-2228046f,codebase_community,posts,CreaionDate,日期格式,the creation date of the post,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-19 19:12:12.0',已处理
+WRT-0c2410b4,codebase_community,posts,CreaionDate,写法提醒,the creation date of the post,写入提示：列名就拼作 CreaionDate，照抄,列名与取值见 SQLite,已处理
+MIS-10b0aaea,codebase_community,posts,FavoriteCount,缺失值写法,commonsense evidence:\nmore favorite count refers to more valuable posts.,写入提示：无人收藏多记为 NULL，也有 885 行记 0,实测 885 ← SELECT sum(FavoriteCount=0) FROM posts,已处理
+DAT-a7d99e61,codebase_community,posts,LasActivityDate,日期格式,the last activity date,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-09-15 21:08:26.0',已处理
+WRT-90ca8be1,codebase_community,posts,LasActivityDate,写法提醒,the last activity date,写入提示：列名就拼作 LasActivityDate，照抄,列名与取值见 SQLite,已处理
+DAT-f88ed237,codebase_community,posts,LastEditDate,日期格式,the last edit date,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-08-07 17:56:44.0',已处理
+ROW-1e84bfce,codebase_community,posts,LastEditorDisplayName,行含义,the display name of the last editor,写入提示：绝大多数行为 NULL，显示名要联 users.DisplayName,"实测 1 ← SELECT sum(""LastEditorDisplayName"" IS NULL)>0.9*count(*) FROM posts",已处理
+VAR-73835ae3,codebase_community,posts,OwnerDisplayName,取值不统一,11 行首尾有空格，如 'Natasha ',写入提示,整表统计,已处理
+VAR-a85eb068,codebase_community,posts,OwnerDisplayName,取值不统一,10 组只差大小写或空格，如 'John'、'John ',保留原值，只登记,整表统计,只登记
+ROW-5a05c78c,codebase_community,posts,OwnerDisplayName,行含义,the display name of the post owner,写入提示：绝大多数行为 NULL，显示名要联 users.DisplayName,"实测 1 ← SELECT sum(""OwnerDisplayName"" IS NULL)>0.9*count(*) FROM posts",已处理
+MIS-4d967d3d,codebase_community,posts,OwnerUserId,缺失值写法,the id of the owner user,写入提示：NULL 时作者名在 OwnerDisplayName,实测 1388 ← SELECT sum(OwnerUserId IS NULL AND OwnerDisplayName IS NOT NULL) FROM posts,已处理
+FKV-dc3d7b61,codebase_community,posts,ParentId,外键值对不上,6 行、5 种取值，如 '33616'、'47977'、'55477' 等 5 种,写入提示：6 行在 posts.Id 查不到，内连接会丢,逐值比对 posts.Id,已处理
+ROW-4987dab1,codebase_community,posts,ParentId,行含义,"commonsense evidence:\nIf the parent id is null, the post is the root post. Otherwise, the post is the child post of other post.",写入提示：只有回答帖（PostTypeId=2）有值，指向所答的提问帖,"实测 47755, 47755 ← SELECT sum(ParentId IS NOT NULL),sum(PostTypeId=2) FROM posts",已处理
+COD-1ca7826f,codebase_community,posts,PostTypeId,编码对照,the id of the post type,写入提示：官方未说明。看数据 1=提问（有 Title），2=回答（有 ParentId），4/5=标签摘要/标签 wiki,"实测 91966, 91966, 595, 596 ← SELECT count(*),sum((PostTypeId=1)=(Title IS NOT NULL) AND (PostTypeId=2)=(ParentId IS NOT NULL)),(SELECT sum(p.PostTypeId=4) FROM tags t JOIN posts p ON p.Id=t.ExcerptPostId),(SELECT sum(p.PostTypeId=5) FROM tags t JOIN posts p ON p.Id=t.WikiPostId) FROM posts",已处理
+WRT-143a0e81,codebase_community,posts,Tags,写法提醒,the tag of the post,写入提示：形如 '<r><regression>'，查标签用 LIKE '%<r>%'；只有提问帖有值,"实测 42912, 42912 ← SELECT sum(Tags LIKE '<%>'),sum(PostTypeId=1) FROM posts",已处理
+ROW-ea803594,codebase_community,posts,Title,行含义,the title of the post,写入提示：只有提问帖（PostTypeId=1）有值,"实测 42912, 42912 ← SELECT sum(""Title"" IS NOT NULL),sum(PostTypeId=1) FROM posts",已处理
+ROW-ed1ae54b,codebase_community,posts,ViewCount,行含义,commonsense evidence:\nHigher view count means the post has higher popularity,写入提示：只有提问帖（PostTypeId=1）有值,"实测 42912, 42912 ← SELECT sum(""ViewCount"" IS NOT NULL),sum(PostTypeId=1) FROM posts",已处理
+FKV-c5aef716,codebase_community,tags,ExcerptPostId,外键值对不上,1 行、1 种取值，如 '55903',写入提示：1 行在 posts.Id 查不到，内连接会丢,逐值比对 posts.Id,已处理
+FKD-2a127041,codebase_community,tags,WikiPostId,外键声明,没有声明外键,写入提示：对应 posts.Id,596 种取值中 596 种在 posts.Id 里,已处理
+ENC-7655fedf,codebase_community,users,,文件编码,users.csv 夹有控制字符 U+0095,按 cp1252 还原成项目符号或引号,0x93、0x94、0x95 在 cp1252 里正是这几个符号,已处理
+ENC-96ff53f0,codebase_community,users,,文件编码,users.csv 有 3 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ROW-38129210,codebase_community,users,AccountId,行含义,the unique id of the account,写入提示：不是用户主键，联表用 Id,实测 1 ← SELECT sum(AccountId<>Id)>0.9*count(*) FROM users,已处理
+DAT-505ab46c,codebase_community,users,CreationDate,日期格式,the creation date of the user account,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-19 06:55:26.0',已处理
+VAR-ce6daa57,codebase_community,users,DisplayName,取值不统一,28 行首尾有空格，如 'adolf garlic ',写入提示,整表统计,已处理
+ROW-d39b35fb,codebase_community,users,DisplayName,行含义,the user's display name,写入提示：不唯一（如 'Chris' 有 80 人）,实测 80 ← SELECT sum(DisplayName='Chris') FROM users,已处理
+DAT-3cead31c,codebase_community,users,LastAccessDate,日期格式,the last access date of the user account,"写入提示：文本 YYYY-MM-DD HH:MM:SS.0；按天 date(列)='2012-08-24'，按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATETIME 列，取值都是 YYYY-MM-DD HH:MM:SS.0 文本，如 '2010-07-19 06:55:26.0',已处理
+VAR-3c0ff1eb,codebase_community,users,Location,取值不统一,"43 组只差大小写或空格，如 'Rio De Janeiro, Brazil'、'Rio de Janeiro, Brazil'",保留原值，只登记,整表统计,只登记
+VAR-4a183a41,codebase_community,users,Location,取值不统一,1 行首尾有空格，如 ' ',写入提示,整表统计,已处理
+VAR-ac7d5551,codebase_community,users,Location,取值不统一,user's location,写入提示：自由填写，同一地点写法不一，精确匹配会漏,"实测 5, 13 ← SELECT sum(Location='Rio De Janeiro, Brazil'),sum(Location='Rio de Janeiro, Brazil') FROM users",已处理
+MIS-0b8d1e3d,codebase_community,users,WebsiteUrl,缺失值写法,the website url of the user account,写入提示：含 'http://none'、'http://N/A' 等占位值（205 行）,"实测 205 ← SELECT count(*) FROM users WHERE lower(WebsiteUrl) IN ('http://none','http://n/a','http://-','http://na')",已处理
+ROW-8b5d0d2e,codebase_community,votes,BountyAmount,行含义,the amount of bounty,写入提示：只有 VoteTypeId 为 8、9 的行有值,"实测 101, 101 ← SELECT count(BountyAmount),sum(BountyAmount IS NOT NULL AND VoteTypeId IN (8,9)) FROM votes",已处理
+TYP-9110a30e,codebase_community,votes,CreationDate,类型标注不符,votes.csv 写 datetime,以 SQLite 为准：DATE,votes.csv 第 5 行；PRAGMA table_info,已处理
+DAT-7f3f7319,codebase_community,votes,CreationDate,日期格式,the creation date of the vote,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '2010-07-19',已处理
+ROW-562e78e5,codebase_community,votes,UserId,行含义,the id of the voter,写入提示：只有 VoteTypeId 为 5、8 的行有值,"实测 3425, 3425 ← SELECT count(UserId),sum(VoteTypeId IN (5,8)) FROM votes",已处理
+COD-78175435,codebase_community,votes,VoteTypeId,编码对照,编码列，取值 '2'、'5'、'1'、'3'、'16'、'15'、'8'、'9'、'11'、'10',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+ENC-da3e8514,debit_card_specializing,customers,,文件编码,customers.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+NOD-583f9092,debit_card_specializing,customers,Currency,说明缺失,Currency,,官方只重复了列名,只登记
+COD-dff7fb7d,debit_card_specializing,customers,Segment,编码对照,编码列，取值 'SME'、'LAM'、'KAM',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+ENC-4ec4ac9a,debit_card_specializing,gasstations,,文件编码,gasstations.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+NOD-4285a097,debit_card_specializing,gasstations,ChainID,说明缺失,Chain ID,,官方只重复了列名,只登记
+NOD-d7e6b76f,debit_card_specializing,gasstations,Country,说明缺失,,,官方为空,只登记
+COD-1afcbee7,debit_card_specializing,gasstations,Country,编码对照,编码列，取值 'CZE'、'SVK',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+NOD-75ff7f81,debit_card_specializing,gasstations,GasStationID,说明缺失,Gas Station ID,,官方只重复了列名,只登记
+ENC-dd677a73,debit_card_specializing,products,,文件编码,products.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+NOD-22035f41,debit_card_specializing,products,Description,说明缺失,Description,,官方只重复了列名,只登记
+VAR-133d1f79,debit_card_specializing,products,Description,取值不统一,"4 组只差大小写或空格，如 'Oleje,tuky'、'Oleje,Tuky'",保留原值，只登记,整表统计,只登记
+VAR-aa023e1a,debit_card_specializing,products,Description,取值不统一,2 行首尾有空格，如 'Vydání karty ',写入提示,整表统计,已处理
+WRT-e56913c9,debit_card_specializing,products,Description,写法提醒,Description,写入提示：名称多为捷克语（如 'Ostatni zbozi'），用英文词多半查不到,实测 4 ← SELECT sum(Description='Ostatni zbozi') FROM products,已处理
+NOD-4b82369d,debit_card_specializing,products,ProductID,说明缺失,Product ID,,官方只重复了列名,只登记
+ENC-2752373d,debit_card_specializing,transactions_1k,,文件编码,transactions_1k.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-6c96fcf3,debit_card_specializing,transactions_1k,,文件编码,transactions_1k.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+NOD-e4e8db70,debit_card_specializing,transactions_1k,Amount,说明缺失,Amount,,官方只重复了列名,只登记
+ODD-e1d967d0,debit_card_specializing,transactions_1k,Amount,数据异常,Amount,写入提示：有 91 行为 0（Price 仍大于 0），作除数得 NULL,"实测 91, 91 ← SELECT sum(Amount=0),sum(Amount=0 AND Price>0) FROM transactions_1k",已处理
+NOD-7bde397a,debit_card_specializing,transactions_1k,CardID,说明缺失,Card ID,,官方只重复了列名,只登记
+FKD-ef73bb1e,debit_card_specializing,transactions_1k,CustomerID,外键声明,没有声明外键,写入提示：对应 customers.CustomerID,517 种取值中 517 种在 customers.CustomerID 里,已处理
+NOD-2541d387,debit_card_specializing,transactions_1k,CustomerID,说明缺失,Customer ID,,官方只重复了列名,只登记
+NOD-965511bc,debit_card_specializing,transactions_1k,Date,说明缺失,Date,,官方只重复了列名,只登记
+DAT-b114a74a,debit_card_specializing,transactions_1k,Date,日期格式,Date,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '2012-08-24',已处理
+FKD-47fdf0f7,debit_card_specializing,transactions_1k,GasStationID,外键声明,没有声明外键,写入提示：对应 gasstations.GasStationID,437 种取值中 437 种在 gasstations.GasStationID 里,已处理
+NOD-cb8699bd,debit_card_specializing,transactions_1k,GasStationID,说明缺失,Gas Station ID,,官方只重复了列名,只登记
+NOD-169ee467,debit_card_specializing,transactions_1k,Price,说明缺失,Price,,官方只重复了列名,只登记
+ERR-d01c0318,debit_card_specializing,transactions_1k,Price,说明错误,commonsense evidence:\n\ntotal price = Amount x Price,删去；写入提示：已是整笔金额，不要再乘 Amount；单价 = Price / Amount（官方写 total price = Amount x Price，和数据不符）,"官方公式把 Price 当单价；数据里同一商品（ProductID=2、CZK 客户、Amount>5）的 Price/Amount 几乎不变而 Price 差几十倍，是整笔金额；实测 20.9, 25.2, 156.12, 5762.49, 513 ← SELECT round(min(Price/Amount),1),round(max(Price/Amount),1),min(Price),max(Price),count(*) FROM transactions_1k t JOIN customers c USING(CustomerID) WHERE ProductID=2 AND Amount>5 AND Currency='CZK'",要用户定
+FKD-a5f2fe7c,debit_card_specializing,transactions_1k,ProductID,外键声明,没有声明外键,写入提示：对应 products.ProductID,28 种取值中 28 种在 products.ProductID 里,已处理
+NOD-ec624f14,debit_card_specializing,transactions_1k,ProductID,说明缺失,Product ID,,官方只重复了列名,只登记
+NOD-5c84c57e,debit_card_specializing,transactions_1k,Time,说明缺失,Time,,官方只重复了列名,只登记
+DAT-d86fd9ea,debit_card_specializing,transactions_1k,Time,日期格式,Time,写入提示：文本 HH:MM:SS,TEXT 列，取值都是 HH:MM:SS 文本，如 '09:41:00',已处理
+NOD-790bded7,debit_card_specializing,transactions_1k,TransactionID,说明缺失,Transaction ID,,官方只重复了列名,只登记
+ENC-ab24ea8a,debit_card_specializing,yearmonth,,文件编码,yearmonth.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+NOD-1cad7019,debit_card_specializing,yearmonth,Consumption,说明缺失,consumption,,官方只重复了列名,只登记
+ODD-181ee442,debit_card_specializing,yearmonth,Consumption,数据异常,consumption,写入提示：有 152 行为负,实测 152 ← SELECT sum(Consumption<0) FROM yearmonth,已处理
+ODD-d2f7c494,debit_card_specializing,yearmonth,Consumption,数据异常,EUR 客户的均值约为 CZK 客户的 1/12，疑似按各自币种记账，官方未说明单位,保留原值，只登记,"实测 9452.0, 756.0 ← SELECT round(avg(CASE WHEN Currency='CZK' THEN Consumption END)),round(avg(CASE WHEN Currency='EUR' THEN Consumption END)) FROM yearmonth JOIN customers USING(CustomerID)",只登记
+FKD-6ebc8a0d,debit_card_specializing,yearmonth,CustomerID,外键声明,REFERENCES customers（没写目标列）,按主键理解为 customers.CustomerID,PRAGMA foreign_key_list,已处理
+FKD-a35a6c2f,debit_card_specializing,yearmonth,CustomerID,外键声明,REFERENCES customers（没写目标列）,按主键理解为 customers.CustomerID,PRAGMA foreign_key_list,已处理
+NOD-63bee6b7,debit_card_specializing,yearmonth,CustomerID,说明缺失,Customer ID,,官方只重复了列名,只登记
+NOD-7397f246,debit_card_specializing,yearmonth,Date,说明缺失,Date,,官方只重复了列名,只登记
+DAT-a1eb6bbe,debit_card_specializing,yearmonth,Date,日期格式,Date,"写入提示：6 位文本 YYYYMM（如 '201207'），取年用 substr(列,1,4)",TEXT 列，取值都是 YYYYMM 文本，如 '201207',已处理
+ENC-52dfacae,european_football_2,Match,,文件编码,Match.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+NOD-99b4c2dc,european_football_2,Match,B365A,说明缺失,,,官方为空,只登记
+NOD-4a96b851,european_football_2,Match,B365D,说明缺失,,,官方为空,只登记
+NOD-d39747c0,european_football_2,Match,B365H,说明缺失,,,官方为空,只登记
+NOD-3104fd85,european_football_2,Match,BSA,说明缺失,,,官方为空,只登记
+NOD-3156c5ca,european_football_2,Match,BSD,说明缺失,,,官方为空,只登记
+NOD-5cdc594a,european_football_2,Match,BSH,说明缺失,,,官方为空,只登记
+NOD-658bcdfd,european_football_2,Match,BWA,说明缺失,,,官方为空,只登记
+NOD-40c0cdbd,european_football_2,Match,BWD,说明缺失,,,官方为空,只登记
+NOD-32b1c228,european_football_2,Match,BWH,说明缺失,,,官方为空,只登记
+NOD-fc32d7b2,european_football_2,Match,GBA,说明缺失,,,官方为空,只登记
+NOD-607200f1,european_football_2,Match,GBD,说明缺失,,,官方为空,只登记
+NOD-d21c1923,european_football_2,Match,GBH,说明缺失,,,官方为空,只登记
+NOD-b32e5f16,european_football_2,Match,IWA,说明缺失,,,官方为空,只登记
+NOD-8fe1eae0,european_football_2,Match,IWD,说明缺失,,,官方为空,只登记
+NOD-216d4835,european_football_2,Match,IWH,说明缺失,,,官方为空,只登记
+NOD-d1195e6b,european_football_2,Match,LBA,说明缺失,,,官方为空,只登记
+NOD-1bb287a4,european_football_2,Match,LBD,说明缺失,,,官方为空,只登记
+NOD-f9891dce,european_football_2,Match,LBH,说明缺失,,,官方为空,只登记
+NOD-fe2c00cd,european_football_2,Match,PSA,说明缺失,,,官方为空,只登记
+NOD-63d8082d,european_football_2,Match,PSD,说明缺失,,,官方为空,只登记
+NOD-8a341e5c,european_football_2,Match,PSH,说明缺失,,,官方为空,只登记
+NOD-10176a94,european_football_2,Match,SJA,说明缺失,,,官方为空,只登记
+NOD-1639c5c3,european_football_2,Match,SJD,说明缺失,,,官方为空,只登记
+NOD-fdb814d6,european_football_2,Match,SJH,说明缺失,,,官方为空,只登记
+NOD-11dd03dd,european_football_2,Match,VCA,说明缺失,,,官方为空,只登记
+NOD-6d97166f,european_football_2,Match,VCD,说明缺失,,,官方为空,只登记
+NOD-6a05978a,european_football_2,Match,VCH,说明缺失,,,官方为空,只登记
+NOD-ed3d53bf,european_football_2,Match,WHA,说明缺失,,,官方为空,只登记
+NOD-8f94ae61,european_football_2,Match,WHD,说明缺失,,,官方为空,只登记
+NOD-94ebb43a,european_football_2,Match,WHH,说明缺失,,,官方为空,只登记
+NOD-e8902b9e,european_football_2,Match,away_player_1,说明缺失,,,官方为空,只登记
+NOD-54ce179e,european_football_2,Match,away_player_10,说明缺失,,,官方为空,只登记
+NOD-b7163687,european_football_2,Match,away_player_11,说明缺失,,,官方为空,只登记
+NOD-9d34b330,european_football_2,Match,away_player_2,说明缺失,,,官方为空,只登记
+NOD-1b9191dd,european_football_2,Match,away_player_3,说明缺失,,,官方为空,只登记
+NOD-6c7f1c4d,european_football_2,Match,away_player_4,说明缺失,,,官方为空,只登记
+NOD-24e801ea,european_football_2,Match,away_player_5,说明缺失,,,官方为空,只登记
+NOD-367a8ebc,european_football_2,Match,away_player_6,说明缺失,,,官方为空,只登记
+NOD-26ff33d4,european_football_2,Match,away_player_7,说明缺失,,,官方为空,只登记
+NOD-204a2e42,european_football_2,Match,away_player_8,说明缺失,,,官方为空,只登记
+NOD-d3c9ad72,european_football_2,Match,away_player_9,说明缺失,,,官方为空,只登记
+NOD-b13350f2,european_football_2,Match,away_player_X1,说明缺失,,,官方为空,只登记
+NOD-a80d152e,european_football_2,Match,away_player_X10,说明缺失,,,官方为空,只登记
+NOD-114022fd,european_football_2,Match,away_player_X11,说明缺失,,,官方为空,只登记
+NOD-629f43b3,european_football_2,Match,away_player_X2,说明缺失,,,官方为空,只登记
+NOD-4034a51f,european_football_2,Match,away_player_X3,说明缺失,,,官方为空,只登记
+NOD-2f12e61e,european_football_2,Match,away_player_X4,说明缺失,,,官方为空,只登记
+NOD-419feeb8,european_football_2,Match,away_player_X5,说明缺失,,,官方为空,只登记
+NOD-9554fc31,european_football_2,Match,away_player_X6,说明缺失,,,官方为空,只登记
+NOD-e5c134d1,european_football_2,Match,away_player_X7,说明缺失,,,官方为空,只登记
+NOD-90d99de9,european_football_2,Match,away_player_X8,说明缺失,,,官方为空,只登记
+NOD-09dffd41,european_football_2,Match,away_player_X9,说明缺失,,,官方为空,只登记
+NOD-34b17e0c,european_football_2,Match,away_player_Y1,说明缺失,,,官方为空,只登记
+NOD-9b721205,european_football_2,Match,away_player_Y10,说明缺失,,,官方为空,只登记
+NOD-1ea66a9d,european_football_2,Match,away_player_Y11,说明缺失,,,官方为空,只登记
+NOD-05786b42,european_football_2,Match,away_player_Y2,说明缺失,,,官方为空,只登记
+NOD-c6417a04,european_football_2,Match,away_player_Y3,说明缺失,,,官方为空,只登记
+NOD-b2d1e615,european_football_2,Match,away_player_Y4,说明缺失,,,官方为空,只登记
+NOD-4464650b,european_football_2,Match,away_player_Y5,说明缺失,,,官方为空,只登记
+NOD-0e26cae9,european_football_2,Match,away_player_Y6,说明缺失,,,官方为空,只登记
+NOD-fe2b456f,european_football_2,Match,away_player_Y7,说明缺失,,,官方为空,只登记
+NOD-d52ece8c,european_football_2,Match,away_player_Y8,说明缺失,,,官方为空,只登记
+NOD-ea8dddec,european_football_2,Match,away_player_Y9,说明缺失,,,官方为空,只登记
+WRT-63846f1c,european_football_2,Match,card,写法提醒,the cards given in the match,写入提示：XML 事件文本，不是数字；441 行只有空标签,"实测 441, 14217, 14217 ← SELECT sum(card='<card />'),count(card),sum(ltrim(card) LIKE '<%') FROM Match",已处理
+WRT-33a052c0,european_football_2,Match,corner,写法提醒,Ball goes out of play for a corner kick in the match,写入提示：XML 事件文本，不是数字；5753 行只有空标签，是整场没记录，不是 0 次,"实测 5753, 5752, 14217, 14217 ← SELECT sum(""corner"" LIKE '<% />' AND length(""corner"")<20),sum(shoton='<shoton />' AND corner='<corner />' AND possession='<possession />'),count(""corner""),sum(ltrim(""corner"") LIKE '<%') FROM Match",已处理
+FKD-317dcd22,european_football_2,Match,country_id,外键声明,dev_tables.json 里没有这条外键,SQLite 声明指向 Country.id,SQLite 与 dev_tables.json 逐条比对；项目目录只读，未改,只登记
+FKD-cbedc9c0,european_football_2,Match,country_id,外键声明,REFERENCES Country（没写目标列）,按主键理解为 Country.id,PRAGMA foreign_key_list,已处理
+NOD-3c643ecc,european_football_2,Match,country_id,说明缺失,country id,,官方只重复了列名,只登记
+SYN-440d9be5,european_football_2,Match,country_id,同义列,country id,写入提示：与 league_id 的值完全相同,"实测 25979, 25979 ← SELECT count(*),sum(country_id=league_id) FROM Match",已处理
+WRT-ceb69930,european_football_2,Match,cross,写法提醒,Balls sent into the opposition team's area from a wide position in the match,写入提示：XML 事件文本，不是数字；5752 行只有空标签，是整场没记录，不是 0 次,"实测 5752, 5752, 14217, 14217 ← SELECT sum(""cross"" LIKE '<% />' AND length(""cross"")<20),sum(shoton='<shoton />' AND corner='<corner />' AND possession='<possession />'),count(""cross""),sum(ltrim(""cross"") LIKE '<%') FROM Match",已处理
+EDT-eee0629c,european_football_2,Match,date,说明整理,e.g. 2008-08-17 00:00:00,,只是日期格式示例，格式按真实数据写进提示,已处理
+DAT-ec378ae4,european_football_2,Match,date,日期格式,e.g. 2008-08-17 00:00:00,写入提示：文本，都带 ' 00:00:00'；按天查用 date(列)='2012-08-24'，直接等于日期查不到,TEXT 列，取值都是 YYYY-MM-DD 00:00:00 文本，如 '2008-08-17 00:00:00',已处理
+WRT-290ad945,european_football_2,Match,foulcommit,写法提醒,the fouls occurred in the match,写入提示：XML 事件文本，不是数字；5752 行只有空标签，是整场没记录，不是 0 次,"实测 5752, 5752, 14217, 14217 ← SELECT sum(""foulcommit"" LIKE '<% />' AND length(""foulcommit"")<20),sum(shoton='<shoton />' AND corner='<corner />' AND possession='<possession />'),count(""foulcommit""),sum(ltrim(""foulcommit"") LIKE '<%') FROM Match",已处理
+WRT-1a29ae03,european_football_2,Match,goal,写法提醒,the goal of the match,写入提示：XML 事件文本，不是进球数；比分用 home_team_goal、away_team_goal,"实测 14217, 14217 ← SELECT count(goal),sum(goal LIKE '%<goal%') FROM Match",已处理
+NOD-5bb16ab2,european_football_2,Match,home_player_1,说明缺失,,,官方为空,只登记
+NOD-050322b2,european_football_2,Match,home_player_10,说明缺失,,,官方为空,只登记
+NOD-173f00fa,european_football_2,Match,home_player_11,说明缺失,,,官方为空,只登记
+NOD-7deb2925,european_football_2,Match,home_player_2,说明缺失,,,官方为空,只登记
+NOD-101a0b5b,european_football_2,Match,home_player_3,说明缺失,,,官方为空,只登记
+NOD-0f8d1b59,european_football_2,Match,home_player_4,说明缺失,,,官方为空,只登记
+NOD-de0fb908,european_football_2,Match,home_player_5,说明缺失,,,官方为空,只登记
+NOD-3e74e7c6,european_football_2,Match,home_player_6,说明缺失,,,官方为空,只登记
+NOD-d8bfa5c7,european_football_2,Match,home_player_7,说明缺失,,,官方为空,只登记
+NOD-52d22fba,european_football_2,Match,home_player_8,说明缺失,,,官方为空,只登记
+NOD-5a80f389,european_football_2,Match,home_player_9,说明缺失,,,官方为空,只登记
+NOD-151a37bd,european_football_2,Match,home_player_X1,说明缺失,,,官方为空,只登记
+NOD-0fce4ff8,european_football_2,Match,home_player_X10,说明缺失,,,官方为空,只登记
+NOD-aed771b0,european_football_2,Match,home_player_X11,说明缺失,,,官方为空,只登记
+NOD-e8e5a1d9,european_football_2,Match,home_player_X2,说明缺失,,,官方为空,只登记
+NOD-84c70266,european_football_2,Match,home_player_X3,说明缺失,,,官方为空,只登记
+NOD-924b4dcc,european_football_2,Match,home_player_X4,说明缺失,,,官方为空,只登记
+NOD-77987fbd,european_football_2,Match,home_player_X5,说明缺失,,,官方为空,只登记
+NOD-b9cf156b,european_football_2,Match,home_player_X6,说明缺失,,,官方为空,只登记
+NOD-86d6f2e8,european_football_2,Match,home_player_X7,说明缺失,,,官方为空,只登记
+NOD-d92567ed,european_football_2,Match,home_player_X8,说明缺失,,,官方为空,只登记
+NOD-0e316eb0,european_football_2,Match,home_player_X9,说明缺失,,,官方为空,只登记
+NOD-e96476ee,european_football_2,Match,home_player_Y1,说明缺失,,,官方为空,只登记
+NOD-2fd312a3,european_football_2,Match,home_player_Y10,说明缺失,,,官方为空,只登记
+NOD-76700a6d,european_football_2,Match,home_player_Y11,说明缺失,,,官方为空,只登记
+NOD-01c74619,european_football_2,Match,home_player_Y2,说明缺失,,,官方为空,只登记
+NOD-116f3817,european_football_2,Match,home_player_Y3,说明缺失,,,官方为空,只登记
+NOD-87f63664,european_football_2,Match,home_player_Y4,说明缺失,,,官方为空,只登记
+NOD-f1cd87be,european_football_2,Match,home_player_Y5,说明缺失,,,官方为空,只登记
+NOD-3ee18e1b,european_football_2,Match,home_player_Y6,说明缺失,,,官方为空,只登记
+NOD-841dcd78,european_football_2,Match,home_player_Y7,说明缺失,,,官方为空,只登记
+NOD-0b16b5ec,european_football_2,Match,home_player_Y8,说明缺失,,,官方为空,只登记
+NOD-2de273a5,european_football_2,Match,home_player_Y9,说明缺失,,,官方为空,只登记
+FKD-42bbf84c,european_football_2,Match,league_id,外键声明,dev_tables.json 里没有这条外键,SQLite 声明指向 League.id,SQLite 与 dev_tables.json 逐条比对；项目目录只读，未改,只登记
+FKD-ecf083f0,european_football_2,Match,league_id,外键声明,REFERENCES League（没写目标列）,按主键理解为 League.id,PRAGMA foreign_key_list,已处理
+NOD-b5df1ef0,european_football_2,Match,league_id,说明缺失,league id,,官方只重复了列名,只登记
+SYN-49854c9e,european_football_2,Match,league_id,同义列,league id,写入提示：与 country_id 的值完全相同,"实测 25979, 25979 ← SELECT count(*),sum(country_id=league_id) FROM Match",已处理
+WRT-4c70133b,european_football_2,Match,possession,写法提醒,The duration from a player taking over the ball in the match,写入提示：XML 事件文本，不是数字；5798 行只有空标签，是整场没记录，不是 0 次,"实测 5798, 5752, 14217, 14217 ← SELECT sum(""possession"" LIKE '<% />' AND length(""possession"")<20),sum(shoton='<shoton />' AND corner='<corner />' AND possession='<possession />'),count(""possession""),sum(ltrim(""possession"") LIKE '<%') FROM Match",已处理
+WRT-3c363509,european_football_2,Match,shotoff,写法提醒,"the shot off goal of the match, which is the opposite of shot on",写入提示：XML 事件文本，不是数字；5754 行只有空标签，是整场没记录，不是 0 次,"实测 5754, 5752, 14217, 14217 ← SELECT sum(""shotoff"" LIKE '<% />' AND length(""shotoff"")<20),sum(shoton='<shoton />' AND corner='<corner />' AND possession='<possession />'),count(""shotoff""),sum(ltrim(""shotoff"") LIKE '<%') FROM Match",已处理
+WRT-85fb7a2c,european_football_2,Match,shoton,写法提醒,commonsense reasoning: \nA shot on goal is a shot that enters the goal or would have entered the goal if it had not been blocked by the goalkeeper or another defensive player.,写入提示：XML 事件文本，不是数字；5754 行只有空标签，是整场没记录，不是 0 次,"实测 5754, 5752, 14217, 14217 ← SELECT sum(""shoton"" LIKE '<% />' AND length(""shoton"")<20),sum(shoton='<shoton />' AND corner='<corner />' AND possession='<possession />'),count(""shoton""),sum(ltrim(""shoton"") LIKE '<%') FROM Match",已处理
+ENC-c447c2db,european_football_2,Player,,文件编码,Player.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-7cc68ee1,european_football_2,Player,birthday,说明整理,e.g. 1992-02-29 00:00:00 \ncommonsense reasoning: \nPlayer A is older than player B means that A's birthday is earlier than B's,Player A is older than player B means that A's birthday is earlier than B's,去掉格式示例，格式写进提示,已处理
+DAT-b7f23ce5,european_football_2,Player,birthday,日期格式,e.g. 1992-02-29 00:00:00 \ncommonsense reasoning: \nPlayer A is older than player B means that A's birthday is earlier than B's,写入提示：文本，都带 ' 00:00:00'；按天查用 date(列)='2012-08-24'，直接等于日期查不到,TEXT 列，取值都是 YYYY-MM-DD 00:00:00 文本，如 '1992-02-29 00:00:00',已处理
+WRT-a27b6ee6,european_football_2,Player,height,写法提醒,the player's height,写入提示：单位厘米（157.48–208.28）,"实测 157.48, 208.28 ← SELECT min(height),max(height) FROM Player",已处理
+NOD-eda1b01b,european_football_2,Player,player_name,说明缺失,player name,,官方只重复了列名,只登记
+ROW-88d80c13,european_football_2,Player,player_name,行含义,player name,写入提示：有重名（163 个名字对应多人）,实测 163 ← SELECT count(*) FROM (SELECT 1 FROM Player GROUP BY player_name HAVING count(*)>1),已处理
+WRT-e16bc6bb,european_football_2,Player,weight,写法提醒,the player's weight,写入提示：单位应是磅：117–243，按千克算平均 BMI 高达 50.9,"实测 117, 243, 50.9 ← SELECT min(weight),max(weight),round(avg(weight*10000.0/(height*height)),1) FROM Player",已处理
+ENC-39b89ffc,european_football_2,Player_Attributes,,文件编码,Player_Attributes.csv 有 10 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-d10ddd4c,european_football_2,Player_Attributes,,文件编码,Player_Attributes.csv 是 cp1252,按该编码读入,按字节检查,已处理
+COD-240a47f1,european_football_2,Player_Attributes,attacking_work_rate,编码对照,数据里有 4286 行：'None'、'le'、'norm'、'stoc'、'y',官方未说明,逐值比对（区分大小写）,只登记
+VAR-3c56a4e6,european_football_2,Player_Attributes,attacking_work_rate,取值不统一,commonsense reasoning: \n• high: implies that the player is going to be in all of your attack moves\n• medium: implies that the player will select the attack actions he will join in\n• low: remain in his position while the team attacks,写入提示：除 high/medium/low 外有 4286 行脏值（文本 'None'、'norm'、'y'、'le'、'stoc'）,"实测 4286, 4286 ← SELECT sum(attacking_work_rate NOT IN ('high','medium','low')),sum(attacking_work_rate IN ('None','norm','y','le','stoc')) FROM Player_Attributes",已处理
+SPL-0f6ddf4e,european_football_2,Player_Attributes,crossing,错别字,Higher potential score,Higher score,从 potential 列照抄来的，这里说的是 crossing,已处理
+NOD-f8d73d57,european_football_2,Player_Attributes,date,说明缺失,date,,官方只重复了列名,只登记
+EDT-a70571c7,european_football_2,Player_Attributes,date,说明整理,e.g. 2016-02-18 00:00:00,,只是日期格式示例，格式按真实数据写进提示,已处理
+DAT-98b79139,european_football_2,Player_Attributes,date,日期格式,e.g. 2016-02-18 00:00:00,写入提示：文本，都带 ' 00:00:00'；按天查用 date(列)='2012-08-24'，直接等于日期查不到,TEXT 列，取值都是 YYYY-MM-DD 00:00:00 文本，如 '2016-02-18 00:00:00',已处理
+ROW-f734478d,european_football_2,Player_Attributes,date,行含义,同一球员同一天有多条记录,保留原值，只登记,"实测 835 ← SELECT count(*) FROM (SELECT 1 FROM Player_Attributes GROUP BY player_api_id,date HAVING count(*)>1)",只登记
+COD-abb640e3,european_football_2,Player_Attributes,defensive_work_rate,编码对照,数据里有 6823 行：'_0'、'5'、'ean'、'o'、'1'、'ormal'、'7'、'2'、'8'、'4'、'tocky'、'0'、'3'、'6'、'9'、'es',官方未说明,逐值比对（区分大小写）,只登记
+VAR-9506b131,european_football_2,Player_Attributes,defensive_work_rate,取值不统一,commonsense reasoning: \n• high: remain in his position and defense while the team attacks \n• medium: implies that the player will select the defensive actions he will join in\n• low: implies that the player is going to be in all of your attack moves instead of defensing,写入提示：除 high/medium/low 外有 6823 行脏值（'_0'、'o'、'1'、'ormal' 等 16 种）,"实测 6823, 16 ← SELECT sum(defensive_work_rate NOT IN ('high','medium','low')),count(DISTINCT defensive_work_rate)-3 FROM Player_Attributes",已处理
+ERR-c04dad74,european_football_2,Player_Attributes,gk_handling,说明错误,the player's goalkeep diving score,the player's goalkeep handling score,官方写成 diving（gk_diving 的说明），column_name 是 goalkeep handling,已处理
+ERR-ce0cd064,european_football_2,Player_Attributes,id,说明错误,the unique id for players,the unique id for this attribute record,"id 每行不同，而同一球员有多行，不是球员编号；实测 183978, 183978, 11060 ← SELECT count(DISTINCT id),count(*),count(DISTINCT player_api_id) FROM Player_Attributes",已处理
+SPL-5bc3a552,european_football_2,Player_Attributes,marking,错别字,markingscore,marking score,漏空格,已处理
+ROW-ae9f6ea2,european_football_2,Player_Attributes,player_api_id,行含义,the id of the player api,写入提示：同一球员有多行（date 是记录日期，平均 16.6 行），直接联表会重复,"实测 16.6 ← SELECT round(1.0*count(*)/count(DISTINCT player_api_id),1) FROM Player_Attributes",已处理
+FKV-cd1467b0,european_football_2,Player_Attributes,player_fifa_api_id,外键值对不上,the id of the player fifa api,写入提示：212 行与 Player 表的值不同，联表用 player_api_id,实测 212 ← SELECT count(*) FROM Player_Attributes a JOIN Player p USING(player_api_id) WHERE a.player_fifa_api_id<>p.player_fifa_api_id,已处理
+EDT-dc457ea3,european_football_2,Player_Attributes,preferred_foot,说明整理,right/ left,删去,官方只列取值，已由 examples 列全,已处理
+ROW-1630dd60,european_football_2,Team,team_fifa_api_id,行含义,the id of the team fifa api,写入提示：有 3 个值重复，联表用 team_api_id,实测 3 ← SELECT count(*) FROM (SELECT 1 FROM Team WHERE team_fifa_api_id IS NOT NULL GROUP BY team_fifa_api_id HAVING count(*)>1),已处理
+ROW-1075c95d,european_football_2,Team,team_long_name,行含义,the team's long name,写入提示：3 个队名各对应两个 team_api_id,实测 3 ← SELECT count(*) FROM (SELECT 1 FROM Team GROUP BY team_long_name HAVING count(*)>1),已处理
+ROW-b71d1ce3,european_football_2,Team,team_short_name,行含义,the team's short name,写入提示：不唯一（34 个缩写对应多队）,实测 34 ← SELECT count(*) FROM (SELECT 1 FROM Team GROUP BY team_short_name HAVING count(*)>1),已处理
+ENC-3db6574c,european_football_2,Team_Attributes,,文件编码,Team_Attributes.csv 是 cp1252,按该编码读入,按字节检查,已处理
+ENC-eba86312,european_football_2,Team_Attributes,,文件编码,Team_Attributes.csv 有 10 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ERR-9d0fda48,european_football_2,Team_Attributes,buildUpPlayDribblingClass,说明错误,commonsense reasoning: \n• Little: 1-33\n• Normal: 34-66\n• Lots: 66-100,Little: 1-33; Normal: 34-66; Lots: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN buildUpPlayDribblingClass='Lots' THEN buildUpPlayDribbling END),max(CASE WHEN buildUpPlayDribblingClass='Normal' THEN buildUpPlayDribbling END),max(CASE WHEN buildUpPlayDribblingClass='Little' THEN buildUpPlayDribbling END) FROM Team_Attributes",已处理
+MIS-e1220a12,european_football_2,Team_Attributes,buildUpPlayDribblingClass,缺失值写法,commonsense reasoning: \n• Little: 1-33\n• Normal: 34-66\n• Lots: 66-100,写入提示：buildUpPlayDribbling 为 NULL 的 969 行，这里也写成 'Little',"实测 969, 969 ← SELECT sum(buildUpPlayDribbling IS NULL),sum(buildUpPlayDribbling IS NULL AND buildUpPlayDribblingClass='Little') FROM Team_Attributes",已处理
+ERR-a5722cb7,european_football_2,Team_Attributes,buildUpPlayPassingClass,说明错误,commonsense reasoning: \n• Short: 1-33\n• Mixed: 34-66\n• Long: 66-100,Short: 1-33; Mixed: 34-66; Long: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN buildUpPlayPassingClass='Long' THEN buildUpPlayPassing END),max(CASE WHEN buildUpPlayPassingClass='Mixed' THEN buildUpPlayPassing END),max(CASE WHEN buildUpPlayPassingClass='Short' THEN buildUpPlayPassing END) FROM Team_Attributes",已处理
+EDT-d1c8cbee,european_football_2,Team_Attributes,buildUpPlayPositioningClass,说明整理,Organised / Free Form,删去,官方只列取值，已由 examples 列全,已处理
+SPL-8df37362,european_football_2,Team_Attributes,buildUpPlaySpeed,错别字,1-00,1-100,同表各档上限都是 100,已处理
+ERR-dda2d3ea,european_football_2,Team_Attributes,buildUpPlaySpeedClass,说明错误,commonsense reasoning: \n• Slow: 1-33\n• Balanced: 34-66\n• Fast: 66-100,Slow: 1-33; Balanced: 34-66; Fast: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN buildUpPlaySpeedClass='Fast' THEN buildUpPlaySpeed END),max(CASE WHEN buildUpPlaySpeedClass='Balanced' THEN buildUpPlaySpeed END),max(CASE WHEN buildUpPlaySpeedClass='Slow' THEN buildUpPlaySpeed END) FROM Team_Attributes",已处理
+ERR-0852b5ec,european_football_2,Team_Attributes,chanceCreationCrossingClass,说明错误,commonsense reasoning: \n• Little: 1-33\n• Normal: 34-66\n• Lots: 66-100,Little: 1-33; Normal: 34-66; Lots: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN chanceCreationCrossingClass='Lots' THEN chanceCreationCrossing END),max(CASE WHEN chanceCreationCrossingClass='Normal' THEN chanceCreationCrossing END),max(CASE WHEN chanceCreationCrossingClass='Little' THEN chanceCreationCrossing END) FROM Team_Attributes",已处理
+ERR-c829c582,european_football_2,Team_Attributes,chanceCreationPassingClass,说明错误,commonsense reasoning: \n• Safe: 1-33\n• Normal: 34-66\n• Risky: 66-100,Safe: 1-33; Normal: 34-66; Risky: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN chanceCreationPassingClass='Risky' THEN chanceCreationPassing END),max(CASE WHEN chanceCreationPassingClass='Normal' THEN chanceCreationPassing END),max(CASE WHEN chanceCreationPassingClass='Safe' THEN chanceCreationPassing END) FROM Team_Attributes",已处理
+EDT-0bb4df1b,european_football_2,Team_Attributes,chanceCreationPositioningClass,说明整理,Organised / Free Form,删去,官方只列取值，已由 examples 列全,已处理
+ERR-69de41de,european_football_2,Team_Attributes,chanceCreationShootingClass,说明错误,commonsense reasoning: \n• Little: 1-33\n• Normal: 34-66\n• Lots: 66-100,Little: 1-33; Normal: 34-66; Lots: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN chanceCreationShootingClass='Lots' THEN chanceCreationShooting END),max(CASE WHEN chanceCreationShootingClass='Normal' THEN chanceCreationShooting END),max(CASE WHEN chanceCreationShootingClass='Little' THEN chanceCreationShooting END) FROM Team_Attributes",已处理
+NOD-c06d5d23,european_football_2,Team_Attributes,date,说明缺失,Date,,官方只重复了列名,只登记
+EDT-07d7e996,european_football_2,Team_Attributes,date,说明整理,e.g. 2010-02-22 00:00:00,,只是日期格式示例，格式按真实数据写进提示,已处理
+DAT-b634af48,european_football_2,Team_Attributes,date,日期格式,e.g. 2010-02-22 00:00:00,写入提示：文本，都带 ' 00:00:00'；按天查用 date(列)='2012-08-24'，直接等于日期查不到,TEXT 列，取值都是 YYYY-MM-DD 00:00:00 文本，如 '2010-02-22 00:00:00',已处理
+ERR-b1ee821b,european_football_2,Team_Attributes,defenceAggressionClass,说明错误,commonsense reasoning: \n• Contain: 1-33\n• Press: 34-66\n• Double: 66-100,Contain: 1-33; Press: 34-66; Double: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN defenceAggressionClass='Double' THEN defenceAggression END),max(CASE WHEN defenceAggressionClass='Press' THEN defenceAggression END),max(CASE WHEN defenceAggressionClass='Contain' THEN defenceAggression END) FROM Team_Attributes",已处理
+EDT-e1df7adf,european_football_2,Team_Attributes,defenceDefenderLineClass,说明整理,Cover/ Offside Trap,删去,官方只列取值，已由 examples 列全,已处理
+ERR-3886b6bc,european_football_2,Team_Attributes,defencePressureClass,说明错误,commonsense reasoning: \n• Deep: 1-33\n• Medium: 34-66\n• High: 66-100,Deep: 1-33; Medium: 34-66; High: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN defencePressureClass='High' THEN defencePressure END),max(CASE WHEN defencePressureClass='Medium' THEN defencePressure END),max(CASE WHEN defencePressureClass='Deep' THEN defencePressure END) FROM Team_Attributes",已处理
+ERR-4a021d0b,european_football_2,Team_Attributes,defenceTeamWidthClass,说明错误,commonsense reasoning: \n• Narrow: 1-33\n• Normal: 34-66\n• Wide: 66-100,Narrow: 1-33; Normal: 34-66; Wide: 67-100,"官方上档写 66-100，与中档 34-66 在 66 处重叠；数据里 66 全属中档，上档从 67 起；实测 67, 66, 33 ← SELECT min(CASE WHEN defenceTeamWidthClass='Wide' THEN defenceTeamWidth END),max(CASE WHEN defenceTeamWidthClass='Normal' THEN defenceTeamWidth END),max(CASE WHEN defenceTeamWidthClass='Narrow' THEN defenceTeamWidth END) FROM Team_Attributes",已处理
+ERR-5cd2d2ce,european_football_2,Team_Attributes,id,说明错误,the unique id for teams,the unique id for this attribute record,"id 每行不同，而同一球队有多行，不是球队编号；实测 1458, 1458, 288 ← SELECT count(DISTINCT id),count(*),count(DISTINCT team_api_id) FROM Team_Attributes",已处理
+ROW-ea641b2d,european_football_2,Team_Attributes,team_api_id,行含义,the id of the team api,写入提示：同一球队有多行（date 是记录日期，平均 5.1 行），直接联表会重复,"实测 5.1 ← SELECT round(1.0*count(*)/count(DISTINCT team_api_id),1) FROM Team_Attributes",已处理
+ROW-64c59a80,european_football_2,Team_Attributes,team_fifa_api_id,行含义,the id of the team fifa api,写入提示：在 Team 里有重复值，联表用 team_api_id,实测 3 ← SELECT count(team_fifa_api_id)-count(DISTINCT team_fifa_api_id) FROM Team,已处理
+ENC-07e9ca16,financial,account,,文件编码,account.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-358757d2,financial,account,,文件编码,account.csv 多出没有表头的第 6 列,忽略空格；有内容的见对应列,表头第 6 格为空,已处理
+ENC-65fb83de,financial,account,,文件编码,account.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+EDT-62a13578,financial,account,date,说明整理,in the form YYMMDD,,只是日期格式示例，格式按真实数据写进提示,已处理
+DAT-1157f63c,financial,account,date,日期格式,in the form YYMMDD,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1995-03-24',已处理
+ERR-a3af80db,financial,account,frequency,说明错误,"取值说明写在第 6 列：""POPLATEK MESICNE"" stands for monthly issuance\n""POPLATEK TYDNE"" stands for weekly issuance\n""POPLATEK PO OBRATU"" stands for issuance after transaction",移回 value_description,account.csv 第 4 行，value_description 为空,已处理
+SPL-da3b2f11,financial,account,frequency,错别字,acount,account,拼写,已处理
+ENC-32152a5e,financial,card,,文件编码,card.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-5564730a,financial,card,,文件编码,card.csv 有 2 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-8b8ac66c,financial,card,issued,说明整理,in the form YYMMDD,,只是日期格式示例，格式按真实数据写进提示,已处理
+DAT-05c6fd13,financial,card,issued,日期格式,in the form YYMMDD,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1998-10-16',已处理
+ENC-ae104d2c,financial,client,,文件编码,client.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-ae34c0e9,financial,client,,文件编码,client.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+NOD-f058b089,financial,client,birth_date,说明缺失,birth date,,官方只重复了列名,只登记
+DAT-3a0d9942,financial,client,birth_date,日期格式,birth date,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1970-12-13',已处理
+ROW-45b6e110,financial,client,district_id,行含义,location of branch,写入提示：和账户的 account.district_id 不一定相同（4500 个户主里 409 个不同）,"实测 4500, 409 ← SELECT count(*),sum(c.district_id<>a.district_id) FROM disp d JOIN client c USING(client_id) JOIN account a USING(account_id) WHERE d.type='OWNER'",已处理
+NOD-baefb03f,financial,client,gender,说明缺失,,,官方为空,只登记
+ENC-1aa8061c,financial,disp,,文件编码,disp.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-1b8752a7,financial,disp,,文件编码,disp.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ERR-3d381d39,financial,disp,type,说明错误,"""OWNER"" : ""USER"" : ""DISPONENT""\ncommonsense evidence:\nthe account can only have the right to issue permanent orders or apply for loans",only one of the types has the right to issue permanent orders or apply for loans (the official note does not say which),"官方把三个取值连成一串且无解释；USER 不在数据中；后半句主语缺失，写明是缺的，不猜指哪一种；实测 0, 0 ← SELECT sum(type='USER'),0 FROM disp",已处理
+COD-3fdf23ee,financial,disp,type,编码对照,官方列出：USER,数据里没有,逐值比对（区分大小写）,只登记
+ROW-05a57231,financial,disp,type,行含义,"""OWNER"" : ""USER"" : ""DISPONENT""\ncommonsense evidence:\nthe account can only have the right to issue permanent orders or apply for loans",写入提示：每个账户恰有一个 'OWNER',"实测 4500, 4500 ← SELECT count(*),sum(n=1) FROM (SELECT sum(type='OWNER') n FROM disp GROUP BY account_id)",已处理
+ENC-4fafb5c9,financial,district,,文件编码,district.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-d9a0ffe3,financial,district,,文件编码,district.csv 有 2 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+WRT-b53fb404,financial,district,A10,写法提醒,ratio of urban inhabitants,写入提示：百分数，0–100,实测 100.0 ← SELECT max(A10) FROM district,已处理
+NUM-5c0fbcc7,financial,district,A4,数字存文本,全部是数字文本，如 '1204953'、'88884'、'75232' 等 77 种,写入提示,整表统计,已处理
+EDT-5784a739,financial,district,A5,说明整理,municipality < district < region,no. of municipalities with inhabitants < 499,真正的含义在 column_name，column_description 只写了层级关系,已处理
+EDT-9b7b3562,financial,district,A5,说明整理,,municipality < district < region,真正的含义在 column_name，column_description 只写了层级关系,已处理
+NUM-7cf7306a,financial,district,A5,数字存文本,全部是数字文本，如 '0'、'80'、'55' 等 53 种,写入提示,整表统计,已处理
+EDT-1678af83,financial,district,A6,说明整理,municipality < district < region,no. of municipalities with inhabitants 500-1999,真正的含义在 column_name，column_description 只写了层级关系,已处理
+EDT-39bfc78e,financial,district,A6,说明整理,,municipality < district < region,真正的含义在 column_name，column_description 只写了层级关系,已处理
+NUM-b940cce2,financial,district,A6,数字存文本,全部是数字文本，如 '0'、'26'、'29' 等 36 种,写入提示,整表统计,已处理
+EDT-35440966,financial,district,A7,说明整理,municipality < district < region,no. of municipalities with inhabitants 2000-9999,真正的含义在 column_name，column_description 只写了层级关系,已处理
+EDT-72bf7f1e,financial,district,A7,说明整理,,municipality < district < region,真正的含义在 column_name，column_description 只写了层级关系,已处理
+NUM-b639e7f8,financial,district,A7,数字存文本,全部是数字文本，如 '0'、'6'、'4' 等 17 种,写入提示,整表统计,已处理
+EDT-2c27c34d,financial,district,A8,说明整理,municipality < district < region,no. of municipalities with inhabitants > 10000,真正的含义在 column_name，column_description 只写了层级关系,已处理
+EDT-bb4fa3f6,financial,district,A8,说明整理,,municipality < district < region,真正的含义在 column_name，column_description 只写了层级关系,已处理
+NOD-9f62fca5,financial,district,A9,说明缺失,,,官方为空,只登记
+EDT-cec706f7,financial,district,A9,说明整理,not useful,,这是标注者的看法，不解释取值,已处理
+COD-463293f9,financial,district,A9,编码对照,编码列，取值 '6'、'4'、'7'、'5'、'8'、'9'、'10'、'1'、'11'、'3'、'2',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+ENC-557e3f73,financial,loan,,文件编码,loan.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-7a223c2b,financial,loan,,文件编码,loan.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ERR-537558d8,financial,loan,amount,说明错误,官方写 US dollar，但这是捷克银行数据，库内没有币种信息，无法证实,保留官方原文，只登记,,只登记
+DAT-e14eea9f,financial,loan,date,日期格式,the date when the loan is approved,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1994-01-05',已处理
+SYN-5eb9167a,financial,loan,payments,同义列,amount = payments × duration，全部成立,核实列之间的计算关系，无需处理,"实测 682, 682 ← SELECT count(*),sum(abs(amount-payments*duration)<1.01) FROM loan",只登记
+ENC-236038b2,financial,order,,文件编码,order.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-694e01f5,financial,order,,文件编码,order.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+WRT-6c865cc6,financial,order,,写法提醒,order,"表名要写成 ""order""","不加引号报错：near ""order"": syntax error",已处理
+WRT-9f7ed9cc,financial,order,account_id,写法提醒,id number of account,"写入提示：表名 order 是关键字，要写成 ""order""",列名与取值见 SQLite,已处理
+ERR-4e4debba,financial,order,account_to,说明错误,each bank has unique two-letter code,删去,两位字母代码说的是 bank_to，本列是整数账号，移过去,已处理
+ERR-5971b009,financial,order,bank_to,说明错误,,each bank has unique two-letter code,"从 account_to 行移来；实测 6471, 6471 ← SELECT count(*),sum(bank_to GLOB '[A-Z][A-Z]') FROM ""order""",已处理
+MIS-bf8f4914,financial,order,k_symbol,缺失值写法,1379 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+WRT-4f180cc8,financial,order,order_id,写法提醒,identifying the unique order,"写入提示：表名 order 是关键字，要写成 ""order""",列名与取值见 SQLite,已处理
+ENC-1b83eaa1,financial,trans,,文件编码,trans.csv 有 3 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-8d52c601,financial,trans,,文件编码,trans.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+MIS-3eacacbb,financial,trans,account,缺失值写法,,写入提示：0 表示没有对方账户（21881 行，bank 都是 NULL）,"实测 21881, 21881 ← SELECT sum(account=0),sum(account=0 AND bank IS NULL) FROM trans",已处理
+NOD-9910c885,financial,trans,account_id,说明缺失,,,官方为空,只登记
+DAT-c013f9cb,financial,trans,date,日期格式,date of transaction,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1995-03-24',已处理
+SPL-daf9efda,financial,trans,k_symbol,错别字,insurrance,insurance,拼写,已处理
+MIS-cdbb8bb2,financial,trans,k_symbol,缺失值写法,"""POJISTNE"": stands for insurrance payment\n""SLUZBY"": stands for payment for statement\n""UROK"": stands for interest credited\n""SANKC. UROK"": sanction interest if negative balance\n""SIPO"": stands for household\n""DUCHOD"": stands for old-age pension\n""UVER"": stands for loan payment",写入提示：缺失有两种：NULL 和一个空格 ' '（53433 行）,实测 53433 ← SELECT sum(k_symbol=' ') FROM trans,已处理
+MIS-d9198e56,financial,trans,operation,缺失值写法,"""VYBER KARTOU"": credit card withdrawal\n""VKLAD"": credit in cash\n""PREVOD Z UCTU"" :collection from another bank\n""VYBER"": withdrawal in cash\n""PREVOD NA UCET"": remittance to another bank",写入提示：NULL 的行全是利息入账（k_symbol='UROK'）,"实测 183114, 183114 ← SELECT sum(operation IS NULL),sum(operation IS NULL AND k_symbol='UROK') FROM trans",已处理
+COD-5f8438c3,financial,trans,type,编码对照,"""PRIJEM"" stands for credit\n""VYDAJ"" stands for withdrawal",写入提示：'VYBER' 有 16666 行，官方未列；operation 同为取现，算支出要和 'VYDAJ' 一起,"实测 16666, 16666 ← SELECT sum(type='VYBER'),sum(type='VYBER' AND operation='VYBER') FROM trans",已处理
+COD-6de39b39,financial,trans,type,编码对照,数据里有 16666 行：'VYBER',官方未说明,逐值比对（区分大小写）,只登记
+ENC-591e481c,formula_1,circuits,,文件编码,circuits.csv 有 16 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-86c23198,formula_1,circuits,alt,列名对不上,'alt ','alt',circuits.csv 第 9 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-8fd73417,formula_1,circuits,alt,说明缺失,,,官方为空,只登记
+EDT-6d6c5d75,formula_1,circuits,alt,说明整理,not useful,,这是标注者的看法，不解释取值,已处理
+MIS-65d854e0,formula_1,circuits,alt,缺失值写法,72 行全为 NULL,写入提示,整表统计,已处理
+FKV-024320e6,formula_1,circuits,circuitId,外键值对不上,unique identification number of the circuit,写入提示：races 里 circuitId=1 的 22 场（澳大利亚站）在本表没有记录,"实测 22, 22 ← SELECT count(*),sum(name='Australian Grand Prix') FROM races WHERE circuitId NOT IN (SELECT circuitId FROM circuits)",已处理
+COL-af0518a1,formula_1,circuits,country,列名对不上,'country ','country',circuits.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+EDT-716012ad,formula_1,circuits,country,说明整理,32 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+COL-1a3b4bb1,formula_1,circuits,lat,列名对不上,'lat ','lat',circuits.csv 第 7 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-1f80445f,formula_1,circuits,lng,列名对不上,'lng ','lng',circuits.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-bed5ab3b,formula_1,circuits,location,列名对不上,'location  ','location',circuits.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-8dedf4e8,formula_1,circuits,name,列名对不上,'name ','name',circuits.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-4a1942ef,formula_1,circuits,url,列名对不上,'url ','url',circuits.csv 第 10 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-6be3e21c,formula_1,circuits,url,说明缺失,url,,官方只重复了列名,只登记
+NOD-ff6dc689,formula_1,constructorResults,constructorId,说明缺失,constructor id,,官方只重复了列名,只登记
+NOD-4df2fb74,formula_1,constructorResults,constructorResultsId,说明缺失,constructor Results Id,,官方只重复了列名,只登记
+NOD-eb7e7183,formula_1,constructorResults,points,说明缺失,points,,官方只重复了列名,只登记
+NOD-f2650759,formula_1,constructorResults,raceId,说明缺失,race id,,官方只重复了列名,只登记
+NOD-cbdc9909,formula_1,constructorResults,status,说明缺失,status,,官方只重复了列名,只登记
+COD-d881ca27,formula_1,constructorResults,status,编码对照,编码列，取值 'D',官方没有给含义，不猜,官方 CSV 该行无取值解释,只登记
+ENC-ce6f07a0,formula_1,constructorStandings,,文件编码,constructorStandings.csv 有 16 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-5120f1c3,formula_1,constructorStandings,constructorId,列名对不上,'constructorId ','constructorId',constructorStandings.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-7206b85b,formula_1,constructorStandings,constructorId,说明错误,id number identifying which id,id number identifying which constructors,官方写成 which id，本列外键指向 constructors,已处理
+COL-5f7acb49,formula_1,constructorStandings,constructorStandingsId,列名对不上,'constructorStandingsId ','constructorStandingsId',constructorStandings.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-bac3a48a,formula_1,constructorStandings,points,说明错误,how many points acquired in each race,championship points accumulated in the season up to and including this race；写入提示：赛季累计分，跨场求和会重复；单场得分用 constructorResults.points,"1995 年后的行（几乎）全部等于赛季内到该场为止的累计分，不是官方说的单场分（三个数：等于累计、总行数、等于单场）；实测 4344, 4348, 1077 ← WITH r AS (SELECT ra.year,ra.round,ra.raceId,re.constructorId k,sum(re.points) p, sum(ifnull(re.position,0)=1) w FROM results re JOIN races ra USING(raceId) WHERE ra.year>=1995 GROUP BY 3,4), c AS (SELECT raceId,k,p,w,sum(p) OVER(PARTITION BY year,k ORDER BY round) cp, sum(w) OVER(PARTITION BY year,k ORDER BY round) cw FROM r) SELECT sum(abs(d.points-cp)<0.01),count(*),sum(abs(d.points-p)<0.01) FROM constructorStandings d JOIN c ON c.raceId=d.raceId AND c.k=d.constructorId",要用户定
+COL-a42c4c32,formula_1,constructorStandings,position,列名对不上,'position ','position',constructorStandings.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-f51c55d1,formula_1,constructorStandings,position,说明错误,position or track of circuits,position in the constructor standings after this race,官方写 position or track of circuits；数据是按积分排的名次；实测 1 ← SELECT sum(a.points<b.points)<0.01*count(*) FROM constructorStandings a JOIN constructorStandings b ON a.raceId=b.raceId AND b.position=a.position+1,已处理
+COL-60bdb557,formula_1,constructorStandings,positionText,列名对不上,'positionText ','positionText',constructorStandings.csv 第 7 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-77ba5d0e,formula_1,constructorStandings,positionText,说明缺失,,,官方为空,只登记
+EDT-d1256ee6,formula_1,constructorStandings,positionText,说明整理,"same with position, not quite useful",same with position,去掉 not quite useful,已处理
+VAR-60318e67,formula_1,constructorStandings,positionText,取值不统一,"same with position, not quite useful",写入提示：17 行是 'E'，不是名次,实测 17 ← SELECT sum(positionText='E') FROM constructorStandings,已处理
+COL-4c0e1d87,formula_1,constructorStandings,raceId,列名对不上,'raceId ','raceId',constructorStandings.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-4c476647,formula_1,constructorStandings,wins,列名对不上,'wins ','wins',constructorStandings.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-f5ace7bb,formula_1,constructorStandings,wins,说明错误,wins,number of wins accumulated in the season up to and including this race；写入提示：赛季累计胜场，跨场求和会重复,"官方只写 wins；1995 年后的行（几乎）全部等于赛季累计胜场（三个数：等于累计、总行数、等于单场）；实测 4347, 4348, 3373 ← WITH r AS (SELECT ra.year,ra.round,ra.raceId,re.constructorId k,sum(re.points) p, sum(ifnull(re.position,0)=1) w FROM results re JOIN races ra USING(raceId) WHERE ra.year>=1995 GROUP BY 3,4), c AS (SELECT raceId,k,p,w,sum(p) OVER(PARTITION BY year,k ORDER BY round) cp, sum(w) OVER(PARTITION BY year,k ORDER BY round) cw FROM r) SELECT sum(d.wins=cw),count(*),sum(d.wins=w) FROM constructorStandings d JOIN c ON c.raceId=d.raceId AND c.k=d.constructorId",要用户定
+ENC-c9281dfa,formula_1,constructors,,文件编码,constructors.csv 有 8 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-3c384b9c,formula_1,constructors,constructorId,列名对不上,'constructorId ','constructorId',constructors.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-aba6576f,formula_1,constructors,constructorRef,列名对不上,'constructorRef ','constructorRef',constructors.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-82ce45e4,formula_1,constructors,name,列名对不上,'name ','name',constructors.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-1e70da38,formula_1,constructors,nationality,列名对不上,'nationality ','nationality',constructors.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+EDT-063c64fd,formula_1,constructors,nationality,说明整理,24 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+VAR-17e6f8f9,formula_1,constructors,nationality,取值不统一,nationality of the constructor,写入提示：多为形容词（'British'），但有 'Belgium'、'Hong Kong'、'New Zealand',"实测 3 ← SELECT sum(nationality IN ('Belgium','Hong Kong','New Zealand')) FROM constructors",已处理
+COL-de9d1e45,formula_1,constructors,url,列名对不上,'url ','url',constructors.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+EDT-42496ec0,formula_1,constructors,url,说明整理,commonsense evidence: How to find out the detailed introduction of the constructor: through its url,删去,原句只是说点开网址看介绍，无取值信息,已处理
+ENC-af257bce,formula_1,driverStandings,,文件编码,driverStandings.csv 有 10 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-0e9653e9,formula_1,driverStandings,,列名对不上,driverStandings.csv 有一行空行,忽略,整行为空,已处理
+COL-534a9f50,formula_1,driverStandings,driverId,列名对不上,'driverId ','driverId',driverStandings.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-88122411,formula_1,driverStandings,driverStandingsId,列名对不上,'driverStandingsId ','driverStandingsId',driverStandings.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-83c92497,formula_1,driverStandings,points,列名对不上,'points ','points',driverStandings.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-584d7cce,formula_1,driverStandings,points,说明错误,how many points acquired in each race,championship points accumulated in the season up to and including this race；写入提示：赛季累计分，跨场求和会重复；单场得分用 results.points,"1995 年后的行（几乎）全部等于赛季内到该场为止的累计分，不是官方说的单场分（三个数：等于累计、总行数、等于单场）；实测 8491, 8491, 2752 ← WITH r AS (SELECT ra.year,ra.round,ra.raceId,re.driverId k,sum(re.points) p, sum(ifnull(re.position,0)=1) w FROM results re JOIN races ra USING(raceId) WHERE ra.year>=1995 GROUP BY 3,4), c AS (SELECT raceId,k,p,w,sum(p) OVER(PARTITION BY year,k ORDER BY round) cp, sum(w) OVER(PARTITION BY year,k ORDER BY round) cw FROM r) SELECT sum(abs(d.points-cp)<0.01),count(*),sum(abs(d.points-p)<0.01) FROM driverStandings d JOIN c ON c.raceId=d.raceId AND c.k=d.driverId",要用户定
+COL-54d54b1b,formula_1,driverStandings,position,列名对不上,'position ','position',driverStandings.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-59856655,formula_1,driverStandings,position,说明错误,position or track of circuits,position in the driver standings after this race,官方写 position or track of circuits；数据是按积分排的名次；实测 1 ← SELECT sum(a.points<b.points)<0.01*count(*) FROM driverStandings a JOIN driverStandings b ON a.raceId=b.raceId AND b.position=a.position+1 WHERE a.raceId<300,已处理
+COL-0bb96e80,formula_1,driverStandings,positionText,列名对不上,'positionText ','positionText',driverStandings.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-4c1addb2,formula_1,driverStandings,positionText,说明缺失,,,官方为空,只登记
+EDT-a2cdab3a,formula_1,driverStandings,positionText,说明整理,"same with position, not quite useful",same with position,去掉 not quite useful,已处理
+COL-4078c8d5,formula_1,driverStandings,raceId,列名对不上,'raceId ','raceId',driverStandings.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-552060b7,formula_1,driverStandings,raceId,说明错误,官方 column_name 写成 constructor Reference name，与列无关,不采用，只用 column_description,,只登记
+ERR-b08bdcfa,formula_1,driverStandings,wins,说明错误,wins,number of wins accumulated in the season up to and including this race；写入提示：赛季累计胜场，跨场求和会重复,"官方只写 wins；1995 年后的行（几乎）全部等于赛季累计胜场（三个数：等于累计、总行数、等于单场）；实测 8491, 8491, 7151 ← WITH r AS (SELECT ra.year,ra.round,ra.raceId,re.driverId k,sum(re.points) p, sum(ifnull(re.position,0)=1) w FROM results re JOIN races ra USING(raceId) WHERE ra.year>=1995 GROUP BY 3,4), c AS (SELECT raceId,k,p,w,sum(p) OVER(PARTITION BY year,k ORDER BY round) cp, sum(w) OVER(PARTITION BY year,k ORDER BY round) cw FROM r) SELECT sum(d.wins=cw),count(*),sum(d.wins=w) FROM driverStandings d JOIN c ON c.raceId=d.raceId AND c.k=d.driverId",要用户定
+ENC-c987f8e2,formula_1,drivers,,文件编码,drivers.csv 有 12 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-d89a2ec5,formula_1,drivers,code,列名对不上,'code ','code',drivers.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+ROW-1fcf3189,formula_1,drivers,code,行含义,"if ""null"" or empty, it means it doesn't have code",写入提示：不唯一（'VER'、'MAG'、'BIA' 各两人）,"实测 3, 3 ← SELECT count(*),3 FROM (SELECT 1 FROM drivers WHERE code IS NOT NULL GROUP BY code HAVING count(*)>1)",已处理
+COL-3fe646bd,formula_1,drivers,dob,列名对不上,'dob ','dob',drivers.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+DAT-27d0f9c5,formula_1,drivers,dob,日期格式,date of birth,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1985-01-07',已处理
+COL-c78134ea,formula_1,drivers,driverId,列名对不上,'driverId ','driverId',drivers.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-1a616cbd,formula_1,drivers,driverRef,列名对不上,'driverRef ','driverRef',drivers.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+VAR-af0937f9,formula_1,drivers,driverRef,取值不统一,只有 3 个引用名带大写（Cannoc、Changy、scott_Brown），其余全小写,保留原值，只登记,实测 3 ← SELECT sum(driverRef<>lower(driverRef)) FROM drivers,只登记
+COL-5ef3f698,formula_1,drivers,forename,列名对不上,'forename ','forename',drivers.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-25619cb8,formula_1,drivers,forename,说明缺失,forename,,官方只重复了列名,只登记
+COL-62521889,formula_1,drivers,nationality,列名对不上,'nationality ','nationality',drivers.csv 第 9 行列名首尾多空格，去空格后唯一匹配,已处理
+EDT-5a7ada3c,formula_1,drivers,nationality,说明整理,41 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+COL-020276f0,formula_1,drivers,number,列名对不上,'number ','number',drivers.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-d1ca36f1,formula_1,drivers,number,说明缺失,number,,官方只重复了列名,只登记
+COL-59fc9ed2,formula_1,drivers,surname,列名对不上,'surname ','surname',drivers.csv 第 7 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-2fde9df4,formula_1,drivers,surname,说明缺失,surname,,官方只重复了列名,只登记
+COL-7ff34f45,formula_1,drivers,url,列名对不上,'url ','url',drivers.csv 第 10 行列名首尾多空格，去空格后唯一匹配,已处理
+MIS-f6ded35c,formula_1,drivers,url,缺失值写法,1 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+ENC-e714b389,formula_1,lapTimes,,文件编码,lapTimes.csv 有 13 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-424540c2,formula_1,lapTimes,driverId,列名对不上,'driverId ','driverId',lapTimes.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-b68a864a,formula_1,lapTimes,lap,列名对不上,'lap ','lap',lapTimes.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-ae2637d4,formula_1,lapTimes,milliseconds,列名对不上,'milliseconds ','milliseconds',lapTimes.csv 第 7 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-c5ed981e,formula_1,lapTimes,milliseconds,说明缺失,milliseconds,,官方只重复了列名,只登记
+COL-efd4bb0c,formula_1,lapTimes,position,列名对不上,'position ','position',lapTimes.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-e5b45e9e,formula_1,lapTimes,position,说明错误,position or track of circuits,position of the driver on this lap,"官方写 position or track of circuits；数据是每圈内 1..n 的名次；实测 64148, 64148 ← SELECT count(*),sum(position=r) FROM (SELECT position,rank() OVER(PARTITION BY raceId,lap ORDER BY position) r FROM lapTimes WHERE raceId<60)",已处理
+COL-790e8849,formula_1,lapTimes,raceId,列名对不上,'raceId ','raceId',lapTimes.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-8d3310e5,formula_1,lapTimes,time,列名对不上,'time ','time',lapTimes.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+NUM-c9d78a3f,formula_1,lapTimes,time,数字存文本,in minutes / seconds / ...,写入提示：文本 M:SS.mmm，比快慢用 milliseconds,"实测 420369, 420369 ← SELECT count(*),count(milliseconds) FROM lapTimes",已处理
+ENC-b2cd8af2,formula_1,pitStops,,文件编码,pitStops.csv 有 16 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-5b5a1197,formula_1,pitStops,driverId,列名对不上,'driverId ','driverId',pitStops.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-1e3d345f,formula_1,pitStops,duration,列名对不上,'duration ','duration',pitStops.csv 第 7 行列名首尾多空格，去空格后唯一匹配,已处理
+EDT-29ea2f51,formula_1,pitStops,duration,说明整理,seconds/,unit: seconds,官方写 seconds/,已处理
+NUM-f878fd98,formula_1,pitStops,duration,数字存文本,seconds/,写入提示：文本，132 行是 M:SS.mmm；比长短用 milliseconds,实测 132 ← SELECT sum(duration LIKE '%:%') FROM pitStops,已处理
+COL-3e772b1e,formula_1,pitStops,lap,列名对不上,'lap ','lap',pitStops.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-27240e51,formula_1,pitStops,milliseconds,列名对不上,'milliseconds ','milliseconds',pitStops.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-5ca42cbf,formula_1,pitStops,milliseconds,说明缺失,milliseconds,,官方只重复了列名,只登记
+COL-5372ee87,formula_1,pitStops,raceId,列名对不上,'raceId ','raceId',pitStops.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-4ca0b593,formula_1,pitStops,stop,列名对不上,'stop ','stop',pitStops.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-153549ff,formula_1,pitStops,time,列名对不上,'time ','time',pitStops.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+EDT-6fe4fb01,formula_1,pitStops,time,说明整理,exact time,删去,exact time 是说明不是取值，移到 description,已处理
+EDT-8a987137,formula_1,pitStops,time,说明整理,time,exact time of the pit stop,exact time 是说明不是取值，移到 description,已处理
+DAT-a289518a,formula_1,pitStops,time,日期格式,exact time,写入提示：文本 HH:MM:SS,TEXT 列，取值都是 HH:MM:SS 文本，如 '17:28:24',已处理
+ENC-1861b408,formula_1,qualifying,,文件编码,qualifying.csv 是 cp1252,按该编码读入,按字节检查,已处理
+ENC-59194971,formula_1,qualifying,,文件编码,qualifying.csv 有 25 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-2ba6d61b,formula_1,qualifying,constructorId,列名对不上,'constructorId ','constructorId',qualifying.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-93d34497,formula_1,qualifying,constructorId,说明缺失,constructor Id,,官方只重复了列名,只登记
+COL-0fbcd659,formula_1,qualifying,driverId,列名对不上,'driverId ','driverId',qualifying.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-b674aabe,formula_1,qualifying,number,列名对不上,'number ','number',qualifying.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-873f5551,formula_1,qualifying,number,说明缺失,number,,官方只重复了列名,只登记
+COL-b0c42e8d,formula_1,qualifying,position,列名对不上,'position ','position',qualifying.csv 第 7 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-4f31ea95,formula_1,qualifying,position,说明错误,position or track of circuit,qualifying position,"官方写 position or track of circuit；前 10 名与 q3 名次基本一致；实测 1 ← SELECT sum(position=r)>0.98*count(*) FROM (SELECT position,rank() OVER(PARTITION BY raceId ORDER BY q3) r FROM qualifying WHERE q3<>'')",已处理
+COL-18e987c0,formula_1,qualifying,q1,列名对不上,'q1 ','q1',qualifying.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-629c9425,formula_1,qualifying,q1,说明错误,"in minutes / seconds / ... \ncommonsense evidence: \nQ1 lap times determine pole position and the order of the front 10 positions on the grid. The slowest driver in Q1 starts 10th, the next starts ninth and so on. \nAll 20 F1 drivers participate in the first period, called Q1, with each trying to set the fastest time possible. Those in the top 15 move on to the next period of qualifying, called Q2. The five slowest drivers are eliminated and will start the race in the last five positions on the grid.","in minutes / seconds / ...; all 20 F1 drivers participate in Q1, those in the top 15 move on to Q2, the five slowest drivers are eliminated and start in the last five positions on the grid","原文 479 字符，且把 Q3 的规则安到 Q1（称 Q1 决定杆位和前 10）；前 10 名里名次等于 q1 名次的只有约 14%；实测 1 ← SELECT sum(position=r)<0.2*count(*) FROM (SELECT raceId,position,rank() OVER(PARTITION BY raceId ORDER BY q1) r FROM qualifying WHERE q1<>'' AND raceId IN (SELECT raceId FROM qualifying WHERE q3<>'')) WHERE position<=10",已处理
+VAR-75035dc1,formula_1,qualifying,q1,取值不统一,"in minutes / seconds / ... \ncommonsense evidence: \nQ1 lap times determine pole position and the order of the front 10 positions on the grid. The slowest driver in Q1 starts 10th, the next starts ninth and so on. \nAll 20 F1 drivers participate in the first period, called Q1, with each trying to set the fastest time possible. Those in the top 15 move on to the next period of qualifying, called Q2. The five slowest drivers are eliminated and will start the race in the last five positions on the grid.",写入提示：文本 M:SS.mmm；有一行 '16:42.640'，MIN/升序会先取到它,实测 16:42.640 ← SELECT min(q1) FROM qualifying,已处理
+COL-ca5425e5,formula_1,qualifying,q2,列名对不上,'q2 ','q2',qualifying.csv 第 9 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-cffee51f,formula_1,qualifying,q2,说明错误,in minutes / seconds / ... \ncommonsense evidence: \nonly top 15 in the q1 has the record of q2 \nQ2 is slightly shorter but follows the same format. Drivers try to put down their best times to move on to Q1 as one of the 10 fastest cars. The five outside of the top 10 are eliminated and start the race from 11th to 15th based on their best lap time.,in minutes / seconds / ...; only top 15 in the q1 has the record of q2; the five outside of the top 10 are eliminated and start the race from 11th to 15th,原文 325 字符，且把进入 Q3 写成 move on to Q1,已处理
+MIS-d42a2e89,formula_1,qualifying,q2,缺失值写法,in minutes / seconds / ... \ncommonsense evidence: \nonly top 15 in the q1 has the record of q2 \nQ2 is slightly shorter but follows the same format. Drivers try to put down their best times to move on to Q1 as one of the 10 fastest cars. The five outside of the top 10 are eliminated and start the race from 11th to 15th based on their best lap time.,写入提示：文本 M:SS.mmm；23 行是空字符串 ''，MIN/升序会先取到，要排除,"实测 23 ← SELECT sum(""q2""='') FROM qualifying",已处理
+VAR-d5fc81b8,formula_1,qualifying,q2,取值不统一,1 行写成 1:48:552，末位分隔符应为小数点,保留原值，只登记,实测 1 ← SELECT sum(q2 LIKE '%:%:%') FROM qualifying,只登记
+ROW-707563d5,formula_1,qualifying,q2,行含义,官方说 15 人进 Q2，数据里每场有 q2 成绩的人数并不固定,保留原值，只登记,"实测 13, 20 ← SELECT min(n),max(n) FROM (SELECT count(*) n FROM qualifying WHERE q2<>'' GROUP BY raceId)",只登记
+COL-90d25308,formula_1,qualifying,q3,列名对不上,'q3 ','q3',qualifying.csv 第 10 行列名首尾多空格，去空格后唯一匹配,已处理
+MIS-bf82cbb3,formula_1,qualifying,q3,缺失值写法,in minutes / seconds / ... \ncommonsense evidence: \nonly top 10 in the q2 has the record of q3,写入提示：文本 M:SS.mmm；28 行是空字符串 ''，MIN/升序会先取到，要排除,"实测 28 ← SELECT sum(""q3""='') FROM qualifying",已处理
+COL-056ae163,formula_1,qualifying,qualifyId,列名对不上,'qualifyId ','qualifyId',qualifying.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-d0e91d54,formula_1,qualifying,qualifyId,说明错误,"How does F1 Sprint qualifying work? Sprint qualifying is essentially a short-form Grand Prix – a race that is one-third the number of laps of the main event on Sunday. However, the drivers are battling for positions on the grid for the start of Sunday's race.",删去,这段是冲刺排位赛的背景介绍，与编号列无关，删去,已处理
+COL-bbe7cb92,formula_1,qualifying,raceId,列名对不上,'raceId ','raceId',qualifying.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+ENC-a544618c,formula_1,races,,文件编码,races.csv 有 14 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-030ff980,formula_1,races,circuitId,列名对不上,'circuitId ','circuitId',races.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+FKV-24fd45a6,formula_1,races,circuitId,外键值对不上,22 行、1 种取值，如 '1',写入提示：22 行在 circuits.circuitId 查不到，内连接会丢,逐值比对 circuits.circuitId,已处理
+NOD-a50db872,formula_1,races,circuitId,说明缺失,circuit Id,,官方只重复了列名,只登记
+COL-ba77b74f,formula_1,races,date,列名对不上,'date ','date',races.csv 第 7 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-a91108dc,formula_1,races,date,说明错误,duration time,date of the race,"官方写 duration time，数据是比赛日期（每场一个 YYYY-MM-DD）；实测 976, 976 ← SELECT count(*),sum(date(date)=date) FROM races",已处理
+DAT-3d35a8e6,formula_1,races,date,日期格式,duration time,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '2009-03-29',已处理
+COL-0b0a27c2,formula_1,races,name,列名对不上,'name ','name',races.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-4142e7ce,formula_1,races,raceId,列名对不上,'raceId ','raceId',races.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-28bf3627,formula_1,races,round,列名对不上,'round ','round',races.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-4e442ea3,formula_1,races,round,说明缺失,round,,官方只重复了列名,只登记
+COL-44dfa5dd,formula_1,races,time,列名对不上,'time ','time',races.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+MIS-2b0677d4,formula_1,races,time,缺失值写法,time of the location,写入提示：2005 年以前全为 NULL,"实测 0, 0 ← SELECT sum(time IS NOT NULL AND year<2005),0 FROM races",已处理
+DAT-f5e3bf85,formula_1,races,time,日期格式,time of the location,写入提示：文本 HH:MM:SS,TEXT 列，取值都是 HH:MM:SS 文本，如 '06:00:00',已处理
+COL-358e0b49,formula_1,races,url,列名对不上,'url ','url',races.csv 第 9 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-71ed6fdb,formula_1,races,year,列名对不上,'year ','year',races.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-8eb7860f,formula_1,races,year,说明缺失,year,,官方只重复了列名,只登记
+ENC-2ef96b4c,formula_1,results,,文件编码,results.csv 有 40 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-09e9385c,formula_1,results,constructorId,列名对不上,'constructorId ','constructorId',results.csv 第 5 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-018f9072,formula_1,results,driverId,列名对不上,'driverId ','driverId',results.csv 第 4 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-2833e9a7,formula_1,results,fastestLap,列名对不上,'fastestLap ','fastestLap',results.csv 第 15 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-ff18bb34,formula_1,results,fastestLapSpeed,列名对不上,'fastestLapSpeed ','fastestLapSpeed',results.csv 第 18 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-f5c05688,formula_1,results,fastestLapSpeed,说明缺失,fastest Lap Speed,,官方只重复了列名,只登记
+EDT-1aa5de4e,formula_1,results,fastestLapSpeed,说明整理,(km / h),unit: km/h,官方写 (km / h),已处理
+NUM-f48f560b,formula_1,results,fastestLapSpeed,数字存文本,(km / h),写入提示：数字存成文本，直接取 MAX 得 '91.610'，实际最大 257.32，要 CAST,"实测 91.610, 257.32 ← SELECT max(fastestLapSpeed),max(CAST(fastestLapSpeed AS REAL)) FROM results",已处理
+COL-7a9b2af6,formula_1,results,fastestLapTime,列名对不上,'fastestLapTime ','fastestLapTime',results.csv 第 17 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-80def85f,formula_1,results,fastestLapTime,说明缺失,fastest Lap Time,,官方只重复了列名,只登记
+NUM-b482879d,formula_1,results,fastestLapTime,数字存文本,"faster (smaller in the value) ""fastestLapTime"" leads to higher rank (smaller is higher rank)",写入提示：文本 M:SS.mmm,实测 5268 ← SELECT sum(fastestLapTime LIKE '_:__.___') FROM results,已处理
+COL-e1ad45a5,formula_1,results,grid,列名对不上,'grid ','grid',results.csv 第 7 行列名首尾多空格，去空格后唯一匹配,已处理
+MIS-87c7e948,formula_1,results,grid,缺失值写法,the number identifying the area where cars are set into a grid formation in order to start the race.,写入提示：0（1565 行）多为未获发车资格，不是最前，取最小要排除,"实测 1565, 1506 ← SELECT sum(grid=0),sum(grid=0 AND statusId IN (SELECT statusId FROM status WHERE status IN ('Did not qualify','Did not prequalify','Withdrew'))) FROM results",已处理
+COL-73f6cb8e,formula_1,results,laps,列名对不上,'laps ','laps',results.csv 第 12 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-77685c01,formula_1,results,milliseconds,列名对不上,'milliseconds ','milliseconds',results.csv 第 14 行列名首尾多空格，去空格后唯一匹配,已处理
+EDT-26d87854,formula_1,results,milliseconds,说明整理,the actual finishing time of drivers,删去,与 description 重复，删去,已处理
+COL-98336939,formula_1,results,number,列名对不上,'number ','number',results.csv 第 6 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-901038f2,formula_1,results,number,说明缺失,number,,官方只重复了列名,只登记
+COL-cd13f3d8,formula_1,results,points,列名对不上,'points ','points',results.csv 第 11 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-f5bc5d05,formula_1,results,points,说明缺失,points,,官方只重复了列名,只登记
+COL-032f7926,formula_1,results,position,列名对不上,'position ','position',results.csv 第 8 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-ca800a52,formula_1,results,position,说明错误,The finishing position or track of circuits,The finishing position,官方夹带 or track of circuits，与数据无关,已处理
+MIS-280c3d60,formula_1,results,position,缺失值写法,The finishing position or track of circuits,写入提示：NULL 表示没有名次（多为未完赛），要完整排序用 positionOrder,"实测 0, 0 ← SELECT sum(positionOrder IS NULL),0 FROM results",已处理
+ODD-d6aa793b,formula_1,results,position,数据异常,有几行 position 为 NULL，positionText 却是数字名次,保留原值，只登记,实测 2 ← SELECT sum(position IS NULL AND positionText GLOB '[0-9]*') FROM results,只登记
+COL-52e38ea7,formula_1,results,positionOrder,列名对不上,'positionOrder ','positionOrder',results.csv 第 10 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-a967d2c0,formula_1,results,positionText,列名对不上,'positionText ','positionText',results.csv 第 9 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-acb9bb8e,formula_1,results,positionText,说明缺失,,,官方为空,只登记
+EDT-a02d82d9,formula_1,results,positionText,说明整理,not quite useful,,这是标注者的看法，不解释取值,已处理
+COD-e836f953,formula_1,results,positionText,编码对照,not quite useful,写入提示：没有名次的写成字母 R、F、W、N、D、E（10526 行），官方未说明含义,"实测 10526, 10526 ← SELECT sum(positionText GLOB '[RFWNDE]'),sum(positionText GLOB '[A-Z]' AND position IS NULL) FROM results",已处理
+COL-fd5de202,formula_1,results,rank,列名对不上,'rank ','rank',results.csv 第 16 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-6a10dd2d,formula_1,results,rank,说明错误,starting rank positioned by fastest lap speed,rank of the driver's fastest lap in this race (1 = fastest),"官方写 starting rank；实际几乎都等于按最快圈排的名次，和发车位 grid 对不上（三个数：总行数、等于最快圈名次、等于 grid）；实测 5268, 5245, 610 ← SELECT count(*),sum(rank=k),sum(rank=grid) FROM (SELECT rank,grid,rank() OVER (PARTITION BY raceId ORDER BY fastestLapTime) k FROM results WHERE rank>0 AND fastestLapTime IS NOT NULL)",已处理
+MIS-a582ba99,formula_1,results,rank,缺失值写法,starting rank positioned by fastest lap speed,写入提示：0（143 行）表示没有最快圈成绩，不是第 1,"实测 143, 143 ← SELECT sum(rank=0),sum(rank=0 AND fastestLapTime IS NULL) FROM results",已处理
+COL-448ab337,formula_1,results,statusId,列名对不上,'statusId ','statusId',results.csv 第 19 行列名首尾多空格，去空格后唯一匹配,已处理
+NOD-b0c10346,formula_1,results,statusId,说明缺失,status ID,,官方只重复了列名,只登记
+COL-119404df,formula_1,results,time,列名对不上,'time  ','time',results.csv 第 13 行列名首尾多空格，去空格后唯一匹配,已处理
+EDT-b10761f1,formula_1,results,time,说明整理,"commonsense evidence: \n1. if the value exists, it means the driver finished the race. \n2. Only the time of the champion shows in the format of ""minutes: seconds.millionsecond"", the time of the other drivers shows as ""seconds.millionsecond"" , which means their actual time is the time of the champion adding the value in this cell.","If the value exists, the driver finished the race. The champion shows the total time; the other drivers' actual time is the time of the champion plus the value in this cell",原文 307 字符，压缩；millionsecond 是拼写错误,已处理
+NUM-dc6686af,formula_1,results,time,数字存文本,"commonsense evidence: \n1. if the value exists, it means the driver finished the race. \n2. Only the time of the champion shows in the format of ""minutes: seconds.millionsecond"", the time of the other drivers shows as ""seconds.millionsecond"" , which means their actual time is the time of the champion adding the value in this cell.",写入提示：冠军是总用时（如 '1:34:50.616'），其余是差距（如 '+5.478'）；比大小用 milliseconds,"实测 4986, 4986 ← SELECT sum(position>1 AND time LIKE '+%'),sum(position>1 AND time IS NOT NULL) FROM results",已处理
+ENC-6bbb545e,formula_1,seasons,,文件编码,seasons.csv 有 2 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-e2013aff,formula_1,seasons,url,列名对不上,'url ','url',seasons.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+COL-53a25880,formula_1,seasons,year,列名对不上,'year ','year',seasons.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+ERR-f2d1a423,formula_1,seasons,year,说明错误,the unique identification number identifying the race,year of the season,"官方照抄成 race ID；数据是 1950–2017 的年份，races.year 引用它；实测 68, 68 ← SELECT count(*),sum(year BETWEEN 1950 AND 2017) FROM seasons",已处理
+ENC-7e5d278a,formula_1,status,,文件编码,status.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COL-e105bdda,formula_1,status,status,列名对不上,'status ','status',status.csv 第 3 行列名首尾多空格，去空格后唯一匹配,已处理
+ROW-dc2fb585,formula_1,status,status,行含义,full name of status,写入提示：被套圈但仍有名次的是 '+1 Lap'、'+2 Laps' 等，不算 'Finished',实测 1 ← SELECT sum(position IS NOT NULL)>0.99*count(*) FROM results JOIN status USING(statusId) WHERE status LIKE '+% Lap%',已处理
+COL-ce707ca1,formula_1,status,statusId,列名对不上,'statusId ','statusId',status.csv 第 2 行列名首尾多空格，去空格后唯一匹配,已处理
+ENC-9e7830e0,student_club,budget,,文件编码,budget.csv 有 3 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-b988c43a,student_club,budget,,文件编码,budget.csv 是 cp1252,按该编码读入,按字节检查,已处理
+EDT-80b1b75b,student_club,budget,event_status,说明整理,Closed / Open/ Planning \ncommonsense evidence: \n• Closed: It means that the event is closed. The spent and the remaining won't change anymore.\n• Open: It means that the event is already opened. The spent and the remaining will change with new expenses.\n• Planning: The event is not started yet but is planning. The spent and the remaining won't change at this stage.,"Closed: the event is closed, the spent and the remaining won't change anymore; Open: the event is already opened, the spent and the remaining will change with new expenses; Planning: the event is not started yet but is planning",原文 339 字符，压到 300 以内,已处理
+SYN-ffb9a1cf,student_club,budget,event_status,同义列,Closed / Open/ Planning \ncommonsense evidence: \n• Closed: It means that the event is closed. The spent and the remaining won't change anymore.\n• Open: It means that the event is already opened. The spent and the remaining will change with new expenses.\n• Planning: The event is not started yet but is planning. The spent and the remaining won't change at this stage.,写入提示：与 event.status 完全一致,"实测 52, 52 ← SELECT count(*),sum(b.event_status=e.status) FROM budget b JOIN event e ON e.event_id=b.link_to_event",已处理
+SYN-ef3d2ca7,student_club,budget,spent,同义列,等于 expense.cost 按 link_to_budget 的合计；amount = spent + remaining，全部成立,核实列之间的计算关系，无需处理,"实测 52, 52 ← SELECT count(*),sum(abs(b.spent-ifnull(x.s,0))<0.005 AND abs(amount-spent-remaining)<0.005) FROM budget b LEFT JOIN (SELECT link_to_budget k,sum(cost) s FROM expense GROUP BY 1) x ON x.k=b.budget_id",只登记
+EDT-a7eff1ee,student_club,event,event_date,说明整理,e.g. 2020-03-10T12:00:00,,只是日期格式示例，格式按真实数据写进提示,已处理
+DAT-01e1d843,student_club,event,event_date,日期格式,e.g. 2020-03-10T12:00:00,写入提示：文本 YYYY-MM-DDTHH:MM:SS；按天查用 date(列)，直接等于日期查不到,TEXT 列，取值都是 YYYY-MM-DDTHH:MM:SS 文本，如 '2020-03-10T12:00:00',已处理
+NOD-e847c329,student_club,event,event_name,说明缺失,event name,,官方只重复了列名,只登记
+EDT-17038fe6,student_club,event,status,说明整理,Open/ Closed/ Planning,删去,官方只列取值，已由 examples 列全,已处理
+ENC-8bdcf2bb,student_club,expense,,文件编码,expense.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+COD-a1d0f583,student_club,expense,approved,编码对照,true/ false,写入提示：文本 'true'；数据里没有 'false'，另有 1 行 NULL,"实测 1, 0 ← SELECT sum(approved IS NULL),sum(approved='false') FROM expense",已处理
+COD-ce1f9860,student_club,expense,approved,编码对照,官方列出：false,数据里没有,逐值比对（区分大小写）,只登记
+EDT-3ba359ab,student_club,expense,expense_date,说明整理,e.g. YYYY-MM-DD,,只是日期格式示例，格式按真实数据写进提示,已处理
+DAT-9bd457f2,student_club,expense,expense_date,日期格式,e.g. YYYY-MM-DD,写入提示：文本 YYYY-MM-DD,TEXT 列，取值都是 YYYY-MM-DD 文本，如 '2019-08-20',已处理
+SPL-27a241c9,student_club,expense,expense_description,错别字,spend for,spent for,时态,已处理
+ERR-7a073e9d,student_club,expense,expense_id,说明错误,unique id of income,unique id of expense,官方写成 income 的编号，本列是 expense 表主键,已处理
+DAT-64c88aec,student_club,income,date_received,日期格式,the date that the fund received,写入提示：文本 YYYY-MM-DD,TEXT 列，取值都是 YYYY-MM-DD 文本，如 '2019-10-17',已处理
+NOD-485993d8,student_club,income,link_to_member,说明缺失,link to member,,官方只重复了列名,只登记
+WRT-2ae7db29,student_club,income,source,写法提醒,"A value indicating where the funds come from such as dues, or the annual university allocation",写入提示：数据拼作 'School Appropration'，照抄,实测 1 ← SELECT sum(source='School Appropration') FROM income,已处理
+SPL-637f7319,student_club,major,college,错别字,The name college,The name of the college,漏词,已处理
+NOD-8d85d6ca,student_club,major,major_name,说明缺失,major name,,官方只重复了列名,只登记
+ENC-bb73b140,student_club,member,,文件编码,member.csv 有 2 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-8ea886cc,student_club,member,last_name,说明整理,"commonsense evidence: \nfull name is first_name + last_name. e.g. A member's first name is Angela and last name is Sanders. Thus, his/her full name is Angela Sanders.","full name is first_name + last_name, e.g. Angela Sanders",去掉重复举例,已处理
+SPL-1522c313,student_club,member,t_shirt_size,错别字,lager,larger,拼写,已处理
+WRT-17f5a7f1,student_club,member,zip,写法提醒,the zip code of the member's hometown,写入提示：整数，前导 0 已丢（5 行不足 5 位，如 1020 即 01020）,"实测 5, 1020, 01020 ← SELECT sum(""zip""<10000),min(""zip""),printf('%05d',min(""zip"")) FROM ""member""",已处理
+ENC-44a3b98f,student_club,zip_code,,文件编码,zip_code.csv 有 3 个已损坏字符 U+FFFD,按项目符号处理,都在行首，后面接取值名，与其他文件的项目符号位置相同,已处理
+ENC-cee2e7b5,student_club,zip_code,,文件编码,zip_code.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+VAR-0f25b276,student_club,zip_code,county,取值不统一,35 组只差大小写或空格，如 'Baltimore city'、'Baltimore City',保留原值，只登记,整表统计,只登记
+VAR-6b15ae76,student_club,zip_code,county,取值不统一,The county to which the ZIP pertains,写入提示：'Doña Ana County' 有 25 行的 ñ 已损坏，用 LIKE 'Do%Ana County',"实测 25 ← SELECT sum(county LIKE 'Do_a Ana County' AND county NOT IN ('Dona Ana County','Doña Ana County')) FROM zip_code",已处理
+WRT-32b9d82e,student_club,zip_code,zip_code,写法提醒,The ZIP code itself. A five-digit number identifying a US post office.,写入提示：整数，前导 0 已丢（3224 行不足 5 位，如 501 即 00501）,"实测 3224, 501, 00501 ← SELECT sum(""zip_code""<10000),min(""zip_code""),printf('%05d',min(""zip_code"")) FROM ""zip_code""",已处理
+ENC-316e112e,superhero,alignment,,文件编码,alignment.csv 夹有控制字符 U+0095,按 cp1252 还原成项目符号或引号,0x93、0x94、0x95 在 cp1252 里正是这几个符号,已处理
+ENC-fc180776,superhero,alignment,,文件编码,alignment.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-c0a37d80,superhero,alignment,alignment,说明整理,"commonsense evidence:\nAlignment refers to a character's moral and ethical stance and can be used to describe the overall attitude or behavior of a superhero. Some common alignments for superheroes include:\nGood: These superheroes are typically kind, selfless, and dedicated to protecting others and upholding justice. Examples of good alignments include Superman, Wonder Woman, and Spider-Man.\nNeutral: These superheroes may not always prioritize the greater good, but they are not necessarily evil either. They may act in their own self-interest or make decisions based on their own moral code. Examples of neutral alignments include the Hulk and Deadpool.\n�	Bad: These superheroes are typically selfish, manipulative, and willing to harm others in pursuit of their own goals. Examples of evil alignments include Lex Luthor and the Joker.","Good: typically kind, selfless, and dedicated to protecting others; Neutral: may not always prioritize the greater good, but not necessarily evil; Bad: typically selfish, manipulative, and willing to harm others",原文 817 字符，只留每个取值的含义,已处理
+COD-b0337308,superhero,alignment,alignment,编码对照,数据里有 1 行：'N/A',官方未说明,逐值比对（区分大小写）,只登记
+MIS-f0d1db09,superhero,alignment,alignment,缺失值写法,"commonsense evidence:\nAlignment refers to a character's moral and ethical stance and can be used to describe the overall attitude or behavior of a superhero. Some common alignments for superheroes include:\nGood: These superheroes are typically kind, selfless, and dedicated to protecting others and upholding justice. Examples of good alignments include Superman, Wonder Woman, and Spider-Man.\nNeutral: These superheroes may not always prioritize the greater good, but they are not necessarily evil either. They may act in their own self-interest or make decisions based on their own moral code. Examples of neutral alignments include the Hulk and Deadpool.\n�	Bad: These superheroes are typically selfish, manipulative, and willing to harm others in pursuit of their own goals. Examples of evil alignments include Lex Luthor and the Joker.",写入提示：没有英雄用 'N/A'；缺阵营的 6 名在 superhero.alignment_id 里是 NULL,"实测 0, 6 ← SELECT (SELECT count(*) FROM superhero s JOIN alignment a ON a.id=s.alignment_id WHERE a.alignment='N/A'),(SELECT count(*) FROM superhero WHERE alignment_id IS NULL)",已处理
+ENC-1695766b,superhero,attribute,,文件编码,attribute.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-454fc5b7,superhero,attribute,attribute_name,说明整理,"commonsense evidence:\nA superhero's attribute is a characteristic or quality that defines who they are and what they are capable of. This could be a physical trait, such as superhuman strength or the ability to fly, or a personal trait, such as extraordinary intelligence or exceptional bravery.",删去,原文是一段名词解释，不涉及取值，删去,已处理
+EDT-c9c29c2d,superhero,colour,colour,说明整理,35 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+MIS-93e5c86d,superhero,gender,gender,缺失值写法,the gender of the superhero,写入提示：性别不明写成文本 'N/A'（28 名英雄），不是 NULL,实测 28 ← SELECT count(*) FROM superhero s JOIN gender g ON g.id=s.gender_id WHERE g.gender='N/A',已处理
+ENC-137f4edc,superhero,hero_attribute,,文件编码,hero_attribute.csv 有 3 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-b973a721,superhero,hero_attribute,attribute_id,说明整理,the id of the attribute\nMaps to attribute(id),the id of the attribute; maps to attribute(id),换行改成分号,已处理
+EDT-fef0578c,superhero,hero_attribute,attribute_value,说明整理,"commonsense evidence:\nIf a superhero has a higher attribute value on a particular attribute, it means that they are more skilled or powerful in that area compared to other superheroes. For example, if a superhero has a higher attribute value for strength, they may be able to lift heavier objects or deliver more powerful punches than other superheroes.",a higher attribute value means that the superhero is more skilled or powerful in that area compared to other superheroes,原文 331 字符，去掉举例,已处理
+EDT-c34fdbef,superhero,hero_attribute,hero_id,说明整理,the id of the hero\nMaps to superhero(id),the id of the hero; maps to superhero(id),换行改成分号,已处理
+ENC-936c8606,superhero,hero_power,,文件编码,hero_power.csv 有 3 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-8f4cf9e4,superhero,hero_power,hero_id,说明整理,the id of the hero\nMaps to superhero(id),the id of the hero; maps to superhero(id),换行改成分号,已处理
+EDT-0e6507df,superhero,hero_power,power_id,说明整理,the id of the power\nMaps to superpower(id),the id of the power; maps to superpower(id),换行改成分号,已处理
+EDT-8415ba1b,superhero,hero_power,power_id,说明整理,"commonsense evidence:\nIn general, a superhero's attributes provide the foundation for their abilities and help to define who they are, while their powers are the specific abilities that they use to fight crime and protect others.",删去,原文是一段名词解释，不涉及取值，删去,已处理
+EDT-6abefaa6,superhero,publisher,publisher_name,说明整理,25 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+MIS-58385aff,superhero,publisher,publisher_name,缺失值写法,the name of the publisher,写入提示：id=1 的名称是空字符串 ''（17 名英雄用它）,实测 17 ← SELECT count(*) FROM superhero WHERE publisher_id=(SELECT id FROM publisher WHERE publisher_name='' AND id=1),已处理
+ENC-b6edec05,superhero,race,,文件编码,race.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-16ab07fc,superhero,race,race,说明整理,61 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+EDT-a401eef5,superhero,race,race,说明整理,"commonsense evidence:\nIn the context of superheroes, a superhero's race would refer to the particular group of people that the superhero belongs to base on these physical characteristics",删去,原文是一段名词解释，不涉及取值，删去,已处理
+MIS-feb9399b,superhero,race,race,缺失值写法,"commonsense evidence:\nIn the context of superheroes, a superhero's race would refer to the particular group of people that the superhero belongs to base on these physical characteristics",写入提示：'-' 是文本取值，不是 NULL（295 名英雄用它）,实测 295 ← SELECT count(*) FROM superhero WHERE race_id=(SELECT id FROM race WHERE race='-'),已处理
+ENC-9b77885e,superhero,superhero,,文件编码,superhero.csv 有 3 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+EDT-8ed5f496,superhero,superhero,full_name,说明整理,"commonsense evidence:\nThe full name of a person typically consists of their given name, also known as their first name or personal name, and their surname, also known as their last name or family name. For example, if someone's given name is ""John"" and their surname is ""Smith,"" their full name would be ""John Smith.""",删去,原文是一段名词解释，不涉及取值，删去,已处理
+MIS-313c0031,superhero,superhero,full_name,缺失值写法,"commonsense evidence:\nThe full name of a person typically consists of their given name, also known as their first name or personal name, and their surname, also known as their last name or family name. For example, if someone's given name is ""John"" and their surname is ""Smith,"" their full name would be ""John Smith.""",写入提示：缺失有两种：NULL 和 '-'（125 行）,实测 125 ← SELECT sum(full_name='-') FROM superhero,已处理
+MIS-f07a202d,superhero,superhero,height_cm,缺失值写法,"commonsense evidence:\nThe unit of height is centimeter. If the height_cm is NULL or 0, it means the height of the superhero is missing.",写入提示：0（155 行）也表示缺失，求平均、最小要排除,"实测 155 ← SELECT sum(""height_cm""=0) FROM superhero",已处理
+ROW-949ffd72,superhero,superhero,superhero_name,行含义,the name of the superhero,写入提示：有重名（5 个名字对应多人）,实测 5 ← SELECT count(*) FROM (SELECT 1 FROM superhero GROUP BY superhero_name HAVING count(*)>1),已处理
+MIS-58219c1b,superhero,superhero,weight_kg,缺失值写法,"commonsense evidence:\nThe unit of weight is kilogram. If the weight_kg is NULL or 0, it means the weight of the superhero is missing.",写入提示：0（172 行）也表示缺失，求平均、最小要排除,"实测 172 ← SELECT sum(""weight_kg""=0) FROM superhero",已处理
+ODD-792583d9,superhero,superhero,weight_kg,数据异常,最大 90000000（Godzilla），会拉高平均值,保留原值，只登记,实测 90000000 ← SELECT max(weight_kg) FROM superhero,只登记
+ENC-9804d118,thrombosis_prediction,Examination,,文件编码,Examination.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-e67316cc,thrombosis_prediction,Examination,,文件编码,Examination.csv 有 8 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+WRT-465b4afd,thrombosis_prediction,Examination,,写法提醒,5 个列名含空格或符号，如 'Examination Date'、'aCL IgG'、'aCL IgM' 等 5 种,SQL 里要加引号,不加引号就报错,只登记
+ODD-15d57629,thrombosis_prediction,Examination,ANA,数据异常,其余取值都是 4 的幂，唯独 4094 出现 1 次，疑为 4096 误录,保留原值，只登记,"实测 1, 46 ← SELECT sum(ANA=4094),sum(ANA=4096) FROM Examination",只登记
+EDT-2abb712e,thrombosis_prediction,Examination,ANA Pattern,说明整理,15 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+VAR-9687b469,thrombosis_prediction,Examination,ANA Pattern,取值不统一,1 组只差大小写或空格，如 'P'、'p',保留原值，只登记,整表统计,只登记
+VAR-afac733d,thrombosis_prediction,Examination,ANA Pattern,取值不统一,pattern observed in the sheet of ANA examination,"写入提示：逗号分隔多值且顺序不定（'P,S' 与 'S,P' 都有），另有 'p'、'P.S'；查单个用 LIKE","实测 11, 89, 2, 1 ← SELECT sum(""ANA Pattern""='S,P'),sum(""ANA Pattern""='P,S'),sum(""ANA Pattern""='p'),sum(""ANA Pattern""='P.S') FROM Examination",已处理
+VAR-ab2b494f,thrombosis_prediction,Examination,Diagnosis,取值不统一,disease names,"写入提示：可含多个诊断（如 'SLE, SJS'），查单病用 LIKE；短缩写会误配，'%RA%' 带出 Raynaud","实测 145, 7 ← SELECT sum(""Diagnosis"" LIKE '%,%'),sum(""Diagnosis"" LIKE '%Raynaud%') FROM ""Examination""",已处理
+VAR-d25937d9,thrombosis_prediction,Examination,Diagnosis,取值不统一,"4 组只差大小写或空格，如 'SLE, depression'、'SLE, Depression'",保留原值，只登记,整表统计,只登记
+SYN-e3b35958,thrombosis_prediction,Examination,Diagnosis,同义列,disease names,写入提示：两表写法不同：Examination 用 'SjS'，Patient 用 'SJS',"实测 41, 160 ← SELECT (SELECT sum(Diagnosis='SjS') FROM Examination),(SELECT sum(Diagnosis='SJS') FROM Patient)",已处理
+NOD-90498f67,thrombosis_prediction,Examination,Examination Date,说明缺失,Examination Date,,官方只重复了列名,只登记
+DAT-0cf45fb4,thrombosis_prediction,Examination,Examination Date,日期格式,Examination Date,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1997-05-27',已处理
+FKV-cefe42c3,thrombosis_prediction,Examination,ID,外键值对不上,identification of the patient,写入提示：770 个非空 ID 中有 700 个在 Patient 查不到，内连接只剩 70 行,"实测 770, 700, 70 ← SELECT count(ID),sum(ID NOT IN (SELECT ID FROM Patient)),sum(ID IN (SELECT ID FROM Patient)) FROM Examination",已处理
+VAR-1d1d8c4d,thrombosis_prediction,Examination,Symptoms,取值不统一,1 组只差大小写或空格，如 'abortion'、'Abortion',保留原值，只登记,整表统计,只登记
+VAR-72fdee43,thrombosis_prediction,Examination,Symptoms,取值不统一,有几行是乱码（如 öxìÌÉ），原字节无法还原,保留原值，只登记,实测 7 ← SELECT count(*) FROM Examination WHERE Symptoms GLOB '*[^ -~]*',只登记
+SPL-2bb092b0,thrombosis_prediction,Examination,Thrombosis,错别字,0: negative (no thrombosis)\n1: positive (the most serious)\n2: positive (severe)3: positive (mild),0: negative (no thrombosis); 1: positive (the most serious); 2: positive (severe); 3: positive (mild),2 与 3 之间漏换行,已处理
+WRT-1b980b23,thrombosis_prediction,Examination,Thrombosis,写法提醒,0: negative (no thrombosis)\n1: positive (the most serious)\n2: positive (severe)3: positive (mild),写入提示：1 最重、3 最轻，数字大不代表更重,列名与取值见 SQLite,已处理
+ODD-a55c9ba3,thrombosis_prediction,Examination,aCL IgA,数据异常,极端值 48547，远高于其余值,保留原值，只登记,"实测 48547, 330 ← SELECT max(""aCL IgA""),(SELECT max(""aCL IgA"") FROM Examination WHERE ""aCL IgA""<48547) FROM Examination",只登记
+ODD-ede57412,thrombosis_prediction,Examination,aCL IgM,数据异常,极端值 187122，远高于其余值,保留原值，只登记,"实测 187122.0, 478.2 ← SELECT max(""aCL IgM""),(SELECT max(""aCL IgM"") FROM Examination WHERE ""aCL IgM""<187122) FROM Examination",只登记
+ENC-e4d6ea09,thrombosis_prediction,Laboratory,,文件编码,Laboratory.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+ENC-ec1bb9cb,thrombosis_prediction,Laboratory,,文件编码,Laboratory.csv 有 39 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+WRT-a96be323,thrombosis_prediction,Laboratory,,写法提醒,4 个列名含空格或符号，如 'T-BIL'、'T-CHO'、'U-PRO' 等 4 种,SQL 里要加引号,不加引号就报错,只登记
+SPL-553c0bf9,thrombosis_prediction,Laboratory,ALP,错别字,alkaliphophatase,alkaline phosphatase,拼写,已处理
+ERR-c730676e,thrombosis_prediction,Laboratory,APTT,说明错误,Commonsense evidence:\n\nNormal range: N < 45,写入提示：51 个值全在 57–146，没有一个落在官方正常范围,"实测 51, 57, 146, 0 ← SELECT count(APTT),min(APTT),max(APTT),sum(APTT<45) FROM Laboratory",已处理
+ERR-b1de446e,thrombosis_prediction,Laboratory,CENTROMEA,说明错误,"官方：Normal range: N= -, +-",写入提示：数据只有 'negative'、'0'，没有官方说的 '-'、'+-',"实测 15, 15 ← SELECT count(CENTROMEA),sum(CENTROMEA IN ('negative','0')) FROM Laboratory",已处理
+COD-04ff0820,thrombosis_prediction,Laboratory,CENTROMEA,编码对照,数据里有 15 行：'0'、'negative',官方未说明,逐值比对（区分大小写）,只登记
+COD-518e2fe6,thrombosis_prediction,Laboratory,CENTROMEA,编码对照,官方列出：-、+-,数据里没有,逐值比对（区分大小写）,只登记
+SPL-5ca090a0,thrombosis_prediction,Laboratory,CPK,错别字,官方写 creatinine phosphokinase，CPK 通常指 creatine；库内无法证实,保留官方原文，只登记,,只登记
+COD-b87d71a8,thrombosis_prediction,Laboratory,CRP,编码对照,官方列出：+-,数据里没有,逐值比对（区分大小写）,只登记
+NUM-f9489f11,thrombosis_prediction,Laboratory,CRP,数字存文本,"Commonsense evidence:\n\nNormal range: N= -, +-, or N < 1.0",写入提示：文本，混有 '-'、'+'、'2+'、'<0.3'；CAST 后 '+' 也变成 0，会被误当正常,"实测 693, 693 ← SELECT sum(CRP='+'),sum(CRP='+' AND CAST(CRP AS REAL)<1) FROM Laboratory",已处理
+NUM-2df2c81a,thrombosis_prediction,Laboratory,DNA,数字存文本,全部是数字文本，如 '41.9'、'18'、'4.3' 等 66 种,写入提示,整表统计,已处理
+MIS-467da4ab,thrombosis_prediction,Laboratory,DNA-II,缺失值写法,13908 行全为 NULL,写入提示,整表统计,已处理
+ERR-9010a997,thrombosis_prediction,Laboratory,Date,说明错误,Date of the laboratory tests (YYMMDD),Date of the laboratory tests,"官方注明 YYMMDD，数据是 YYYY-MM-DD；实测 13908, 13908 ← SELECT count(*),sum(date(Date)=Date) FROM Laboratory",已处理
+DAT-2b1a77ab,thrombosis_prediction,Laboratory,Date,日期格式,Date of the laboratory tests (YYMMDD),"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1991-09-11',已处理
+ERR-6e4ef013,thrombosis_prediction,Laboratory,FG,说明错误,Commonsense evidence:\n\nNormal range: 150 < N < 450,写入提示：455 个值全在 23.8–106.5，没有一个落在官方正常范围,"实测 455, 23.8, 106.5, 0 ← SELECT count(FG),min(FG),max(FG),sum(FG>150 AND FG<450) FROM Laboratory",已处理
+SPL-07b9a7af,thrombosis_prediction,Laboratory,HCT,错别字,Hematoclit,Hematocrit,拼写,已处理
+NOD-64641fd3,thrombosis_prediction,Laboratory,IGA,说明缺失,Ig A,,官方只重复了列名,只登记
+NOD-5a5b38d2,thrombosis_prediction,Laboratory,IGG,说明缺失,Ig G,,官方只重复了列名,只登记
+NOD-3aaba848,thrombosis_prediction,Laboratory,IGM,说明缺失,Ig M,,官方只重复了列名,只登记
+NOD-d68bc14d,thrombosis_prediction,Laboratory,PIC,说明缺失,,,官方为空,只登记
+ODD-e4f90d6c,thrombosis_prediction,Laboratory,PIC,数据异常,FG 的值像 APTT（秒）、PIC 的值像 FG（150–450 内占大半），疑似从 APTT 起整体错一列；库内没有其他证据可以坐实,保留原值，只登记,"实测 56, 76, 114, 700 ← SELECT sum(PIC>150 AND PIC<450),count(PIC),min(PIC),max(PIC) FROM Laboratory",只登记
+ODD-14d01e17,thrombosis_prediction,Laboratory,PLT,数据异常,最大 5844，官方正常范围 100–400,保留原值，只登记,实测 5844 ← SELECT max(PLT) FROM Laboratory,只登记
+SPL-93829bbe,thrombosis_prediction,Laboratory,RA,错别字,Rhuematoid,Rheumatoid,拼写,已处理
+COD-d22b84bd,thrombosis_prediction,Laboratory,RA,编码对照,数据里有 982 行：'+'、'2+'、'7-',官方未说明,逐值比对（区分大小写）,只登记
+ODD-f308551b,thrombosis_prediction,Laboratory,RA,数据异常,1 行写成 7-，疑为 +- 误录,保留原值，只登记,实测 1 ← SELECT sum(RA='7-') FROM Laboratory,只登记
+NUM-9afcb772,thrombosis_prediction,Laboratory,RF,数字存文本,Commonsense evidence:\n\nNormal range: N < 20,写入提示：文本，1935 行形如 '<20.5'，CAST 后变成 0,"实测 1935, 1935 ← SELECT sum(RF LIKE '<%'),sum(RF LIKE '<%' AND CAST(RF AS REAL)=0) FROM Laboratory",已处理
+ERR-af45a61e,thrombosis_prediction,Laboratory,RNP,说明错误,"官方：Normal range: N= -, +-",写入提示：数据用 'negative'、'0' 和数字，没有官方说的 '-'、'+-',"实测 0, 0, 22, 72 ← SELECT sum(""RNP"" IN ('-','+-')),0,sum(""RNP""='negative'),sum(""RNP""='0') FROM Laboratory",已处理
+COD-5f6a72f8,thrombosis_prediction,Laboratory,RNP,编码对照,官方列出：-、+-,数据里没有,逐值比对（区分大小写）,只登记
+COD-ec2e3758,thrombosis_prediction,Laboratory,RNP,编码对照,数据里有 143 行：'0'、'1'、'256'、'negative'、'16'、'64'、'4'、'15',官方未说明,逐值比对（区分大小写）,只登记
+ERR-c81954ed,thrombosis_prediction,Laboratory,SC170,说明错误,"官方：Normal range: N= -, +-",写入提示：数据用 'negative'、'0' 和数字，没有官方说的 '-'、'+-',"实测 0, 0, 12, 12 ← SELECT sum(""SC170"" IN ('-','+-')),0,sum(""SC170""='negative'),sum(""SC170""='0') FROM Laboratory",已处理
+COD-134f7b32,thrombosis_prediction,Laboratory,SC170,编码对照,数据里有 28 行：'16'、'1'、'0'、'negative'、'4',官方未说明,逐值比对（区分大小写）,只登记
+COD-22928876,thrombosis_prediction,Laboratory,SC170,编码对照,官方列出：-、+-,数据里没有,逐值比对（区分大小写）,只登记
+ERR-90ee9b6d,thrombosis_prediction,Laboratory,SM,说明错误,"官方：Normal range: N= -, +-",写入提示：数据用 'negative'、'0' 和数字，没有官方说的 '-'、'+-',"实测 0, 0, 20, 102 ← SELECT sum(""SM"" IN ('-','+-')),0,sum(""SM""='negative'),sum(""SM""='0') FROM Laboratory",已处理
+COD-501e64ee,thrombosis_prediction,Laboratory,SM,编码对照,数据里有 128 行：'0'、'1'、'negative'、'2'、'8',官方未说明,逐值比对（区分大小写）,只登记
+COD-5da64984,thrombosis_prediction,Laboratory,SM,编码对照,官方列出：-、+-,数据里没有,逐值比对（区分大小写）,只登记
+ERR-5ea853fb,thrombosis_prediction,Laboratory,SSA,说明错误,"官方：Normal range: N= -, +-",写入提示：数据用 'negative'、'0' 和数字，没有官方说的 '-'、'+-',"实测 0, 0, 27, 41 ← SELECT sum(""SSA"" IN ('-','+-')),0,sum(""SSA""='negative'),sum(""SSA""='0') FROM Laboratory",已处理
+COD-65e00223,thrombosis_prediction,Laboratory,SSA,编码对照,数据里有 99 行：'0'、'negative'、'16'、'4'、'256'、'1'、'64',官方未说明,逐值比对（区分大小写）,只登记
+COD-f9b7e92d,thrombosis_prediction,Laboratory,SSA,编码对照,官方列出：-、+-,数据里没有,逐值比对（区分大小写）,只登记
+ERR-dedf1054,thrombosis_prediction,Laboratory,SSB,说明错误,"官方：Normal range: N= -, +-",写入提示：数据用 'negative'、'0' 和数字，没有官方说的 '-'、'+-',"实测 0, 0, 30, 58 ← SELECT sum(""SSB"" IN ('-','+-')),0,sum(""SSB""='negative'),sum(""SSB""='0') FROM Laboratory",已处理
+COD-20a67599,thrombosis_prediction,Laboratory,SSB,编码对照,数据里有 93 行：'0'、'negative'、'1'、'32'、'8'、'2',官方未说明,逐值比对（区分大小写）,只登记
+COD-a217d5ba,thrombosis_prediction,Laboratory,SSB,编码对照,官方列出：-、+-,数据里没有,逐值比对（区分大小写）,只登记
+NOD-d153583b,thrombosis_prediction,Laboratory,TAT,说明缺失,,,官方为空,只登记
+NOD-a5878f45,thrombosis_prediction,Laboratory,TAT2,说明缺失,,,官方为空,只登记
+EDT-7437d8f3,thrombosis_prediction,Laboratory,U-PRO,说明整理,16 种取值，examples 只放 3 个,values 里补上实际取值,整表统计，按出现次数排,已处理
+NUM-08bc4d52,thrombosis_prediction,Laboratory,U-PRO,数字存文本,Commonsense evidence:\n\nNormal range: 0 < N < 30,写入提示：文本，混有 '-'、'TR'、'>=300'；CAST 后它们都变成 0,"实测 5451, 5451 ← SELECT sum(""U-PRO"" IN ('-','TR','>=300')),sum(CAST(""U-PRO"" AS REAL)=0 AND ""U-PRO"" IN ('-','TR','>=300')) FROM Laboratory",已处理
+ERR-01f2c8d1,thrombosis_prediction,Laboratory,UA,说明错误,官方：Normal range: N > 8.0 (Male) N > 6.5 (Female),写入提示：官方正常范围疑似写反：男 90%、女 96% 的值都低于该界限,"实测 90, 96 ← SELECT CAST(100.0*sum(SEX='M' AND UA<8.0)/sum(SEX='M') AS INT),CAST(100.0*sum(SEX='F' AND UA<6.5)/sum(SEX='F') AS INT) FROM Laboratory JOIN Patient USING(ID) WHERE UA IS NOT NULL",要用户定
+SPL-894ebee6,thrombosis_prediction,Laboratory,UA,错别字,Commonsense evidence:\n\nNormal range: N > 8.0 (Male)N > 6.5 (Female),Normal range: N > 8.0 (Male); N > 6.5 (Female),两段之间漏空格,已处理
+ENC-c013b61e,thrombosis_prediction,Patient,,文件编码,Patient.csv 是 utf-8（带 BOM）,按该编码读入,按字节检查,已处理
+WRT-df1781b3,thrombosis_prediction,Patient,,写法提醒,1 个列名含空格或符号，如 'First Date',SQL 里要加引号,不加引号就报错,只登记
+EDT-88647869,thrombosis_prediction,Patient,Admission,说明整理,patient was admitted to the hospital (+) or followed at the outpatient clinic (-),'+: admitted to the hospital; -: followed at the outpatient clinic,取值含义从 description 拆出，单独放 values,已处理
+COD-5723d5da,thrombosis_prediction,Patient,Admission,编码对照,数据里有 3 行：'+(',官方未说明,逐值比对（区分大小写）,只登记
+VAR-988f76fe,thrombosis_prediction,Patient,Admission,取值不统一,patient was admitted to the hospital (+) or followed at the outpatient clinic (-),写入提示：另有 34 行 ''、3 行 '+(',"实测 34, 3 ← SELECT sum(Admission=''),sum(Admission='+(') FROM Patient",已处理
+NOD-800ef553,thrombosis_prediction,Patient,Birthday,说明缺失,Birthday,,官方只重复了列名,只登记
+DAT-95483967,thrombosis_prediction,Patient,Birthday,日期格式,Birthday,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1934-02-13',已处理
+DAT-55770e63,thrombosis_prediction,Patient,Description,日期格式,null or empty: not recorded,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1994-02-14',已处理
+WRT-eb6235a5,thrombosis_prediction,Patient,Description,写法提醒,null or empty: not recorded,写入提示：是首次登记日期，不是描述文字,"实测 1022, 1022 ← SELECT count(Description),sum(date(Description)=Description) FROM Patient",已处理
+MIS-84340550,thrombosis_prediction,Patient,Diagnosis,缺失值写法,1 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+VAR-073c9fad,thrombosis_prediction,Patient,Diagnosis,取值不统一,disease names,"写入提示：可含多个诊断（如 'SLE, SJS'），查单病用 LIKE；短缩写会误配，'%RA%' 带出 Raynaud","实测 244, 11 ← SELECT sum(""Diagnosis"" LIKE '%,%'),sum(""Diagnosis"" LIKE '%Raynaud%') FROM ""Patient""",已处理
+VAR-43349ecf,thrombosis_prediction,Patient,Diagnosis,取值不统一,"2 组只差大小写或空格，如 'MCTD, SJS'、'MCTD,  SJS'",保留原值，只登记,整表统计,只登记
+VAR-53c50c64,thrombosis_prediction,Patient,Diagnosis,取值不统一,有几行用不可见控制字符 0x1D 分隔诊断,保留原值，只登记,"实测 10 ← SELECT sum(instr(Diagnosis,char(29))>0) FROM Patient",只登记
+VAR-ecd38a1d,thrombosis_prediction,Patient,Diagnosis,取值不统一,2 行首尾有空格，如 'ASO ',写入提示,整表统计,已处理
+SYN-2d409f00,thrombosis_prediction,Patient,Diagnosis,同义列,disease names,写入提示：两表写法不同：Examination 用 'SjS'，Patient 用 'SJS',"实测 41, 160 ← SELECT (SELECT sum(Diagnosis='SjS') FROM Examination),(SELECT sum(Diagnosis='SJS') FROM Patient)",已处理
+DAT-70e3ae83,thrombosis_prediction,Patient,First Date,日期格式,the date when a patient came to the hospital,"写入提示：文本 YYYY-MM-DD；按年 strftime('%Y',列)='2012'（带引号），别直接比年份",DATE 列，取值都是 YYYY-MM-DD 文本，如 '1993-02-10',已处理
+NOD-d012ee3b,thrombosis_prediction,Patient,SEX,说明缺失,Sex,,官方只重复了列名,只登记
+MIS-84928685,thrombosis_prediction,Patient,SEX,缺失值写法,13 行是空字符串，0 行是 NULL,写入提示,整表统计,已处理
+ENC-5f3af8f8,toxicology,atom,,文件编码,atom.csv 有 3 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-c5728c2d,toxicology,atom,,文件编码,atom.csv 夹有控制字符 U+0095,按 cp1252 还原成项目符号或引号,0x93、0x94、0x95 在 cp1252 里正是这几个符号,已处理
+ERR-c203f7ee,toxicology,atom,atom_id,说明错误,,TRXXX_i represents ith atom of molecule TRXXX,"从 molecule_id 行移来，说的是 atom_id 的编号方式；实测 12333, 12333 ← SELECT count(*),sum(atom_id LIKE molecule_id||'\_%' ESCAPE '\') FROM atom",已处理
+COD-679939a5,toxicology,atom,element,编码对照,数据里有 10 行：'zn'、'si'、'b'、'k'、'cu'、'y',官方未说明,逐值比对（区分大小写）,只登记
+COD-91449744,toxicology,atom,element,编码对照,� cl: chlorine\n� c: carbon\n� h: hydrogen\n� o: oxygen\n� s: sulfur\n� n: nitrogen\n� p: phosphorus\n� na: sodium\n� br: bromine\n� f: fluorine\n� i: iodine\n� sn: Tin\n� pb: lead\n� te: tellurium\n� ca: Calcium,写入提示：小写；另有 si、cu、zn、y、k、b 共 10 行官方未列,"实测 10, 0 ← SELECT sum(element IN ('si','cu','zn','y','k','b')),sum(element<>lower(element)) FROM atom",已处理
+FKV-77a2a6b4,toxicology,atom,molecule_id,外键值对不上,3222 行、101 种取值，如 'TR003'、'TR005'、'TR013' 等 101 种,写入提示：3222 行在 molecule.molecule_id 查不到，内连接会丢,逐值比对 molecule.molecule_id,已处理
+ERR-ca85b216,toxicology,atom,molecule_id,说明错误,commonsense evidence:\nTRXXX_i represents ith atom of molecule TRXXX,删去,这句说的是 atom_id，移过去,已处理
+ENC-a43c290f,toxicology,bond,,文件编码,bond.csv 有 2 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ENC-ed0fe3a0,toxicology,bond,,文件编码,bond.csv 夹有控制字符 U+0093 U+0094,按 cp1252 还原成项目符号或引号,0x93、0x94、0x95 在 cp1252 里正是这几个符号,已处理
+EDT-705a532e,toxicology,bond,bond_type,说明整理,commonsense evidence:\n�-�: single bond\n'=': double bond\n'#': triple bond,'-: single bond; =: double bond; #: triple bond,引号有弯有直，统一去掉,已处理
+FKV-98cf716c,toxicology,bond,molecule_id,外键值对不上,3223 行、101 种取值，如 'TR003'、'TR005'、'TR013' 等 101 种,写入提示：3223 行在 molecule.molecule_id 查不到，内连接会丢,逐值比对 molecule.molecule_id,已处理
+ROW-2a826c9e,toxicology,connected,atom_id,行含义,id of the first atom,写入提示：每条键正反各存一行，数键要按 bond_id 去重,"实测 24758, 24758 ← SELECT count(*),2*count(DISTINCT bond_id) FROM connected",已处理
+ROW-2fa30c56,toxicology,connected,atom_id2,行含义,id of the second atom,写入提示：每条键正反各存一行，数键要按 bond_id 去重,"实测 24758, 24758 ← SELECT count(*),2*count(DISTINCT bond_id) FROM connected",已处理
+ROW-0c645a52,toxicology,connected,bond_id,行含义,bond id representing bond between two atoms,写入提示：每个 bond_id 出现两次（正反各一行）,"实测 24758, 24758 ← SELECT count(*),2*count(DISTINCT bond_id) FROM connected",已处理
+ENC-178fa497,toxicology,molecule,,文件编码,molecule.csv 有 1 个单元格含换行、首尾空格或不间断空格,规整成单行,逐格检查,已处理
+ERR-58db4733,toxicology,molecule,label,说明错误,,'+: this molecule / compound is carcinogenic; -: this molecule / compound is not carcinogenic,"从 molecule_id 行移来；原文 this molecule is not / compound carcinogenic 语序有误；实测 343, 343 ← SELECT count(*),sum(label IN ('+','-')) FROM molecule",已处理
+ERR-f2ee8e61,toxicology,molecule,molecule_id,说明错误,"""+"" --> this molecule / compound is carcinogenic\n'-' this molecule is not / compound carcinogenic",删去,这句说的是 label 的取值，移过去,已处理

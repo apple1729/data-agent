@@ -28,6 +28,7 @@ class PlanningPrompt(unittest.IsolatedAsyncioTestCase):
             prompt = await self.prompt_of(node)
             with self.subTest(node.__name__):
                 self.assertIn(prompts.load("plan-rules"), prompt)
+                self.assertIn("# Table: SCHEMA_MARK", prompt)   # 渲染过的文字，不是原始 JSON
                 self.assertEqual(prompt.count("SCHEMA_MARK"), 1)   # 规划模板以前把整份表结构放了两遍
                 self.assertNotRegex(prompt, r"\{\w+\}")   # 没有漏填的占位符
 

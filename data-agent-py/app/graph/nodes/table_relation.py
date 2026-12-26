@@ -14,6 +14,8 @@
   3. 【让大模型做最终裁剪】
      候选表可能有七八张，全塞给后续节点太浪费 token。
      把候选表的结构给它，让它挑出真正要用的几张。
+     但第 1 步直接选中的表一定保留：多带一张只是多花点 token，
+     漏掉一张，后面的 SQL 就不可能写对。
 
   4. 【输出 Schema JSON】
      注意输出的是 **JSON 字符串**，不是对象——
@@ -26,7 +28,7 @@ import asyncio
 import json
 
 from app.graph.state import AgentState, StateKey
-from app.db import schema_repo
+from app.db import column_notes, schema_repo
 from app.domain.schema import (
     DbColumnView,
     DbForeignKeyView,
@@ -81,14 +83,9 @@ async def table_relation_node(state: AgentState) -> dict:
     merged_table_ids = list(selection.table_ids)
     for fk in related_fks:
         for col in (fk.source_column, fk.target_column):
-            if col.table_id not in merged_table_ids:
-                merged_table_ids.append(col.table_id)
-
-    # 外键涉及的列也要保留（否则 join 用的列被裁掉就废了）
-    fk_column_ids_by_table: dict[str, set[str]] = {}
-    for fk in related_fks:
-        for col in (fk.source_column, fk.target_column):
-            fk_column_ids_by_table.setdefault(str(col.table_id), set()).add(str(col.id))
+            # 召回结果里的 id 是字符串，这里是 UUID，不转换就认不出是同一张表
+            if str(col.table_id) not in merged_table_ids:
+                merged_table_ids.append(str(col.table_id))
 
     print(f"  [TABLE_RELATION] 外键扩展后候选表 {len(merged_table_ids)} 张")
 
@@ -96,19 +93,11 @@ async def table_relation_node(state: AgentState) -> dict:
     tables = await asyncio.to_thread(
         schema_repo.find_tables_with_columns, merged_table_ids
     )
-    candidate_views = [
-        _to_table_view(
-            table,
-            keep_column_ids=(
-                selection.column_ids_by_table.get(str(table.id), set())
-                | fk_column_ids_by_table.get(str(table.id), set())
-            ),
-        )
-        for table in tables
-    ]
+    # 候选表要带上全部列。只给"语义命中的列"和"外键列"的话，
+    # 模型看不到真正需要的那一列，就会以为这张表没用
     schema_info = Schema(
         databaseId=database_id,
-        dbTables=candidate_views,
+        dbTables=[_to_table_view(t) for t in tables],
         dbForeignKeys=[_to_fk_view(fk) for fk in related_fks],
     ).build_scheme_prompt()
 
@@ -118,22 +107,35 @@ async def table_relation_node(state: AgentState) -> dict:
         {"schema_info": schema_info, "question": rewrite_query, "evidence": evidence},
     )
     filter_table_names = await asyncio.to_thread(structured.ask, prompt, _parse_table_names)
-    print(f"  [TABLE_RELATION] 大模型最终选定 {len(filter_table_names)} 张表：{filter_table_names}")
+    print(f"  [TABLE_RELATION] 大模型选定 {len(filter_table_names)} 张表：{filter_table_names}")
+
+    # 模型偶尔写错表名的大小写，按候选表的真实写法纠正，否则这张表会被悄悄丢掉
+    real_names = {t.name.lower(): t.name for t in tables}
+    final_names = [real_names.get(name.lower(), name) for name in filter_table_names]
+
+    # 阈值直接选中的表不让它删。几张表都有类似的列时，它常常只挑一张，挑错了后面没法补救。
+    # 它一张都没选时不补：说明问题和这个库无关（比如闲聊），下一个节点要靠空的 schema 认出来
+    if final_names:
+        recalled_names = [t.name for t in tables if str(t.id) in selection.table_ids]
+        final_names = list(dict.fromkeys([*final_names, *recalled_names]))
+        print(f"  [TABLE_RELATION] 补上语义直接命中的表，最终 {len(final_names)} 张：{final_names}")
 
     # ---- 6) 按最终表名取表和外键 ----
     final_tables = await asyncio.to_thread(
-        schema_repo.find_tables_by_database_and_names, database_id, filter_table_names
+        schema_repo.find_tables_by_database_and_names, database_id, final_names
     )
-    name_set = set(filter_table_names)
+    name_set = set(final_names)
     final_fks = [
         fk
         for fk in foreign_keys
         if fk.source_column.table.name in name_set or fk.target_column.table.name in name_set
     ]
 
+    final_views = [_to_table_view(t) for t in final_tables]
+    column_notes.annotate(database_id, final_views)
     final_schema = Schema(
         databaseId=database_id,
-        dbTables=[_to_table_view(t) for t in final_tables],
+        dbTables=final_views,
         dbForeignKeys=[_to_fk_view(fk) for fk in final_fks],
     )
     return {StateKey.TABLE_RELATION: final_schema.model_dump_json()}
@@ -153,19 +155,9 @@ def _to_column_view(column) -> DbColumnView:
     )
 
 
-def _to_table_view(table, keep_column_ids: set[str] | None = None) -> DbTableView:
-    """把数据库实体转成视图对象。
-
-    keep_column_ids 非空时只保留这些列（外键扩展阶段用：
-    只需要"语义命中的列"和"外键用到的列"，其余裁掉省 token）。
-
-    这里**不去改 ORM 对象的 columns**，而是新建视图——
-    改 ORM 对象在 session 已关闭的情况下容易出问题。
-    """
-    columns = list(table.columns)
-    if keep_column_ids:
-        columns = [c for c in columns if str(c.id) in keep_column_ids]
-    return DbTableView(name=table.name, columns=[_to_column_view(c) for c in columns])
+def _to_table_view(table) -> DbTableView:
+    """把数据库实体转成视图对象。"""
+    return DbTableView(name=table.name, columns=[_to_column_view(c) for c in table.columns])
 
 
 def _to_fk_view(foreign_key) -> DbForeignKeyView:
@@ -196,10 +188,9 @@ def _has_any_table(foreign_key, table_ids: list[str]) -> bool:
 class _Selection:
     """一次阈值试验的结果。"""
 
-    def __init__(self, threshold, table_ids, column_ids_by_table):
+    def __init__(self, threshold, table_ids):
         self.threshold = threshold
         self.table_ids = table_ids
-        self.column_ids_by_table = column_ids_by_table
 
 
 def _build_selection(threshold, table_scores, column_scores) -> _Selection:
@@ -212,12 +203,7 @@ def _build_selection(threshold, table_scores, column_scores) -> _Selection:
         )
 
     high_table_ids = [tid for tid, score in table_scores.items() if score >= threshold]
-    high_columns = [c for c in column_scores if c[2] >= threshold]
-    high_column_table_ids = list(dict.fromkeys(c[0] for c in high_columns))
-
-    column_ids_by_table: dict[str, set[str]] = {}
-    for table_id, column_id, _score in high_columns:
-        column_ids_by_table.setdefault(table_id, set()).add(column_id)
+    high_column_table_ids = [c[0] for c in column_scores if c[2] >= threshold]
 
     # 表级命中和列级命中的表合并（保持顺序 + 去重）
     selected = list(dict.fromkeys(high_table_ids + high_column_table_ids))
@@ -228,8 +214,10 @@ def _build_selection(threshold, table_scores, column_scores) -> _Selection:
             selected.append(max(table_scores.items(), key=lambda kv: kv[1])[0])
         if table_score_from_column:
             selected.append(max(table_score_from_column.items(), key=lambda kv: kv[1])[0])
+        # 两边最高分常常是同一张表，不去重会算成两张，阈值就被推到最高、只剩这一张
+        selected = list(dict.fromkeys(selected))
 
-    return _Selection(threshold, selected, column_ids_by_table)
+    return _Selection(threshold, selected)
 
 
 def _select_threshold(table_scores, column_scores) -> _Selection:

@@ -130,7 +130,8 @@ def experiment(tasks, args):
     name = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid4().hex[:8]
     dest = RUNS / name
     dest.mkdir(parents=True)
-    paths = sorted((ROOT/"app").rglob("*.py")) + sorted((ROOT/"app/prompts").glob("*.st"))
+    paths = [*sorted((ROOT/"app").rglob("*.py")), *sorted((ROOT/"app/prompts").glob("*.st")),
+             ROOT/"data/bird/column_notes.json"]
     meta = dict(run=name, mode=mode, python=platform.python_version(), options=vars(args),
                 source={str(p.relative_to(ROOT)):digest(p) for p in paths})
     if mode == "live":

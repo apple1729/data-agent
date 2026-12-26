@@ -23,6 +23,7 @@
 | `dev_tables.json` | 11 个业务库的 schema 描述（表名、列名、列类型、主键、外键） | 灌进 `db_table` / `db_column` / `db_foreign_key` |
 | `dev.json` | 1534 道"自然语言问题 + 标准 SQL 答案 + evidence（业务背景知识）" | 灌进 `question_knowledge`（问/SQL）和 `glossary_knowledge`（evidence） |
 | `dev_databases.zip` | 11 个 SQLite 物理库文件（体积大，未随仓库提供） | 执行 SQL 时连接的业务库，必须下载，步骤见 [README 第 6 步](./README.md#6-下载-bird-业务库) |
+| `column_notes.json` | 每一列的官方说明、取值含义、示例值，以及写 SQL 时要注意的地方。由 [build_column_notes.py](./data-agent-py/scripts/build_column_notes.py) 从业务库和官方说明整理而来，清洗了什么、发现了哪些数据问题见[清洗报告](./data-agent-py/data/bird/column_notes_report.md) | 选完表之后补进提示词。不进 PostgreSQL，也不参与向量化 |
 
 ### `dev_tables.json` 长什么样（节选）
 
@@ -293,3 +294,4 @@ flowchart LR
 
 **Q4：能换成自己公司的库吗？**
 - 完全可以。只要按相同结构往 `db_table` / `db_column` / `db_foreign_key` 灌自家库的 schema，往 `glossary_knowledge` 灌业务术语，往 `question_knowledge` 灌历史 BI 报表的"问题 → SQL"对，再跑一遍向量化即可。BIRD 只是一个开箱即用的样例数据源。
+- 想让模型知道编码的含义和取值的写法，再照 `column_notes.json` 的结构整理一份字段说明。没有这份说明也能跑，只是模型要靠列名猜。

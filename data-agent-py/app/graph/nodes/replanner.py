@@ -1,6 +1,7 @@
 """仅提出剩余步骤，禁止在此节点提交计划或派发任务。"""
 import asyncio
 
+from app.domain.schema import Schema
 from app.graph.plans import propose
 from app.graph.state import AgentState, StateKey as K
 from app.llm import prompts, structured
@@ -13,7 +14,7 @@ async def replanner_node(state: AgentState) -> dict:
         raise RuntimeError("已达到本任务的重规划上限")
     prompt = prompts.render("replanner", {
         "question": state[K.REWRITE_QUERY],
-        "schema": state[K.TABLE_RELATION],
+        "schema": Schema.model_validate_json(state[K.TABLE_RELATION]).build_scheme_prompt(),
         "plan": state[K.PLAN],
         "completed": state[K.COMPLETED_STEPS],
         "next_step": state[K.COMPLETED_STEPS] + 1,

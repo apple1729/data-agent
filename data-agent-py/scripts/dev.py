@@ -112,7 +112,7 @@ def cmd_doctor(_args) -> None:
 
 def cmd_schema(args) -> None:
     """把某个库的完整结构渲染出来，验证 Schema 模型和查询。"""
-    from app.db import schema_repo
+    from app.db import column_notes, schema_repo
     from app.domain.schema import (
         DbColumnView,
         DbForeignKeyView,
@@ -156,6 +156,8 @@ def cmd_schema(args) -> None:
             for fk in foreign_keys
         ],
     )
+
+    column_notes.annotate(args.database, schema.dbTables)   # 和模型看到的保持一致
 
     print(f"库 {args.database}：表 {len(schema.dbTables)} 张 / "
           f"外键 {len(schema.dbForeignKeys)} 条")

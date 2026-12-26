@@ -29,5 +29,7 @@ __MACOSX/
 # 保留的小文件（约 1 MB，是导入脚本的输入，需要跟着仓库走）：
 #   data/bird/dev.json            1534 道题
 #   data/bird/dev_tables.json     11 个库的表结构
+#   data/bird/column_notes.json   每一列的说明、取值含义和示例值
+#   data/bird/column_notes_report.md / column_notes_issues.csv   清洗报告和台账
 #   data/bird/dev_tied_append.json
 #   data/bird/dev_gold_dump.sql
