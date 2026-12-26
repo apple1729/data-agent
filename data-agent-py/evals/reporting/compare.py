@@ -20,7 +20,7 @@ def compare(root, base, candidate):
     mode, new = load(candidate)
     if old_mode != mode:
         raise ValueError("cannot compare mock and live")
-    pairs = []
+    pairs, same = [], []
     for key in sorted(old.keys() | new.keys()):
         a, b = old.get(key), new.get(key)
         item = dict(id=key)
@@ -31,6 +31,7 @@ def compare(root, base, candidate):
             status = "inputs_changed"
         else:
             x,y = a["sql_grade"]["passed"],b["sql_grade"]["passed"]
+            same.append((x,y))
             if x is None or y is None:
                 status = "unscored"
             else:
@@ -43,13 +44,16 @@ def compare(root, base, candidate):
     if not old.keys() & new.keys():
         raise ValueError("no overlapping tasks")
     rates = {k:sum(row[k] for row in valid)/len(valid) if valid else None for k in ("before","after")}
-    result = dict(base=base, candidate=candidate, mode=mode, paired_sql=len(valid),
+    # sql_accuracy skips ungraded tasks, so a fixed crash never shows up there.
+    matched = dict(total=len(same), before=sum(x is True for x,_ in same), after=sum(y is True for _,y in same))
+    result = dict(base=base, candidate=candidate, mode=mode, matched=matched, paired_sql=len(valid),
                   sql_accuracy=rates, counts=counts, cases=pairs)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     dest = root/candidate/f"compare-{stamp}"
     dest.mkdir()
     (dest/"comparison.json").write_text(json.dumps(result, indent=2), encoding="utf8")
     lines = [f"# SQL 对照实验 · {mode}", "", f"{base} → {candidate}", "",
+             f"输入一致的 {matched['total']} 次里，匹配 {matched['before']} → {matched['after']} 次，没能评分的算没匹配。",
              f"双方均可判定且输入一致的样本共 {len(valid)} 次。"]
     if valid:
         lines.append(f"匹配率 {rates['before']:.2%} → {rates['after']:.2%}。")

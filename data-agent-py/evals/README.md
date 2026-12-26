@@ -22,7 +22,7 @@ Set-Location .\data-agent-py
 
 默认 curated 开发集是 4 条人工标注样本。--dataset bird 使用 200 道开发题或 --split test 的 100 道独立题。--limit 按文件顺序截取，不能代表完整分布。BIRD 仅使用题目和库名作答，不额外注入原题 evidence。Mock 替换召回与模型回复，保留真实图、人工中断、SQL 执行和审批恢复。模拟 SQL 只覆盖少数场景，其他输入可能返回 SELECT 1。Mock 结果不得当作模型基线。
 
-每次运行存入 evals/runs，包含 manifest.json、report.md、report.json。每个任务目录有 task.json、trace.jsonl、execution.json、result.json、worker.log。轨迹记录节点输入、输出增量、观察到的耗时和审批事件，可能包含业务记录，目录已忽略提交，请仅在本地保管。grade 读取存档的执行结果及任务，校验数据库快照指纹，另存 regrade 子目录。
+每次运行存入 evals/runs，包含 manifest.json、report.md、report.json。每个任务目录有 task.json、trace.jsonl、execution.json、result.json、worker.log。轨迹记录节点输入、输出增量、观察到的耗时、审批事件，以及真实模型的原始回复（不记录提示词），可能包含业务记录，目录已忽略提交，请仅在本地保管。grade 读取存档的执行结果及任务，校验数据库快照指纹，另存 regrade 子目录。
 
 评分只衡量 SQL 结果。比较列的位置和数量，忽略列别名，保留 NULL 和重复次数。人工题按 ordered 控制行序，BIRD 用 ORDER BY 文本启发式判断，嵌套排序等复杂情况需要复核。超过 10000 行或超过 400 行的无序近似匹配会标为不可判定。多次成功查询、澄清题和运行故障单独列出，不计入 SQL 匹配率。节点耗时取 tasks 开始和结束事件的接收时间差。模型 usage、实际成本和完整任务成功率尚未采集。
 
@@ -35,7 +35,7 @@ Set-Location .\data-agent-py
 * 检索按任务标注评分。表取前 1、3、10 条，字段取前 30 条，最终 Schema 单独计算。名称忽略大小写，取前 K 后去重。召回率为命中数除以标注数，精确率为命中数除以返回项数。字段只衡量已标注的必要字段，不能覆盖所有可替代 SQL 写法。无标注、Mock 未检索或 UUID 无法解析时不评分。报告均值只纳入有数据的任务，n 是有效样本数。
 * 调度遵守率为按批准顺序派发正确工具的次数除以工具派发次数。规则检查另外核对审批编号、计划内容与版本、Worker 指令、Python 前置 SQL、报告存在性及澄清限制。通过检查仅表示记录符合这些规则。任务内重试和调整次数分开统计。
 * Live 的调用次数按 SDK create 调用统计，内部 HTTP 重试不单独计数。Token 从响应 usage 读取。可在 live 命令追加 --prices 并依次给出每百万聊天输入、聊天输出、嵌入输入 Token 的单价。估算成本为三项用量与单价乘积之和除以一百万，不含阶梯价和缓存优惠。价格或所需数据缺失时显示 —。Mock 没有真实用量。
-* 对比命令为 `python -m evals compare --base <旧运行ID> --candidate <新运行ID>`。仅比较相同模式、题目、评分规则、重复序号、数据库快照的可判定 SQL 结果。输出在新实验的 compare 子目录。comparison.json 区分 improvement、regression、stable_pass、stable_fail 以及无法配对、输入变化和未评分的样本。请另行核对两次实验模型和其他参数是否符合对照设计。
+* 对比命令为 `python -m evals compare --base <旧运行ID> --candidate <新运行ID>`。仅比较相同模式、题目、评分规则、重复序号、数据库快照的可判定 SQL 结果。输出在新实验的 compare 子目录。comparison.md 开头的匹配次数以输入一致的全部样本为分母，崩溃和未评分的算没匹配，所以修好的崩溃也能看出来。comparison.json 区分 improvement、regression、stable_pass、stable_fail 以及无法配对、输入变化和未评分的样本。请另行核对两次实验模型和其他参数是否符合对照设计。
 
 ## BIRD 留出集和评测库
 

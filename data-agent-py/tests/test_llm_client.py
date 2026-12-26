@@ -24,6 +24,7 @@ def reply(text, finish="stop", thinking=0):
 # 有的服务出错时也返回 200，只是没有 choices
 SERVICE_ERROR = {"id": "1", "object": "chat.completion", "created": 1, "model": "m", "choices": [],
                  "error": {"code": 402, "message": "Insufficient credits"}}
+NO_MESSAGE = {**reply(""), "choices": [{"index": 0, "finish_reason": "stop", "message": None}]}
 
 
 class ChatRequest(unittest.TestCase):
@@ -51,6 +52,7 @@ class ChatRequest(unittest.TestCase):
                 sent = self.serve(reply("好"), url=url)
                 self.assertEqual(client.chat("问题"), "好")
                 self.assertEqual(sent, [{"model": settings.CHAT_MODEL, "max_tokens": settings.CHAT_MAX_TOKENS,
+                                         "temperature": 0,
                                          "messages": [{"role": "user", "content": "问题"}], **thinking_off}])
 
     def test_waits_long_for_the_answer_but_not_for_the_connection(self):
@@ -58,11 +60,11 @@ class ChatRequest(unittest.TestCase):
             self.assertEqual(client._get_client().timeout, Timeout(settings.CHAT_TIMEOUT, connect=5.0))
 
     def test_unusable_reply_is_retried_once(self):
-        for bad in (reply(""), reply(" \n"), reply("半句", finish="length"), SERVICE_ERROR):
+        for bad in (reply(""), reply(" \n"), reply("半句", finish="length"), SERVICE_ERROR, NO_MESSAGE):
             with self.subTest(bad), self.assertLogs("app.llm.client", "WARNING"):
                 sent = self.serve(bad, reply("第二次"))
                 self.assertEqual(client.chat("问题"), "第二次")
-                self.assertEqual(len(sent), 2)
+                self.assertEqual([body["temperature"] for body in sent], [0, 1])
 
     def test_second_failure_tells_the_real_reason(self):
         for bad, reason in ((reply(""), "空回复"), (SERVICE_ERROR, "Insufficient credits"),
@@ -128,6 +130,16 @@ class AskAgain(unittest.IsolatedAsyncioTestCase):
                     patch("app.llm.client.chat", side_effect=[bad, fine]) as chat:
                 await node(state)
                 self.assertEqual(chat.call_count, 2)
+
+    async def test_last_retry_raises_the_temperature(self):
+        state = {K.CURRENT_STEP: 1, K.PLAN: '{"execution_plan":[{"tool_parameters":{"instruction":"求和"}}]}',
+                 K.TABLE_RELATION: '{"databaseId":"demo"}', K.RETRY_ERROR: "no such column: x",
+                 K.SQL_EXECUTION_RESULT: {"resultSet": {"data": [{"x": "1"}]}}}
+        for node in (nodes.sql_generator_node, nodes.python_generator_node):
+            with self.subTest(node.__name__), patch("app.llm.client.chat", autospec=True, return_value="1") as chat:
+                for retries in range(3):
+                    await node({**state, K.RETRY_COUNT: retries})
+                self.assertEqual([call.args[1] for call in chat.call_args_list], [0, 0, 1])
 
 
 if __name__ == "__main__":

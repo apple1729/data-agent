@@ -56,7 +56,7 @@ def _thinking_off() -> dict:
     return {"enable_thinking": False}   # 百炼，以及其他没单独适配的服务
 
 
-def chat(prompt: str) -> str:
+def chat(prompt: str, temperature: float = 0) -> str:
     """发一次对话请求，返回模型输出的纯文本（不会是空的）。
 
     【prompt 一律当 user 消息发】
@@ -64,13 +64,19 @@ def chat(prompt: str) -> str:
       SQL 节点以前就是这么发的，加上思考模式没关掉，在 OpenRouter 上
       有三分之二的输出是坏的。
 
+    【温度默认为 0】
+      不写温度就用服务商的默认值（DeepSeek 是 1.0），同一个问题每次的计划和 SQL 都可能不同，
+      改完代码再评测，分不清分数变化是改动带来的还是碰巧。
+
     空回复或被截断的回复会自动重试一次，仍然不行就抛错。
+    重试时温度改成 1：温度为 0 时原样再问一遍，多半还是同一个坏回复。
     """
-    for _ in range(2):
+    for value in (temperature, 1):
         response = _get_client().chat.completions.create(
             model=settings.CHAT_MODEL,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=settings.CHAT_MAX_TOKENS,
+            temperature=value,
             extra_body=_thinking_off(),
         )
         details = getattr(response.usage, "completion_tokens_details", None)
@@ -78,7 +84,7 @@ def chat(prompt: str) -> str:
             logger.warning("思考模式没有关掉，这次用了 %d 个思考 token，请检查 _thinking_off()", thinking)
 
         choice = response.choices[0] if response.choices else None
-        text = (choice.message.content if choice else None) or ""
+        text = getattr(choice and choice.message, "content", None) or ""
         if not text.strip():
             # 有的服务出错时也返回 200，只是没有内容，原因放在 error 里
             error = getattr(response, "error", None)

@@ -67,6 +67,21 @@ def test_sdk_counts_and_pricing(tmp_path):
     assert usage([]) is None
 
 
+def test_raw_reply_is_recorded():
+    events = []
+    replies = [NS(usage=NS(completion_tokens_details=NS(reasoning_tokens=7)),
+                  choices=[NS(finish_reason="length", message=NS(content="查询如下：```sql"))]),
+               NS(choices=[], error={"message": "Insufficient credits"}), NS(data=["vector"]),
+               NS(choices=[NS(finish_reason="error", message=None)])]
+    sdk = NS(create=lambda: replies.pop(0))
+    with ExitStack() as stack:
+        instrument(stack, sdk, "chat", NS(emit=lambda kind, **data: events.append(data)))
+        for _ in range(4):
+            sdk.create()
+    assert [e.get("reply") for e in events] == ["查询如下：```sql", None, None, None]
+    assert (events[0]["finish_reason"], events[0]["reasoning_tokens"]) == ("length", 7)
+
+
 def test_partial_usage():
     events = [dict(kind="usage_enabled"),dict(kind="model_call",category="chat",input_tokens=12),
               dict(kind="model_call",category="chat",output_tokens=5)]
@@ -90,4 +105,5 @@ def test_compare_pairs_only_equal_inputs(tmp_path):
             dict(summary=dict(mode="mock"), tasks=rows)), encoding="utf8")
     result = compare(tmp_path,base,candidate)
     assert result["paired_sql"] == 1
+    assert result["matched"] == dict(total=2, before=1, after=0)
     assert result["counts"] == dict(regression=1, inputs_changed=1, unscored=1)

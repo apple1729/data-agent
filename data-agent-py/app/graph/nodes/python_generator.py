@@ -61,7 +61,9 @@ async def python_generator_node(state: AgentState) -> dict:
 
         if error := state.get(StateKey.RETRY_ERROR):
             prompt += f"\n仅修复上次技术错误，保持已批准的目标与口径。错误记录：{error}"
-        raw = await asyncio.to_thread(client.chat, prompt)
+        # 上次重试没改对的话，这次的提示词往往一字不差，温度为 0 只会得到同样的回复，所以最后一次放开温度
+        temperature = 1 if state.get(StateKey.RETRY_COUNT, 0) > 1 else 0
+        raw = await asyncio.to_thread(client.chat, prompt, temperature)
 
         # 调试用：模型偶尔会不听话，返回一段自然语言描述而不是代码，
         # 那样沙箱执行时会在第 1 行报 SyntaxError（而且报错信息看着莫名其妙）。

@@ -2,6 +2,16 @@
 from unittest.mock import patch
 
 
+def raw_reply(response):
+    """What the model really said. Nodes keep only the parsed part, so a bad reply leaves no other trace."""
+    choices = getattr(response, "choices", None)
+    if not choices:
+        return {}
+    details = getattr(getattr(response, "usage", None), "completion_tokens_details", None)
+    return dict(reply=getattr(choices[0].message, "content", None), finish_reason=choices[0].finish_reason,
+                reasoning_tokens=getattr(details, "reasoning_tokens", None))
+
+
 def instrument(stack, endpoint, category, trace):
     original = endpoint.create
 
@@ -16,7 +26,8 @@ def instrument(stack, endpoint, category, trace):
                        response_model=getattr(response, "model", None),
                        success=response is not None,
                        input_tokens=getattr(usage, "prompt_tokens", None),
-                       output_tokens=getattr(usage, "completion_tokens", None))
+                       output_tokens=getattr(usage, "completion_tokens", None),
+                       **raw_reply(response))
 
     stack.enter_context(patch.object(endpoint, "create", counted))
 
