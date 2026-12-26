@@ -13,6 +13,7 @@
 import argparse
 import asyncio
 import json
+from uuid import uuid4
 
 from app.graph import nodes as all_nodes
 from app.graph.state import StateKey
@@ -273,16 +274,29 @@ def cmd_graph(args) -> None:
         #   updates → 每一步是哪个节点跑的（用来打印执行顺序）
         #   values  → 每一步之后的完整状态（最后一条就是最终状态）
         # 这样只需要跑一遍图。之前用 astream + ainvoke 会跑两遍，白白多花一倍钱。
-        async for mode, chunk in graph.astream(
-            initial, stream_mode=["updates", "values"]
-        ):
-            if mode == "updates":
+        # 图带检查点，必须给 thread_id；它会停在人工审核前，这里自动批准后接着跑。
+        config = {"configurable": {"thread_id": uuid4().hex}}
+        payload = initial
+        while True:
+            async for mode, chunk in graph.astream(
+                payload, config=config, stream_mode=["updates", "values"]
+            ):
+                if mode == "values":
+                    state = chunk
+                    continue
                 for node_name in chunk:
+                    if node_name == "__interrupt__":
+                        continue
                     order.append(node_name)
                     print(f"  {len(order):2}. {node_name}")
-            else:
-                state = chunk
-        return state, order
+            if not (await graph.aget_state(config)).next:
+                return state, order
+            print("      （自动批准计划）")
+            await graph.aupdate_state(config, {
+                StateKey.REVIEW_ID: state[StateKey.APPROVAL_ID],
+                StateKey.CONFIRMATION_APPROVED: True,
+            })
+            payload = None
 
     final, order = asyncio.run(run())
 

@@ -5,7 +5,7 @@
 【两个要点】
   1. 数据来源是累加的 EXECUTION_OUTPUT——正因为它是"累加"而不是"覆盖"，
      这里才能看到所有轮次的结果（这就是那个 merge reducer 存在的意义）
-  2. 要**过滤掉系统态 key**：`_error` / `_sqlgen_error` / `_analysis` 这些
+  2. 只取每一步的结果和 Python 分析结论。`_error` / `_sqlgen_error` 这些
      是给 Supervisor 做决策用的，塞进报告里只会干扰用户
 
 【和 Java 的一处差异】
@@ -33,20 +33,6 @@ CLEAN_JSON_EXAMPLE = """{
         { "type": "bar", "data": [120, 200] }
     ]
 }"""
-
-# 这些后缀的 key 是"系统态"，不进用户报告（照抄 Java 的过滤清单）
-SYSTEM_KEY_SUFFIXES = (
-    "_analysis",
-    "_error",
-    "_sqlgen_error",
-    "_sqlexec_error",
-    "_sqlexec_skipped",
-    "_pygen_error",
-    "_pyexec_error",
-    "_pyexec_skipped",
-    "_pyanalyze_error",
-    "_pyanalyze_skipped",
-)
 
 
 async def report_generator_node(state: AgentState) -> dict:
@@ -76,9 +62,14 @@ async def report_generator_node(state: AgentState) -> dict:
         },
     )
 
-    report = (await asyncio.to_thread(client.chat, prompt)).strip()
-    if not report:
-        raise ValueError("生成的报告为空")
+    try:
+        report = (await asyncio.to_thread(client.chat, prompt)).strip()
+    except client.ReplyTruncated as exc:
+        # 前面的步骤都跑完了，不完整的报告也比没有强，但要让用户看得出来
+        report = exc.text.strip()
+        if report.count("```") % 2:
+            report += "\n```"   # 正好断在代码块里，先补上结尾，下面的提示才显示得出来
+        report += "\n\n> 注意：报告超过长度上限，后面的内容被截断了。"
 
     print(f"  [REPORT_GENERATOR] 汇总 {len(execution_results)} 份结果，报告 {len(report)} 字符")
 
@@ -110,31 +101,23 @@ def _build_analysis_steps_and_data(plan: Plan, execution_results: dict) -> str:
         parts.append("暂无执行结果数据\n")
         return "".join(parts)
 
-    for step_key, step_result in execution_results.items():
-        # 系统态的 key 跳过（错误信息、跳过标记等）
-        if step_key.endswith(SYSTEM_KEY_SUFFIXES):
+    for number, step in enumerate(plan.execution_plan, 1):
+        # SQL 步骤的结果在 step_N 里；Python 步骤没有 step_N，结论在 step_N_analysis 里
+        result = execution_results.get(f"step_{number}")
+        analysis = execution_results.get(f"step_{number}_analysis")
+        if not result and not analysis:
             continue
-        parts.append(f"### {step_key}\n")
 
-        # step_3 → 去查计划里的第 3 步，补上它的描述和 SQL
-        try:
-            index = int(step_key.replace("step_", "")) - 1
-        except ValueError:
-            index = -1
-        if 0 <= index < len(plan.execution_plan):
-            step = plan.execution_plan[index]
-            params = step.tool_parameters
-            parts.append(f"**步骤编号**: {step.step}\n")
-            parts.append(f"**使用工具**: {step.tool_to_use}\n")
-            parts.append(f"**参数描述**: {params.instruction}\n")
-            if params.sql_query:
-                parts.append(f"**执行SQL**: \n```sql\n{params.sql_query}\n```\n")
-
-        parts.append(f"**执行结果**: \n```json\n{step_result}\n```\n\n")
-
-        # 如果有对应的 Python 分析结果，补充展示
-        analysis = execution_results.get(f"{step_key}_analysis")
+        params = step.tool_parameters
+        parts.append(f"### step_{number}\n")
+        parts.append(f"**步骤编号**: {step.step}\n")
+        parts.append(f"**使用工具**: {step.tool_to_use}\n")
+        parts.append(f"**参数描述**: {params.instruction}\n")
+        if params.sql_query:
+            parts.append(f"**执行SQL**: \n```sql\n{params.sql_query}\n```\n")
+        if result:
+            parts.append(f"**执行结果**: \n```json\n{result}\n```\n\n")
         if analysis:
-            parts.append(f"**Python 分析结果**: {analysis} ")
+            parts.append(f"**Python 分析结果**: {analysis}\n\n")
 
     return "".join(parts)

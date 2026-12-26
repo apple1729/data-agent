@@ -122,6 +122,8 @@ class GraphAgentExecutor(AgentExecutor):
                 stream_input = {
                     StateKey.USER_INPUT: user_input,
                     StateKey.DATABASE_ID: database_id,
+                    # 前端把最近几轮问答放在这里，"那华北呢？"这类追问靠它补全
+                    StateKey.MULTI_TURN_CONTEXT: str(metadata.get("multiTurnContext") or "(无)"),
                 }
 
             # ---- 3) 跑图，每跑完一个节点就往外发一条产物 ----
@@ -155,11 +157,13 @@ class GraphAgentExecutor(AgentExecutor):
                         parts=[Part(text=_node_output_text(node_name, update))],
                         name=node_name, metadata=meta,
                     )
-        except Exception:
+        except Exception as exc:
             # 图里任何一个节点抛异常，都要让客户端知道（否则前端会一直转圈）
             logger.exception("图执行失败")
             # 注意方法名是 failed() 不是 fail()，SDK 里的命名不太常规
-            await updater.failed()
+            await updater.failed(
+                updater.new_agent_message([Part(text=_failure_reason(exc))])
+            )
             return
 
         # ---- 4) 判断是"跑完了"还是"停下来等人" ----
@@ -185,6 +189,17 @@ class GraphAgentExecutor(AgentExecutor):
         # Java 版这里也是空实现，阶段 0 先照旧
         logger.warning("cancel 尚未实现")
         raise UnsupportedOperationError()
+
+
+def _failure_reason(exc: Exception) -> str:
+    """给用户看的失败原因。
+
+    ValueError / RuntimeError 是项目自己抛的，原话就能说明问题。
+    其余异常（数据库、网络、SDK）的原文可能带连接信息，只给类型。
+    """
+    if isinstance(exc, (ValueError, RuntimeError)) and str(exc):
+        return str(exc)[:300]
+    return f"服务内部错误（{type(exc).__name__}），详见后端日志"
 
 
 def _summarize(update: dict | None) -> str:

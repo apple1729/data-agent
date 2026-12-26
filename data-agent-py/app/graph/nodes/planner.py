@@ -5,7 +5,7 @@ import asyncio
 from app.domain.schema import Schema
 from app.graph.plans import propose
 from app.graph.state import AgentState, StateKey
-from app.llm import client, prompts, structured
+from app.llm import prompts, structured
 from app.llm.dto import Plan
 
 
@@ -32,8 +32,6 @@ async def planner_node(state: AgentState) -> dict:
         },
     )
 
-    plan_text = (await asyncio.to_thread(client.chat, prompt)).strip()
-    if not plan_text:
-        raise ValueError("计划生成为空")
-
-    return propose(structured.parse(plan_text, Plan), state)
+    return await asyncio.to_thread(
+        structured.ask, prompt, lambda reply: propose(structured.parse(reply, Plan), state)
+    )

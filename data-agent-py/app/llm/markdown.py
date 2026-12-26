@@ -13,9 +13,11 @@ import re
 def extract_raw_text(markdown_code: str) -> str:
     """提取代码块内容（保留换行）。
 
-    逻辑和 Java 版一致：找第一个 ```（可能是 4 个及以上），
-    跳过语言标识那一行，一直取到对应的结束标记。
-    没找到代码块就原样返回。
+    找第一个 ```（可能是 4 个及以上），跳过语言标识那一行，
+    一直取到对应的结束标记。没找到代码块就原样返回。
+
+    和 Java 版的一处差异：模型有时只写了结尾的 ```，没写开头，
+    这时返回标记**前面**的内容。Java 版会返回空字符串，整段代码就丢了。
     """
     if not markdown_code:
         return markdown_code
@@ -23,6 +25,9 @@ def extract_raw_text(markdown_code: str) -> str:
     match = re.search(r"`{3,}", markdown_code)
     if not match:
         return markdown_code
+
+    if not markdown_code[match.end() :].strip():
+        return markdown_code[: match.start()]
 
     delimiter = match.group(0)
     content_start = markdown_code.find("\n", match.end())

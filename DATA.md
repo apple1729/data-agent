@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | `dev_tables.json` | 11 个业务库的 schema 描述（表名、列名、列类型、主键、外键） | 灌进 `db_table` / `db_column` / `db_foreign_key` |
 | `dev.json` | 1534 道"自然语言问题 + 标准 SQL 答案 + evidence（业务背景知识）" | 灌进 `question_knowledge`（问/SQL）和 `glossary_knowledge`（evidence） |
-| `dev_databases.zip` | 11 个 SQLite 物理库文件 | 暂未使用，留给后续真正执行 SQL 时挂业务库用 |
+| `dev_databases.zip` | 11 个 SQLite 物理库文件（体积大，未随仓库提供） | 执行 SQL 时连接的业务库，必须下载，步骤见 [README 第 6 步](./README.md#6-下载-bird-业务库) |
 
 ### `dev_tables.json` 长什么样（节选）
 

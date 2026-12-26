@@ -1,5 +1,6 @@
 import axios from 'axios'
-const BASE_URL = import.meta.env.VITE_API_PREFIX
+// 默认走 Vite 的 /api 代理（见 vite.config.ts），不配环境变量也能连上后端
+const BASE_URL = import.meta.env.VITE_API_PREFIX ?? '/api'
 
 export const request = axios.create({
   baseURL: BASE_URL,

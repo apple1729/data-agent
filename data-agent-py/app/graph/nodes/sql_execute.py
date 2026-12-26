@@ -18,6 +18,7 @@
 
 import asyncio
 import logging
+import sqlite3
 
 from app.db import business_db
 from app.domain.result_set import (
@@ -100,10 +101,16 @@ def _run_sql(database_id: str, sql: str):
     """
     with business_db.connect(database_id) as conn:
         cursor = conn.cursor()
-        cursor.execute(sql)
+        try:
+            cursor.execute(sql)
+        except sqlite3.DatabaseError as exc:
+            # 写操作会被只读连接拒绝，但 SQLite 只说 "not authorized"。
+            # 换成明确的说法，重试时大模型才知道该怎么改。
+            if getattr(exc, "sqlite_errorcode", None) == sqlite3.SQLITE_AUTH:
+                raise ValueError("只允许执行查询语句（SELECT）") from exc
+            raise
 
-        # 只有 SELECT 才有列信息。写成 INSERT/UPDATE 之类的一律拒绝——
-        # 这个系统只读业务库，不允许改数据。
+        # 没有列信息说明不是查询（比如只写了注释）
         if cursor.description is None:
             raise ValueError("只允许执行查询语句（SELECT）")
 

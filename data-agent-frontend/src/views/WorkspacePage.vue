@@ -124,6 +124,7 @@ const approvalId = ref('')
 const reviewVersion = ref(1)
 const confirmationApproved = ref<boolean | 'stop'>()
 const confirmationFeedback = ref('')
+const runError = ref('')
 
 const upsertStep = (
   name: string,
@@ -225,12 +226,16 @@ const canSubmit = computed(() => Boolean((userInput.value ?? '').trim()) && isCl
 const workspaceStatusText = computed(() => {
   if (!isClientReady.value) return 'Connecting'
   if (isRunning.value) return 'Running'
+  if (runError.value) return 'Failed'
+  if (awaitingConfirmation.value) return 'Awaiting review'
   if (orderedSteps.value.length) return 'Completed'
   return 'Ready'
 })
 const timelineStatusText = computed(() => {
   if (!isClientReady.value) return '正在连接 Agent'
   if (isRunning.value) return '正在执行'
+  if (runError.value) return '执行失败'
+  if (awaitingConfirmation.value) return '等待审核'
   if (orderedSteps.value.length) return '执行完成'
   return '等待开始'
 })
@@ -266,6 +271,7 @@ const resetSteps = () => {
   approvalId.value = ''
   confirmationApproved.value = undefined
   confirmationFeedback.value = ''
+  runError.value = ''
 }
 
 const resetConversation = () => {
@@ -334,6 +340,7 @@ const streamMessage = async (
   const multiTurnContext = isNewConversationTurn ? buildMultiTurnContext() : ''
 
   isRunning.value = true
+  runError.value = ''
   try {
     const stream = client.value.sendMessageStream({
       message: {
@@ -396,9 +403,18 @@ const streamMessage = async (
       if (event.kind === 'status-update' && event.status.state === 'input-required') {
         awaitingConfirmation.value = true
       }
+      if (
+        event.kind === 'status-update' &&
+        ['failed', 'canceled', 'rejected'].includes(event.status.state)
+      ) {
+        runError.value =
+          event.status.message?.parts.find((p) => p.kind === 'text')?.text ||
+          '任务未完成，请查看后端日志'
+      }
     }
     recordCompletedAnswer()
   } catch (error) {
+    runError.value = `请求中断：${error instanceof Error ? error.message : String(error)}`
     const lastTurn = conversationTurns.value[conversationTurns.value.length - 1]
     if (
       isNewConversationTurn &&
@@ -488,7 +504,7 @@ onMounted(async () => {
 
       <div class="appbar__r">
         <div class="appbar__status">
-          <span :class="['dot', { 'dot--ok': isClientReady && !isRunning, 'dot--run': isRunning }]"></span>
+          <span :class="['dot', { 'dot--ok': isClientReady && !isRunning && !runError, 'dot--run': isRunning, 'dot--err': runError && !isRunning }]"></span>
           <span class="appbar__status-text">{{ workspaceStatusText }}</span>
         </div>
         <button class="appbar__home" @click="goHome">
@@ -665,6 +681,15 @@ onMounted(async () => {
               </div>
             </div>
           </div>
+          <el-alert
+            v-if="runError"
+            class="run-error"
+            type="error"
+            title="执行失败"
+            :description="runError"
+            :closable="false"
+            show-icon
+          />
           <div v-if="awaitingConfirmation" class="human-panel">
             <div class="human-panel__head">
               <div class="human-panel__icon">
@@ -1028,6 +1053,11 @@ onMounted(async () => {
   background: #f9ab00;
   box-shadow: 0 0 0 3px rgba(249, 171, 0, 0.22);
   animation: dot-pulse 1.4s infinite;
+}
+
+.dot--err {
+  background: #d93025;
+  box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.20);
 }
 
 @keyframes dot-pulse {
@@ -1546,6 +1576,10 @@ onMounted(async () => {
 
 .dispatch-badge__round {
   color: #4a3470;
+}
+
+.run-error {
+  margin-top: 18px;
 }
 
 /* ----- Human Panel ----- */

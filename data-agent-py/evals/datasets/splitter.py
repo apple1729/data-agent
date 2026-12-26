@@ -15,7 +15,8 @@ LEVELS = ["simple", "moderate", "challenging"]
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    # 统一按 LF 计算。Windows 上 git 可能把换行换成 CRLF，内容没变，校验值却会变。
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def partition(questions, groups, pins):

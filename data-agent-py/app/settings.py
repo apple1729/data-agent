@@ -55,6 +55,10 @@ EMBEDDING_API_KEY = os.getenv("EMBEDDING_API_KEY") or (
     DASHSCOPE_API_KEY if EMBEDDING_BASE_URL == DASHSCOPE_BASE_URL.rstrip("/") else ""
 )
 CHAT_MODEL = os.getenv("CHAT_MODEL", "deepseek-v4-pro")
+# 单次回复最多多少 token。模型偶尔会停不下来，不设上限时一次能写出几万 token，整个任务跟着卡死。
+CHAT_MAX_TOKENS = int(os.getenv("CHAT_MAX_TOKENS", "16384"))
+# 等一次回复最多多少秒，超时后 SDK 会自动再试两次。慢模型写长报告要几分钟，不能设太短。
+CHAT_TIMEOUT = float(os.getenv("CHAT_TIMEOUT", "300"))
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-v4")
 EMBEDDING_DIMENSIONS = int(os.getenv("EMBEDDING_DIMENSIONS", "1024"))
 

@@ -36,7 +36,8 @@ def offline_graph(stack, inputs):
                '{"action":"EXECUTE"}', "Mock 报告，仅验证流程"]
     if "最好" in question:
         replies = ["【需求类型】：《需要澄清》 请指定评价指标。"]
-    stack.enter_context(patch("app.llm.client.chat", side_effect=replies))
+    stack.enter_context(patch("app.llm.client.chat",
+                              side_effect=[*replies, RuntimeError("no scripted replies left")]))
     stack.enter_context(patch("app.retrieval.embeddings.embed_texts",
                               side_effect=RuntimeError("offline embeddings disabled")))
     with patch.multiple(builder, evidence_recall_node=recall, scheme_recall_node=recall,

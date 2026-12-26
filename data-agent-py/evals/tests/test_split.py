@@ -45,3 +45,17 @@ def test_committed_partitions():
                 assert templates.setdefault(k,split)==split
     assert seen.keys()==original.keys()
     assert seen[1313]=="dev" and seen[919]=="test"
+
+
+def test_manifest_checksums_ignore_line_endings(tmp_path):
+    pytest.importorskip("psycopg")
+    from evals.datasets.splitter import sha
+
+    manifest = json.loads((DATASETS / "bird/manifest.json").read_text(encoding="utf8"))
+    assert sha(BIRD / "dev.json") == manifest["source_sha256"]
+    for name, part in manifest["partitions"].items():
+        assert sha(DATASETS / "bird" / f"{name}.jsonl") == part["sha256"]
+    lf, crlf = tmp_path / "lf", tmp_path / "crlf"
+    lf.write_bytes(b"a\nb\n")
+    crlf.write_bytes(b"a\r\nb\r\n")
+    assert sha(lf) == sha(crlf)

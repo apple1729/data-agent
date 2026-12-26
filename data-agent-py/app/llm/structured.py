@@ -7,18 +7,26 @@
   Java 版的做法是"把格式说明写进 prompt，再自己解析返回的文本"，
   这个更稳，所以照做。
 
-【两步】
+【三个函数】
   format_hint(model)  → 生成一段"请按这个格式输出"的说明，塞进 prompt
   parse(text, model)  → 从模型返回的文本里抽出 JSON，解析成对象
+  ask(prompt, 解析)    → 提问并解析，回复不合格时带着原因重问一次
 """
 
 import json
+import logging
 import re
+from collections.abc import Callable
 from typing import TypeVar
 
 from pydantic import BaseModel
 
+from app.llm import client
+
+logger = logging.getLogger(__name__)
+
 T = TypeVar("T", bound=BaseModel)
+R = TypeVar("R")
 
 
 def format_hint(model: type[BaseModel]) -> str:
@@ -47,6 +55,24 @@ def parse(text: str, model: type[T]) -> T:
     except Exception:
         # 退一步：清理掉尾逗号再试一次
         return model.model_validate_json(_strip_trailing_commas(payload))
+
+
+def ask(prompt: str, parse_reply: Callable[[str], R]) -> R:
+    """提问并解析回复。不合格时把原因告诉模型再问一次，第二次仍不合格就抛错。
+
+    parse_reply 遇到不合格的回复要抛 ValueError
+    （JSON 解析错误和 pydantic 校验错误都是它的子类）。
+    """
+    reply = client.chat(prompt)
+    try:
+        return parse_reply(reply)
+    except ValueError as exc:
+        logger.warning("模型回复不合格，重问一次：%s", exc)
+        retry = (
+            f"{prompt}\n\n你上一次的回复：\n{reply}\n\n"
+            f"这个回复不合格，原因：{exc}\n请改正后重新输出完整的回复。"
+        )
+    return parse_reply(client.chat(retry))
 
 
 def _extract_json(text: str) -> str:

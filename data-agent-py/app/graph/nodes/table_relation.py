@@ -35,7 +35,7 @@ from app.domain.schema import (
     ForeignKeyTableView,
     Schema,
 )
-from app.llm import client, prompts
+from app.llm import prompts, structured
 
 # 自适应阈值的起点，和目标保留的表数量（照抄 Java）
 BASE_HIGH_SIMILARITY_THRESHOLD = 0.4
@@ -117,8 +117,7 @@ async def table_relation_node(state: AgentState) -> dict:
         "mix-selector",
         {"schema_info": schema_info, "question": rewrite_query, "evidence": evidence},
     )
-    raw = await asyncio.to_thread(client.chat, prompt)
-    filter_table_names = _parse_table_names(raw)
+    filter_table_names = await asyncio.to_thread(structured.ask, prompt, _parse_table_names)
     print(f"  [TABLE_RELATION] 大模型最终选定 {len(filter_table_names)} 张表：{filter_table_names}")
 
     # ---- 6) 按最终表名取表和外键 ----
@@ -273,4 +272,7 @@ def _parse_table_names(text: str) -> list[str]:
     if start >= 0 and end > start:
         value = value[start : end + 1]
     names = json.loads(value)
+    # 空数组是正常回答，表示没有相关的表；数组里一个表名都没有才算不合格
+    if not isinstance(names, list) or (names and not any(isinstance(n, str) for n in names)):
+        raise ValueError('要的是表名组成的 JSON 数组，例如 ["frpm", "schools"]')
     return list(dict.fromkeys(n for n in names if isinstance(n, str) and n.strip()))

@@ -16,7 +16,7 @@ import uuid
 
 from app.db import knowledge_repo
 from app.graph.state import AgentState, StateKey
-from app.llm import client, prompts, structured
+from app.llm import prompts, structured
 from app.llm.dto import EvidenceQueryRewrite
 from app.retrieval import vector_store
 from app.retrieval.document_mapper import VECTOR_TYPE_GLOSSARY, VECTOR_TYPE_QUESTION
@@ -42,10 +42,7 @@ async def evidence_recall_node(state: AgentState) -> dict:
             "format": structured.format_hint(EvidenceQueryRewrite),
         },
     )
-    raw = await asyncio.to_thread(client.chat, rewrite_prompt)
-    rewrite_query = structured.parse(raw, EvidenceQueryRewrite).standalone_query.strip()
-    if not rewrite_query:
-        raise ValueError(f"问题改写失败，模型返回：{raw[:200]}")
+    rewrite_query = await asyncio.to_thread(structured.ask, rewrite_prompt, _parse_rewrite)
     print(f"  [EVIDENCE_RECALL] 改写后 → {rewrite_query!r}")
 
     # ---- 2) 两路检索 ----
@@ -109,3 +106,10 @@ async def evidence_recall_node(state: AgentState) -> dict:
         StateKey.REWRITE_QUERY: rewrite_query,
         StateKey.EVIDENCE: evidence,
     }
+
+
+def _parse_rewrite(reply: str) -> str:
+    query = structured.parse(reply, EvidenceQueryRewrite).standalone_query.strip()
+    if not query:
+        raise ValueError("standalone_query 不能为空")
+    return query

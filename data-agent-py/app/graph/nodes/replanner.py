@@ -3,7 +3,7 @@ import asyncio
 
 from app.graph.plans import propose
 from app.graph.state import AgentState, StateKey as K
-from app.llm import client, prompts, structured
+from app.llm import prompts, structured
 from app.llm.dto import Plan
 
 
@@ -16,12 +16,15 @@ async def replanner_node(state: AgentState) -> dict:
         "schema": state[K.TABLE_RELATION],
         "plan": state[K.PLAN],
         "completed": state[K.COMPLETED_STEPS],
+        "next_step": state[K.COMPLETED_STEPS] + 1,
         "reason": state[K.REPLAN_REASON],
         "previous": state.get(K.PENDING_PLAN) or "无",
         "feedback": state.get(K.CONFIRMATION_FEEDBACK, ""),
         "results": str(state.get(K.EXECUTION_OUTPUT, {}))[-3000:],
         "format": structured.format_hint(Plan),
     })
-    raw = await asyncio.to_thread(client.chat, prompt)
-    candidate = propose(structured.parse(raw, Plan), state, change=True)
+    candidate = await asyncio.to_thread(
+        structured.ask, prompt,
+        lambda reply: propose(structured.parse(reply, Plan), state, change=True),
+    )
     return {**candidate, K.REPLAN_COUNT: count + 1}

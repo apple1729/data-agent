@@ -16,34 +16,86 @@
 
 ## 项目亮点
 
-- **端到端 Multi-Agent 编排**：基于 [LangGraph](https://github.com/langchain-ai/langgraph) 构建的 **13 节点 / 4 阶段 DAG** —— 从「证据召回 → Schema 召回 → 表关系推理 → 可行性评估 → 任务规划 → Supervisor 调度 → SQL/Python/Report 执行」全链路可观测。
-- **Supervisor-Orchestrated 多智能体架构**：上层 LLM Supervisor 按迭代决策路由，下层 **SQL Sub-Agent / Python Sub-Agent / Report Sub-Agent** 三路 Worker 通过 Dispatch Bus 分派、Feedback Bus 回灌，自带循环熔断（`T_max=12`）。
-- **Human-in-the-Loop 可介入**：Planner 节点产出可解释的草稿计划，`HUMAN_FEEDBACK_NODE` 显式承接「approve / reject」，被拒绝则回到 Planner 重新规划，避免 Agent 一条道走到黑。
+- **端到端 Multi-Agent 编排**：基于 [LangGraph](https://github.com/langchain-ai/langgraph) 构建的 **14 节点 / 4 阶段 DAG** —— 从「证据召回 → Schema 召回 → 表关系推理 → 可行性评估 → 任务规划 → Supervisor 调度 → SQL/Python/Report 执行」全链路可观测。
+- **Supervisor-Orchestrated 多智能体架构**：上层 LLM Supervisor 只按已批准的计划逐步派单，出错时原步重试（最多 2 次），要改计划必须重新提交人工审批；下层 **SQL Sub-Agent / Python Sub-Agent / Report Sub-Agent** 三路 Worker 通过 Dispatch Bus 分派、Feedback Bus 回灌，自带循环熔断（`MAX_ITERATIONS=12`）。
+- **Human-in-the-Loop 可介入**：Planner 节点产出可解释的候选计划，`HUMAN_FEEDBACK_NODE` 显式承接「批准 / 退回 / 终止」，退回的初始计划回到 Planner、退回的计划变更回到 Replanner 重新规划，避免 Agent 一条道走到黑。
 - **三层知识体系（Schema + 业务术语 + 历史问答）**：业务关系表 + `pgvector` 向量库混合检索；表 / 列 / Glossary / Question 四类向量按 `vectorType + databaseId` 精准过滤召回，告别「一把梭塞 prompt」。
-- **双引擎执行（SQL · Python）**：复杂指标走 SQL，统计 / 绘图 / 透视走 Python Docker 沙箱，并由 Python 分析节点自反思结果。
+- **双引擎执行（SQL · Python）**：复杂指标走 SQL，统计 / 透视走 Python Docker 沙箱，并由 Python 分析节点解读结果；图表由报告节点输出 ECharts 配置。
 - **原生 A2A 协议接入**：Python `a2a-sdk` 提供 JSON-RPC / SSE Transport，前端 `@a2a-js/sdk` 直连，**Live Streaming** 推送每个节点输出。
 - **可视化运行流水线**：前端实时绘制 System DAG，节点高亮、阶段进度、决策分支一目了然，节点级 Trace 完整可回放。
-- **一键 Docker 启动**：`pgvector/pgvector:pg16` + 自动初始化 SQL，零手工建表；BIRD-SQL 基准数据集（11 库 / 1534 题）开箱即用。
+- **一键 Docker 启动**：`pgvector/pgvector:pg16` + 自动初始化 SQL，零手工建表；BIRD-SQL 基准数据集（11 库 / 1534 题）的题目和表结构已随仓库提供，业务库需另外下载。
 
 ---
 
 ## 系统架构
 
-### Fig 1. 端到端多节点 Agent 编排图
+### 端到端多节点 Agent 编排图
 
-> 4 个阶段 / 13 个节点，覆盖「知识召回 → 可行性评估 → 规划与人工介入 → Supervisor 多 Agent 执行」全链路。
+> 4 个阶段 / 14 个节点，覆盖「知识召回 → 可行性评估 → 规划与人工审批 → Supervisor 多 Agent 执行」全链路。
+> 实线是固定连线，虚线是条件分支，与 [`builder.py`](./data-agent-py/app/graph/builder.py) 一致。
 
-<p align="center">
-  <img src="figures/framework/fig1_agent_state_graph.png" alt="End-to-End Multi-Node Agent Orchestration Graph" width="780" />
-</p>
+```mermaid
+flowchart TD
+  START([START])
 
-### Fig 2. Supervisor-Orchestrated 多智能体分层架构
+  subgraph S1["阶段一 · 知识召回"]
+    EVIDENCE_RECALL["证据召回"]
+    SCHEMA_RECALL["表结构召回"]
+    TABLE_RELATION["表关系推理"]
+  end
 
-> Layer 1 接口层（用户问题 + 共享 State）→ Layer 2 编排总线（LLM Supervisor 分派）→ Layer 3 Worker Agents（SQL / Python / Report）→ Layer 4 输出层。
+  subgraph S2["阶段二 · 可行性评估"]
+    FEASIBILITY_ASSESSMENT["可行性评估"]
+  end
 
-<p align="center">
-  <img src="figures/framework/fig2_supervisor_multiagent.png" alt="Supervisor-Orchestrated Multi-Agent Architecture" width="780" />
-</p>
+  subgraph S3["阶段三 · 规划与人工审批"]
+    PLANNER["任务规划"]
+    REPLANNER["计划变更"]
+    HUMAN_FEEDBACK["人工审批（图在这里暂停）"]
+  end
+
+  subgraph S4["阶段四 · Supervisor 多 Agent 执行"]
+    SUPERVISOR["Supervisor 调度"]
+    SQL_GENERATION["SQL 生成"]
+    SQL_EXECUTION["SQL 执行"]
+    PYTHON_GENERATION["Python 生成"]
+    PYTHON_EXECUTION["Python 沙箱执行"]
+    PYTHON_ANALYSIS["Python 结果解读"]
+    REPORT_GENERATION["报告生成"]
+  end
+
+  FINISH([END])
+
+  START --> EVIDENCE_RECALL
+  EVIDENCE_RECALL --> SCHEMA_RECALL
+  SCHEMA_RECALL --> TABLE_RELATION
+  TABLE_RELATION --> FEASIBILITY_ASSESSMENT
+  FEASIBILITY_ASSESSMENT -.->|"可以分析"| PLANNER
+  FEASIBILITY_ASSESSMENT -.->|"需要澄清或闲聊"| FINISH
+
+  PLANNER --> HUMAN_FEEDBACK
+  REPLANNER --> HUMAN_FEEDBACK
+  HUMAN_FEEDBACK -.->|"批准"| SUPERVISOR
+  HUMAN_FEEDBACK -.->|"退回初始计划"| PLANNER
+  HUMAN_FEEDBACK -.->|"退回计划变更"| REPLANNER
+  HUMAN_FEEDBACK -.->|"终止任务"| FINISH
+
+  SUPERVISOR -.->|"查数据"| SQL_GENERATION
+  SUPERVISOR -.->|"做统计"| PYTHON_GENERATION
+  SUPERVISOR -.->|"写报告"| REPORT_GENERATION
+  SUPERVISOR -.->|"申请改计划"| REPLANNER
+  SUPERVISOR -.-> FINISH
+  SQL_GENERATION --> SQL_EXECUTION
+  SQL_EXECUTION --> SUPERVISOR
+  PYTHON_GENERATION --> PYTHON_EXECUTION
+  PYTHON_EXECUTION --> PYTHON_ANALYSIS
+  PYTHON_ANALYSIS --> SUPERVISOR
+  REPORT_GENERATION --> FINISH
+```
+
+- Supervisor 只派发已批准计划里的步骤。子 Agent 出错时原步重试，最多 2 次；需要改计划时转给 Replanner，改好的计划要重新审批。
+- Supervisor 最多调度 12 轮，超过就终止任务。
+- `SUPERVISOR → END` 在图里注册了，但现有派单逻辑不会走到：执行阶段正常结束时，最后一步都是生成报告。
 
 ### 技术栈一览
 
@@ -86,44 +138,70 @@ docker compose up -d
 首次启动会自动：
 1. 拉取 `pgvector/pgvector:pg16` 镜像
 2. 创建数据库 `data_agent`（`postgres` / `postgres`）
-3. 顺序执行 `init-pgvector.sql` → `database.sql`，自动建好 5 张业务表 + `vector_store`
+3. 顺序执行 `init-pgvector.sql` → `database.sql`，自动建好 5 张业务表（`vector_store` 在第 7 步导入数据时创建）
 
 > 详细启动 / 验证 / 排错见 [DOCKER.md](./DOCKER.md)。
 
-### 3. 拉取 Python 沙箱镜像
-
-> Python Sub-Agent 通过 `SimplePythonExecutor` 在 `continuumio/anaconda3` 容器中执行代码，提前拉取镜像可避免首次执行超时。
+### 3. 安装 Python 依赖
 
 ```bash
-docker pull continuumio/anaconda3:latest
+cd data-agent-py
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -e .
 ```
 
-### 4. 配置大模型 API Key
+> 第 4、7、8 步的命令都在 `data-agent-py` 目录、激活虚拟环境后执行。
+
+### 4. 构建 Python 沙箱镜像
+
+> Python Sub-Agent 写的代码在断网的 Docker 容器里执行。镜像需要自己构建一次（约 250MB，预装 pandas / numpy / scipy），没有它 Python 步骤会失败。
+
+```bash
+docker build -t data-agent-python-sandbox:latest docker/python-sandbox
+```
+
+想换回完整的 Anaconda 镜像（3GB+），在下一步的 `.env` 里设置
+`DATA_AGENT_PYTHON_DOCKER_IMAGE=continuumio/anaconda3:latest` 即可，不用改代码。
+
+### 5. 配置大模型 API Key
 
 复制 [data-agent-py/.env.example](./data-agent-py/.env.example) 为 `data-agent-py/.env`，
 并填写 `DASHSCOPE_API_KEY`。
 
-### 5. 灌入示例数据集（可选，但强烈推荐）
+### 6. 下载 BIRD 业务库
 
-> 使用 BIRD-SQL Dev 数据集，自动生成 schema / glossary / question 三类知识 + 向量。
+> 生成的 SQL 会在 BIRD 的 11 个 SQLite 业务库上真实执行。库文件太大，没有随仓库提供；缺了它们，SQL 步骤会因为找不到数据库文件而失败。
 
-在 `data-agent-py` 目录执行：
+1. 下载 [BIRD 官方](https://bird-bench.github.io/) dev 数据集（约 350 MB）：<https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip>
+2. 解压后得到 `dev_20240627/`，把里面的 `dev_databases.zip` 再解压到 `data-agent-py/data/bird/`（解压后约 1.4 GB）
+3. 确认最终路径是 `data-agent-py/data/bird/dev_databases/<库名>/<库名>.sqlite`，例如 `dev_databases/california_schools/california_schools.sqlite`
+
+### 7. 灌入示例数据集（首次必做）
+
+> 使用 BIRD-SQL Dev 数据集，自动生成 schema / glossary / question 三类知识 + 向量。`vector_store` 也在这一步创建，跳过的话提问会直接失败。
 
 ```bash
-python scripts/ingest_bird.py
+python -m scripts.ingest_bird
 ```
 
-> 数据来源、字段语义、向量元数据规则参见 [DATA.md](./DATA.md)。
+> 重复执行会先清空已有数据再重新导入。数据来源、字段语义、向量元数据规则参见 [DATA.md](./DATA.md)。
 
-### 6. 启动后端
+### 8. 启动后端
 
 ```bash
-cd data-agent-py
 python -m app.main
 # 服务端口：http://localhost:9933
 ```
 
-### 7. 启动前端
+### 9. 启动前端
+
+另开一个终端，在仓库根目录执行：
 
 ```bash
 cd data-agent-frontend
@@ -134,53 +212,13 @@ pnpm dev
 
 前端已通过 Vite 代理把 `/api/*` 转发到 `http://localhost:9933`，无需额外跨域配置。
 
-### 8. 体验
+### 10. 体验
 
 打开 [http://localhost:3500](http://localhost:3500)，点击 **Launch Workspace / Start Analyzing**：
 1. 用自然语言提问（例："列出加州减免率最高的 10 所学校"）
-2. 观察右侧 **System DAG** 实时点亮节点
-3. 在 Human Feedback 阶段决定 approve / reject 草稿计划
+2. 观察右侧 **DAG MINI-MAP** 实时点亮节点
+3. 在人工审批阶段批准计划、退回修改或终止任务
 4. 等待 SQL / Python 执行 + Markdown 报告生成
-
----
-
-## 页面运行流水线
-
-> 下方截图按 DAG 推进顺序记录前端 **Live Workflow Map** 的真实运行轨迹，覆盖 PHASE I ~ PHASE IV 的关键节点点亮、阶段切换、最终报告输出。
-
-<table>
-  <tr>
-    <td align="center"><img src="figures/workflow/0.png" width="380"/><br/><sub>1. 登录页 / DAG 总览</sub></td>
-    <td align="center"><img src="figures/workflow/1.jpg" width="380"/><br/><sub>2. 提交问题 · 进入工作区</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="figures/workflow/2.jpg" width="380"/><br/><sub>3. PHASE I · Evidence Recall</sub></td>
-    <td align="center"><img src="figures/workflow/3.jpg" width="380"/><br/><sub>4. PHASE I · Schema Recall</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="figures/workflow/4.jpg" width="380"/><br/><sub>5. PHASE I · Table Relation</sub></td>
-    <td align="center"><img src="figures/workflow/5.jpg" width="380"/><br/><sub>6. PHASE II · Feasibility Assess</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="figures/workflow/6.jpg" width="380"/><br/><sub>7. PHASE III · Planner 草稿计划</sub></td>
-    <td align="center"><img src="figures/workflow/7.jpg" width="380"/><br/><sub>8. PHASE III · Human Feedback</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="figures/workflow/8.jpg" width="380"/><br/><sub>9. PHASE IV · Supervisor Dispatch</sub></td>
-    <td align="center"><img src="figures/workflow/9.jpg" width="380"/><br/><sub>10. SQL Generation</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="figures/workflow/10.jpg" width="380"/><br/><sub>11. SQL Execution</sub></td>
-    <td align="center"><img src="figures/workflow/11.jpg" width="380"/><br/><sub>12. Python Generation / Execution</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="figures/workflow/12.jpg" width="380"/><br/><sub>13. Python Analyze · 自反思</sub></td>
-    <td align="center"><img src="figures/workflow/13.jpg" width="380"/><br/><sub>14. Report Generation</sub></td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2"><img src="figures/workflow/14.jpg" width="380"/><br/><sub>15. END · Markdown 分析报告输出</sub></td>
-  </tr>
-</table>
 
 ---
 
@@ -189,15 +227,14 @@ pnpm dev
 ```
 data-agent/
 ├── data-agent-py/               # Python 后端（LangGraph / A2A / 知识库）
-│   └── app/
-│       ├── graph/nodes/         # 13 个 Graph 节点实现
-│       ├── graph/edges.py       # 条件路由边
-│       ├── a2a/                 # A2A 协议适配
-│       └── db/                  # 数据模型与 PostgreSQL 初始化 SQL
+│   ├── app/
+│   │   ├── graph/nodes/         # 14 个 Graph 节点实现
+│   │   ├── graph/edges.py       # 条件路由边
+│   │   ├── a2a/                 # A2A 协议适配
+│   │   └── db/                  # 数据模型与 PostgreSQL 初始化 SQL
+│   ├── evals/                   # 离线评测（数据集 / 评分 / 报告）
+│   └── tests/                   # 后端测试
 ├── data-agent-frontend/         # Vue 3 前端（DAG 可视化 / Live Trace）
-├── figures/
-│   ├── framework/               # 架构图（PDF + PNG）
-│   └── workflow/                # 页面运行流水线截图
 ├── docker-compose.yml           # pgvector 一键启动
 ├── DOCKER.md                    # 数据库容器说明
 ├── DATA.md                      # 数据建模与向量化说明

@@ -4,7 +4,7 @@ import json
 
 from app.graph.node_names import GraphNode
 from app.graph.state import AgentState, StateKey as K
-from app.llm import client, structured
+from app.llm import structured
 from app.llm.dto import Plan, SupervisorDecision
 
 MAX_ITERATIONS = 12
@@ -85,7 +85,7 @@ def _decide_next_step(question, plan, done, trace):
 只有当前步骤发生技术错误时才可 RETRY，保持原目标。
 必须变更工具、参数、顺序或增删任务时选 REPLAN，并用 reason 简要说明需要调整的原因，等待用户批准。
 {structured.format_hint(SupervisorDecision)}"""
-    return structured.parse(client.chat(prompt), SupervisorDecision)
+    return structured.ask(prompt, lambda reply: structured.parse(reply, SupervisorDecision))
 
 
 def _build_agent_trace(state: AgentState, history) -> str:

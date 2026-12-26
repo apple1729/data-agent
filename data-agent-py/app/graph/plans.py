@@ -25,10 +25,11 @@ def propose(plan: Plan, state: AgentState, *, change=False) -> dict:
             step.tool_to_use = N.REPORT_GENERATION
         if i == len(plan.execution_plan):
             if step.tool_to_use != N.REPORT_GENERATION:
-                raise ValueError("末步必须生成报告")
+                raise ValueError(f"最后一步的 tool_to_use 必须是 {N.REPORT_GENERATION}")
             break
         if step.tool_to_use not in (N.SQL_GENERATION, N.PYTHON_GENERATION) or not params.instruction.strip():
-            raise ValueError(f"第 {i} 步工具或参数无效")
+            raise ValueError(f"第 {i} 步的 tool_to_use 只能是 {N.SQL_GENERATION} 或 {N.PYTHON_GENERATION}，"
+                             "并且必须写 tool_parameters.instruction")
         if step.tool_to_use == N.PYTHON_GENERATION and not has_sql:
             raise ValueError("Python 分析需要前置 SQL")
         has_sql = True

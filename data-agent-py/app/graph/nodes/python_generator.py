@@ -59,10 +59,9 @@ async def python_generator_node(state: AgentState) -> dict:
             },
         )
 
-        # 和 SQL 生成一样，是当 system 消息发的
         if error := state.get(StateKey.RETRY_ERROR):
             prompt += f"\n仅修复上次技术错误，保持已批准的目标与口径。错误记录：{error}"
-        raw = await asyncio.to_thread(client.chat, None, prompt)
+        raw = await asyncio.to_thread(client.chat, prompt)
 
         # 调试用：模型偶尔会不听话，返回一段自然语言描述而不是代码，
         # 那样沙箱执行时会在第 1 行报 SyntaxError（而且报错信息看着莫名其妙）。

@@ -1,12 +1,16 @@
 """SQL 生成节点。
 
-根据"当前计划步骤里的 instruction" + "表结构" + "证据"，让大模型写出 SQL。
+根据"当前计划步骤里的 instruction" + "表结构" + "证据" + "前面步骤的结果"，
+让大模型写出 SQL。
 
-【三个容易踩的点】
+【四个容易踩的点】
   1. instruction 要从 step.tool_parameters 里取，不是顶层的同名字段
      （原项目顶层那套字段是死代码，从来不读）
-  2. prompt 是当 **system 消息**发的，不是 user——Java 写的是 .system(sqlPrompt)
-  3. 模型爱把 SQL 包在 ```sql ... ``` 里，要剥壳再存
+  2. prompt 要当 **user 消息**发。Java 版发的是 system，换个模型服务就可能
+     变成顺着提示词往下续写，见 client.chat 的说明
+  3. 模型爱把 SQL 包在 ```sql ... ``` 里，前面还可能先说几句话，要剥壳再存
+  4. 计划里常写"使用步骤1得到的 account_id"，必须把真实结果一起带上。
+     否则模型只能编一个值，查出来的数据看着正常，其实是别人的
 
 【出错时不往上抛】
   出错就写进状态，让下一轮 Supervisor 读到、决定重试还是换路子。
@@ -16,8 +20,11 @@
 """
 
 import asyncio
+import json
 import logging
+import re
 
+from app.domain.result_set import SqlResultSet
 from app.domain.schema import Schema
 from app.graph.state import AgentState, StateKey
 from app.llm import client, markdown, prompts
@@ -25,10 +32,21 @@ from app.llm.dto import Plan
 
 logger = logging.getLogger(__name__)
 
-# Java 里把这个方言写死成 "mysql"。
-# 而 BIRD 的物理库其实是 SQLite——不过 SQLite 对反引号是兼容的，
-# 所以实际能跑。这里照抄原样，不自己改。
-DIALECT = "mysql"
+# 业务库是 SQLite。Java 版这里写的是 "mysql"，模型就会用 YEAR() 这类 SQLite 没有的函数，
+# 还会以为整数相除能得到小数，把比例直接算成 0。
+DIALECT = "SQLite"
+
+# 前面步骤的结果最多带多少行、每个值最多带多少字
+PREVIOUS_ROWS = 20
+PREVIOUS_CHARS = 200
+
+# SQL 语句的第一个词。写入类语句也算，它们要原样交给执行节点去拒绝
+_VERB = r"(?:select|with|values|explain|insert|update|delete|replace|create|drop|alter|pragma|attach)"
+_ANY_VERB = re.compile(_VERB, re.IGNORECASE)
+_LINE_STARTS_SQL = re.compile(
+    rf"^[ \t]*(?:\([ \t]*)?(?:/\*|{_VERB}\b)", re.IGNORECASE | re.MULTILINE | re.ASCII
+)
+_FENCE = re.compile(r"`{3,}[ \t]*(?:sqlite|mysql|sql)?", re.IGNORECASE)
 
 
 async def sql_generator_node(state: AgentState) -> dict:
@@ -52,14 +70,16 @@ async def sql_generator_node(state: AgentState) -> dict:
                 "schema_info": schema.build_scheme_prompt(),
                 "evidence": state.get(StateKey.EVIDENCE, ""),
                 "execution_description": instruction,
+                "previous_results": _previous_results(
+                    plan, state.get(StateKey.EXECUTION_OUTPUT) or {}, current_step
+                ),
             },
         )
 
-        # 注意第二个位置参数是 system：Java 用的是 .system(sqlPrompt)
         if error := state.get(StateKey.RETRY_ERROR):
             prompt += f"\n仅修复上次技术错误，保持已批准的目标与口径。错误记录：{error}"
-        raw = await asyncio.to_thread(client.chat, None, prompt)
-        sql = markdown.extract_raw_text(raw).strip()
+        raw = await asyncio.to_thread(client.chat, prompt)
+        sql = _extract_sql(raw)
         if not sql:
             raise ValueError("生成的 SQL 为空")
 
@@ -88,3 +108,47 @@ async def sql_generator_node(state: AgentState) -> dict:
                 f"step_{current_step}_sqlgen_error": summary,
             },
         }
+
+
+def _previous_results(plan: Plan, output: dict, current_step: int) -> str:
+    """把前面各步的真实结果拼成文字，供当前步骤引用。"""
+    parts: list[str] = []
+    for number in range(1, current_step):
+        if result := output.get(f"step_{number}"):
+            step = plan.get_step(number).tool_parameters
+            parts.append(
+                f"第 {number} 步：{step.instruction}\n"
+                f"执行的 SQL：{step.sql_query}\n结果：{_brief(result)}"
+            )
+        if analysis := output.get(f"step_{number}_analysis"):
+            parts.append(f"第 {number} 步的分析结论：{analysis}")
+    return "\n".join(parts) or "（无）"
+
+
+def _brief(result: str) -> str:
+    """结果集的开头部分。行太多、值太长都会把 prompt 撑爆，截短了就要写明没有列全。"""
+    rows = SqlResultSet.model_validate_json(result).data
+    shown = [
+        {name: value[:PREVIOUS_CHARS] for name, value in row.items()}
+        for row in rows[:PREVIOUS_ROWS]
+    ]
+    text = json.dumps(shown, ensure_ascii=False)
+    if shown != rows:
+        text += f"\n（没有列全：一共取回 {len(rows)} 行，这里只有前 {len(shown)} 行，过长的值只保留了开头）"
+    return text
+
+
+def _extract_sql(raw: str) -> str:
+    """剥掉代码块标记，以及模型写在 SQL 前面的话。
+
+    拿不准就原样返回。那样会报语法错误，然后带着原因重试；
+    要是切错了，只剩半条 SQL 也可能跑得通，悄悄查出错误的结果。
+    """
+    if raw.count("```") > 1:
+        text = markdown.extract_raw_text(raw).strip()
+    else:
+        text = _FENCE.sub("", raw).strip()   # 只有一个标记，分不清是开头还是结尾，去掉就好
+    start = _LINE_STARTS_SQL.search(text)
+    if start and not _ANY_VERB.search(text, 0, start.start()):
+        return text[start.start():].strip()
+    return text

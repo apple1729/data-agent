@@ -44,8 +44,6 @@ async def feasibility_node(state: AgentState) -> dict:
     )
 
     result = (await asyncio.to_thread(client.chat, prompt)).strip()
-    if not result:
-        raise ValueError("可行性评估返回为空")
 
     # 顺便把判断结果打出来，方便观察条件边会往哪走
     first_line = result.splitlines()[0] if result.splitlines() else ""

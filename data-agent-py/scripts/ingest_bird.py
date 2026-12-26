@@ -6,8 +6,9 @@
     python -m scripts.ingest_bird                  # 全量：5 张业务表 + 向量化
     python -m scripts.ingest_bird --skip-vectors   # 只导 5 张业务表（不需要 API key）
 
-脚本是**幂等**的：每次运行都会清空这 5 张表再重新灌，
+脚本是**幂等**的：每次运行都会清空这 5 张表和向量表再重新灌，
 所以可以随时重跑，不用手动清理。
+注意：加了 --skip-vectors 也会清空向量，之后要完整跑一次才能检索。
 """
 
 import argparse
@@ -57,16 +58,17 @@ def load_json(filename: str):
 
 
 def reset_tables(session) -> None:
-    """清空 5 张业务表（可重复运行）。"""
+    """清空 5 张业务表和向量表（可重复运行）。"""
+    tables = list(TABLES_TO_RESET)
+    # 向量里记着业务表的 id，重灌后 id 全变，旧向量会占掉召回名额却查不到内容。
+    # 向量表和业务表没有外键，CASCADE 带不到它；第一次导入时它还不存在。
+    if session.scalar(text("SELECT to_regclass('vector_store')")):
+        tables.append("vector_store")
     session.execute(
-        text(
-            "TRUNCATE "
-            + ", ".join(TABLES_TO_RESET)
-            + " RESTART IDENTITY CASCADE"
-        )
+        text("TRUNCATE " + ", ".join(tables) + " RESTART IDENTITY CASCADE")
     )
     session.commit()
-    logger.info("已清空 5 张业务表")
+    logger.info("已清空 %d 张表：%s", len(tables), ", ".join(tables))
 
 
 def _primary_key_indexes(bird_db: dict) -> set[int]:

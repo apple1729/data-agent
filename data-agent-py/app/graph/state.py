@@ -26,7 +26,7 @@ class StateKey:
     # ---------- 入参：图启动时由执行器写入 ----------
     USER_INPUT = "input"                    # 用户原始问题（来自 A2A Message 的文本）
     DATABASE_ID = "databaseId"              # 查哪个库（来自 Message.metadata）
-    MULTI_TURN_CONTEXT = "MULTI_TURN_CONTEXT"   # 多轮对话历史（原项目留了钩子没实现）
+    MULTI_TURN_CONTEXT = "MULTI_TURN_CONTEXT"   # 多轮对话历史（来自 Message.metadata 的 multiTurnContext）
 
     # ---------- 召回阶段 ----------
     REWRITE_QUERY = "REWRITE_QUERY"         # 改写后的检索 query

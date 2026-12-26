@@ -8,14 +8,23 @@
 """
 
 import logging
+from urllib.parse import urlsplit
 
-from openai import OpenAI
+from openai import OpenAI, Timeout
 
 from app import settings
 
 logger = logging.getLogger(__name__)
 
 _client: OpenAI | None = None
+
+
+class ReplyTruncated(RuntimeError):
+    """回复写到 CHAT_MAX_TOKENS 上限被截断。text 是已经写出来的部分。"""
+
+    def __init__(self, text: str):
+        super().__init__(f"模型回复超过 {settings.CHAT_MAX_TOKENS} token 被截断，可调大 CHAT_MAX_TOKENS")
+        self.text = text
 
 
 def _get_client() -> OpenAI:
@@ -28,40 +37,57 @@ def _get_client() -> OpenAI:
         _client = OpenAI(
             api_key=settings.CHAT_API_KEY,
             base_url=settings.CHAT_BASE_URL,
+            timeout=Timeout(settings.CHAT_TIMEOUT, connect=5.0),
         )
     return _client
 
 
-def chat(prompt: str | None = None, system: str | None = None) -> str:
-    """发一次对话请求，返回模型输出的纯文本。
+def _thinking_off() -> dict:
+    """关闭"思考模式"的请求参数。
 
-    三种用法：
-        chat("问题")                     → 只发一条 user 消息
-        chat("问题", system="你是助手")   → system + user 两条
-        chat(system=长提示词)            → 只发一条 system 消息
-                                          （SQL 生成节点就是这种用法，
-                                           Java 里写的是 .system(sqlPrompt)）
-
-    【enable_thinking=False 是必须的】
-      Java 版每个 LLM 调用都带这个参数。不关掉"思考模式"的话，
-      DashScope 会把思维链一起塞进返回内容里，导致后面按 JSON 解析时
-      大面积失败——而且报错信息看不出来是这个原因。
+    思考模式必须关：又慢又贵，思维链还会混进返回内容，让 JSON 和 SQL 解析大面积失败。
+    各家的写法不一样，而且**写错了不会报错，只会悄悄不生效**，所以 chat() 会检查用量。
     """
-    messages: list[dict] = []
-    if system:
-        messages.append({"role": "system", "content": system})
-    if prompt:
-        messages.append({"role": "user", "content": prompt})
-    if not messages:
-        raise ValueError("chat() 至少要有一个 prompt 或 system")
+    host = urlsplit(settings.CHAT_BASE_URL).hostname
+    if host == "api.deepseek.com":
+        return {"thinking": {"type": "disabled"}}
+    if host == "openrouter.ai":
+        return {"reasoning": {"effort": "none"}}
+    return {"enable_thinking": False}   # 百炼，以及其他没单独适配的服务
 
-    response = _get_client().chat.completions.create(
-        model=settings.CHAT_MODEL,
-        messages=messages,
-        extra_body=({"thinking": {"type": "disabled"}}
-                    if settings.CHAT_BASE_URL.rstrip("/") == "https://api.deepseek.com"
-                    else {"enable_thinking": False}),
-    )
-    content = response.choices[0].message.content or ""
-    logger.debug("LLM 返回 %d 字符", len(content))
-    return content
+
+def chat(prompt: str) -> str:
+    """发一次对话请求，返回模型输出的纯文本（不会是空的）。
+
+    【prompt 一律当 user 消息发】
+      只发 system、没有 user 消息时，模型可能不是回答，而是顺着提示词往下续写。
+      SQL 节点以前就是这么发的，加上思考模式没关掉，在 OpenRouter 上
+      有三分之二的输出是坏的。
+
+    空回复或被截断的回复会自动重试一次，仍然不行就抛错。
+    """
+    for _ in range(2):
+        response = _get_client().chat.completions.create(
+            model=settings.CHAT_MODEL,
+            messages=[{"role": "user", "content": prompt}],
+            max_tokens=settings.CHAT_MAX_TOKENS,
+            extra_body=_thinking_off(),
+        )
+        details = getattr(response.usage, "completion_tokens_details", None)
+        if thinking := getattr(details, "reasoning_tokens", None):
+            logger.warning("思考模式没有关掉，这次用了 %d 个思考 token，请检查 _thinking_off()", thinking)
+
+        choice = response.choices[0] if response.choices else None
+        text = (choice.message.content if choice else None) or ""
+        if not text.strip():
+            # 有的服务出错时也返回 200，只是没有内容，原因放在 error 里
+            error = getattr(response, "error", None)
+            reason = error.get("message", error) if isinstance(error, dict) else error
+            problem = RuntimeError(f"模型没有返回内容：{reason or '空回复，请稍后重试'}")
+        elif choice.finish_reason == "length":
+            problem = ReplyTruncated(text)
+        else:
+            logger.debug("LLM 返回 %d 字符", len(text))
+            return text
+        logger.warning("%s", problem)
+    raise problem

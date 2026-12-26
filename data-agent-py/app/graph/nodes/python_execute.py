@@ -54,7 +54,10 @@ async def python_execute_node(state: AgentState) -> dict:
 
         # 执行没成功 → 主动上报错误（沙箱不会抛异常，得我们自己判断）
         if not output.success:
-            summary = f"PYTHON_EXECUTION 运行失败: {output.output or output.error}"[:600]
+            # traceback 的结论在最后几行，所以从尾部截取；有的脚本把原因打印在
+            # 标准输出里，也带上一点。总长要小于 600，否则 Supervisor 会再截掉尾部。
+            detail = f"{output.output[-150:]}\n{output.error[-400:]}".strip()
+            summary = f"PYTHON_EXECUTION 运行失败: {detail}"
             print(f"  [PYTHON_EXECUTE] 第 {current_step} 步执行失败")
             return {
                 StateKey.PYTHON_EXECUTION_RESULT: output.model_dump(),

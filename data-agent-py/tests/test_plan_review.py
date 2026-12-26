@@ -55,21 +55,23 @@ class ApprovalFlow(unittest.IsolatedAsyncioTestCase):
         self.addAsyncCleanup(self.http.aclose)
         self.chat = self.enterContext(patch("app.llm.client.chat"))
 
-    async def send(self, **metadata):
+    async def post(self, **metadata):
+        """发一次请求，返回全部事件。"""
         message = {"messageId": uuid4().hex, "role": "user", "kind": "message", **self.ids,
                    "metadata": {"databaseId": "demo", **metadata},
                    "parts": [{"kind": "text", "text": "统计"}]}
         response = await self.http.post("/a2a/jsonrpc", json={
             "jsonrpc": "2.0", "id": "1", "method": "message/stream", "params": {"message": message}})
         response.raise_for_status()
+        frames = [json.loads(line[5:]) for line in response.text.splitlines() if line.startswith("data:")]
+        for frame in frames:
+            self.assertNotIn("error", frame)
+        return [frame["result"] for frame in frames]
+
+    async def send(self, **metadata):
         review = None
         states = []
-        for line in response.text.splitlines():
-            if not line.startswith("data:"):
-                continue
-            obj = json.loads(line[5:])
-            self.assertNotIn("error", obj)
-            event = obj["result"]
+        for event in await self.post(**metadata):
             if event.get("taskId"):
                 self.ids = {k: event[k] for k in ("taskId", "contextId")}
             if event.get("status"):
@@ -107,6 +109,18 @@ class ApprovalFlow(unittest.IsolatedAsyncioTestCase):
         await self.send(approvalId=second["approvalId"], confirmationApproved=False, terminateTask=True)
         self.assertFalse(self.calls)
 
+    async def test_bad_replies_are_asked_again(self):
+        """计划缺报告步骤、主管回复损坏，都重问一次再继续，不再让整个任务崩掉。"""
+        no_report = Plan()
+        no_report.append_step(N.SQL_GENERATION, ToolParameters(instruction="first"))
+        self.chat.side_effect = [no_report.model_dump_json(), plan("first"),
+                                 '{"action":"EXECUTE,"reason":""}', '{"action":"EXECUTE"}']
+        with self.assertLogs("app.llm.structured", "WARNING"):
+            first = await self.send()
+            self.assertIn("最后一步的 tool_to_use 必须是 REPORT_GENERATOR_NODE", self.chat.call_args.args[0])
+            await self.send(approvalId=first["approvalId"], confirmationApproved=True)
+        self.assertEqual(self.calls, [(1, "first"), ("report", 1)])
+
     async def test_retry_clears_previous_error(self):
         self.failures = 1
         self.chat.side_effect = [plan("first"), '{"action":"RETRY"}', '{"action":"EXECUTE"}']
@@ -124,6 +138,35 @@ class ApprovalFlow(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.calls, [(1, "first")] * 3)
         await self.send(approvalId=change["approvalId"], confirmationApproved=False, terminateTask=True)
         self.assertEqual(len(self.calls), 3)
+
+    async def test_follow_up_context_reaches_rewrite_prompt(self):
+        async def stop(state):
+            return {K.FEASIBILITY_RESULT: "【需求类型】：《需要澄清》"}
+
+        # 这里用真实的证据召回节点，确认上下文一路传到了改写提示词
+        with patch.multiple(builder, scheme_recall_node=stop, table_relation_node=stop, feasibility_node=stop):
+            self.http = httpx.AsyncClient(transport=httpx.ASGITransport(app=build_app()), base_url="http://test")
+        self.addAsyncCleanup(self.http.aclose)
+        self.enterContext(patch("app.retrieval.vector_store.search_by_text", return_value=[]))
+        for metadata, expected in (({"multiTurnContext": "用户: 各地区销售额"}, "用户: 各地区销售额"),
+                                   ({}, "【多轮输入】\n(无)\n<最新>用户输入: 统计")):
+            with self.subTest(expected):
+                self.ids = {}
+                self.chat.side_effect = ['{"standalone_query": "查询华北地区的销售额"}']
+                await self.send(**metadata)
+                self.assertIn(expected, self.chat.call_args.args[0])
+
+    async def test_failure_reports_reason(self):
+        for error, expected in ((RuntimeError("没有配置 CHAT_API_KEY" + "。" * 500), "没有配置 CHAT_API_KEY"),
+                                (OSError("postgresql://user:secret@host"), "OSError")):
+            with self.subTest(expected):
+                self.chat.side_effect = error
+                status = (await self.post())[-1]["status"]
+                self.assertEqual(status["state"], "failed")
+                text = status["message"]["parts"][0]["text"]
+                self.assertIn(expected, text)
+                self.assertNotIn("secret", text)
+                self.assertLessEqual(len(text), 300)
 
     async def test_tampered_instruction_fails_closed(self):
         state = {K.PLAN: plan("different"), K.APPROVED_PLAN: plan("approved"),
