@@ -11,5 +11,8 @@
 保留用户需求，优先落实反馈。每步 tool_to_use 限定为 SQL_GENERATE_NODE、PYTHON_GENERATE_NODE、REPORT_GENERATOR_NODE。
 SQL 和 Python 步骤必须写 tool_parameters.instruction，Python 需要已有 SQL 结果。
 最后一步必须是 REPORT_GENERATOR_NODE，填写 tool_parameters.summary_and_recommendations。
+
+安排剩余步骤时遵守以下规则：
+{plan_rules}
 只返回符合以下结构的 JSON：
 {format}

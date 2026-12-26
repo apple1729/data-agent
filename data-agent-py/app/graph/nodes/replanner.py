@@ -18,6 +18,7 @@ async def replanner_node(state: AgentState) -> dict:
         "completed": state[K.COMPLETED_STEPS],
         "next_step": state[K.COMPLETED_STEPS] + 1,
         "reason": state[K.REPLAN_REASON],
+        "plan_rules": prompts.load("plan-rules"),
         "previous": state.get(K.PENDING_PLAN) or "无",
         "feedback": state.get(K.CONFIRMATION_FEEDBACK, ""),
         "results": str(state.get(K.EXECUTION_OUTPUT, {}))[-3000:],

@@ -24,6 +24,7 @@ async def planner_node(state: AgentState) -> dict:
         "planner",
         {
             "user_question": rewrite_query,
+            "plan_rules": prompts.load("plan-rules"),
             "schema": schema.build_scheme_prompt(),
             "evidence": evidence or "无",
             "semantic_model": "",
